@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {calculateProject,compileProject,serializeProject,parseProject} from './project.mjs';
-const p=JSON.parse(await fs.readFile(new URL('reference/dense-base-v2.4.json',import.meta.url),'utf8')),old=JSON.parse(await fs.readFile(new URL('reference/original-home-150.json',import.meta.url),'utf8')),layout=JSON.parse(await fs.readFile(new URL('pipe-layout.json',import.meta.url),'utf8'));
+const p=JSON.parse(await fs.readFile(new URL('reference/dense-base-v2.4.json',import.meta.url),'utf8')),old=JSON.parse(await fs.readFile(new URL('reference/original-home-150.json',import.meta.url),'utf8')),layout=JSON.parse(await fs.readFile(new URL('reference/pipe-layout-v35.json',import.meta.url),'utf8'));
 const near=(a,b)=>assert(Math.abs(a-b)<1e-6,`${a} != ${b}`),config=compileProject(p);
 assert.equal(layout.layoutId,p.geometryRef);
 for(const id of ['small','big','bath'])assert.equal(p.rooms.find(r=>r.id===id).ground.spacingMm,100);
