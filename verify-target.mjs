@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';import assert from 'node:assert/strict';import{reachRoomTarget}from'./target.mjs';import{compileProject}from'./project.mjs';import{solve}from'./solver.mjs';
+const p=JSON.parse(await fs.readFile(new URL('sample.json',import.meta.url),'utf8')),snapshot=JSON.stringify(p),reports=[];
+for(const room of p.rooms){const a=reachRoomTarget(p,room.id);assert.equal(JSON.stringify(p),snapshot);assert(a.temperatureC>=22);assert.equal(a.result.zones.length,5);assert(a.result.maxResidualW<.02);assert(a.flows.every(l=>l.flowLmin<=3));for(const l of a.flows)if(!a.relatedLoopIds.includes(l.id))assert.equal(l.flowLmin,p.loops.find(x=>x.id===l.id).flowLmin);const fine=solve(compileProject(a.adjustedProject),.05);assert(Math.abs(fine.zones.find(z=>z.id===room.id).temperatureC-a.temperatureC)<.02);reports.push(a);}
+const livingAtCurrentSettings=reachRoomTarget(p,'living',{targetC:10});
+assert.equal(livingAtCurrentSettings.status,'already');
+assert.equal(reports.find(a=>a.roomId==='big').status,'supply');
+const supplyOnly=reachRoomTarget(p,'big',{strategy:'supply-only'});assert.deepEqual(supplyOnly.flows.map(l=>l.flowLmin),p.loops.map(l=>l.flowLmin));assert(supplyOnly.supplyC>reports.find(a=>a.roomId==='big').supplyC);
+const impossible=reachRoomTarget(p,'big',{maxSupplyC:42,maxFlowLmin:2});assert.equal(impossible.status,'unreachable');assert(impossible.temperatureC<22);
+assert.throws(()=>reachRoomTarget(p,'big',{maxFlowLmin:1}));assert.throws(()=>reachRoomTarget(p,'bad'));assert.throws(()=>reachRoomTarget(p,'small',{maxSupplyC:30}));
+const passive=structuredClone(p);passive.loops=[];delete passive.kitchenCorridor;const noheat=reachRoomTarget(passive,'big');assert.equal(noheat.status,'unreachable');assert(Number.isFinite(noheat.temperatureC));
+await fs.writeFile(new URL('reference/target-22-report.json',import.meta.url),JSON.stringify({conditions:'sample.json默认工况；流量上限3L/min，供水上限55℃；先调相关流量再升供水',rooms:reports.map(a=>({roomId:a.roomId,status:a.status,supplyC:a.supplyC,flows:a.flows,rooms:a.result.zones.map(z=>({id:z.id,temperatureC:z.temperatureC})),maxStripSurfaceC:a.result.maxStripSurfaceC})),supplyOnlyBig:{supplyC:supplyOnly.supplyC,rooms:supplyOnly.result.zones.map(z=>({id:z.id,temperatureC:z.temperatureC}))}},null,2));
+console.log('Target checks passed: all rooms, no mutation, energy residuals, fine discretization, related loops only, flow/supply branches, bounds, no heat and supply-only comparison');

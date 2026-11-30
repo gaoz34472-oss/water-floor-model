@@ -1,0 +1,445 @@
+<div id="general-ufh">
+  <style>
+    #general-ufh{display:grid;gap:calc(var(--font-size-base)*1);color:var(--foreground)}
+    #general-ufh .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--font-size-base)*.75)}
+    #general-ufh .field{display:grid;gap:calc(var(--font-size-base)*.25);min-width:0}
+    #general-ufh .stack{display:grid;gap:calc(var(--font-size-base)*.75)}
+    #general-ufh .zone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--font-size-base)*.5)}
+    #general-ufh .zone-cell{display:grid;min-width:0}
+    #general-ufh .zone-content{display:grid;gap:calc(var(--font-size-base)*.25)}
+    #general-ufh .control-value{display:flex;justify-content:space-between;gap:calc(var(--font-size-base)*.5);flex-wrap:wrap}
+    #general-ufh .pipe-stage{min-width:0}
+    #general-ufh .pipe-svg{display:block;width:100%;color:var(--foreground)}
+    #general-ufh .pipe-swatch{display:inline-block;width:calc(var(--font-size-base)*1.5);height:3px;vertical-align:middle;margin-right:calc(var(--font-size-base)*.4)}
+    @media(max-width:420px){#general-ufh .zone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#general-ufh .zone-cell{grid-area:auto!important}}
+    #general-ufh section{min-width:0}
+    #general-ufh #ufh-main-nav{flex-wrap:wrap}
+    #general-ufh [hidden]{display:none!important}
+    #general-ufh summary{margin-bottom:calc(var(--font-size-base)*.5)}
+    @media(max-width:700px){#general-ufh .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:420px){#general-ufh .fields{grid-template-columns:1fr}}
+  </style>
+  <div><h2>我的地暖模拟器</h2><div class="text-small text-muted">v3.3 · 新建项目 / 导入户型 / 分房间热平衡与预算</div></div>
+  <div class="field"><label for="ufh-project-name">项目名称</label><input class="form-control" id="ufh-project-name" data-path="name" type="text"></div>
+  <div class="viz-row"><button class="btn" data-action="example">示例户型：关门近似</button><button class="btn" data-action="open-example">示例户型：开门换热试算</button><button class="btn" data-action="blank">新建空白项目</button><button class="btn" data-tab="json">导入 / 导出 JSON</button></div>
+  <div class="field"><label for="ufh-supply">分水器供水温度 <span class="tabular-nums" id="ufh-supply-value"></span></label><input id="ufh-supply" class="form-range" data-path="supplyC" type="range" min="20" max="65" step="1"></div>
+  <section id="ufh-quick-environments" class="fields" aria-label="环境温度"></section>
+  <section class="stack" aria-label="外墙保温调整">
+    <div class="viz-row"><h3>外墙XPS保温</h3><label class="form-label" for="ufh-xps-scope">调整范围</label><select class="form-select" id="ufh-xps-scope"></select></div>
+    <div class="fields">
+      <label class="field" for="ufh-xps-thickness"><span class="control-value"><span>XPS厚度</span><span id="ufh-xps-value" class="tabular-nums"></span></span><input class="form-range" id="ufh-xps-thickness" type="range" min="0" max="300" step="5"></label>
+      <label class="field" for="ufh-xps-k"><span>XPS导热系数 W/(m·K)</span><input class="form-control" id="ufh-xps-k" type="number" min="0.02" max="0.08" step="0.001"></label>
+    </div>
+    <div class="text-small tabular-nums" id="ufh-xps-status" aria-live="polite"></div>
+  </section>
+  <section id="ufh-kitchen-section" class="stack" aria-label="厨房通道供热">
+    <h3>厨房通道供热</h3>
+    <div class="fields"><label class="form-check"><input id="ufh-kitchen-enabled" type="checkbox" class="form-check-input"><span class="form-check-label">十根过路管去掉连续套管</span></label><label class="field" for="ufh-kitchen-length"><span>每根管在通道内有效裸管长度 m（暂估）</span><input id="ufh-kitchen-length" type="number" min="0.5" max="3" step="0.1" class="form-control"></label></div>
+    <div id="ufh-kitchen-status" class="text-small tabular-nums" aria-live="polite"></div>
+    <div class="text-small text-muted">宽1 m为拟议条件，原图扣除橱柜后的净宽约0.72 m，需现场复核；门口、止水及伸缩缝处保护套管保留。关闭时暂不计连续套管余热。</div>
+  </section>
+  <section class="stack" aria-label="房间分区"><div class="viz-row"><h3>房间分区</h3><button class="btn" data-action="select-zone" data-room="">全屋排名</button><span class="text-small text-muted">示意位置，非比例；点击查看本区排名</span></div><div id="ufh-zones" class="zone-grid"></div></section>
+  <section id="ufh-pipe-section" class="stack" aria-label="按房间查看管路">
+    <div class="viz-row"><h3>新管路分布</h3><span class="text-small text-muted">两卧室、卫生间100 mm · 2026-11-12版</span></div>
+    <div class="fields"><label class="field" for="ufh-pipe-room"><span>查看区域</span><select id="ufh-pipe-room" class="form-select"></select></label><label class="field" for="ufh-pipe-loop"><span>查看回路</span><select id="ufh-pipe-loop" class="form-select"></select></label></div>
+    <div id="ufh-pipe-summary" class="tabular-nums" aria-live="polite"></div>
+    <div id="ufh-pipe-match" class="text-small" aria-live="polite"></div>
+    <div id="ufh-pipe-stage" class="pipe-stage"></div>
+    <div class="text-small text-muted">实线：盘管；虚线：连接 / 过路管。按房间裁切，跨房间回路仍保留原连接关系。</div>
+    <div id="ufh-pipe-table" class="table-responsive"></div>
+    <div id="ufh-pipe-note" class="text-small text-muted"></div>
+  </section>
+  <div id="ufh-feedback" class="text-small" role="status" aria-live="polite"></div>
+  <section id="ufh-results" class="stack" aria-label="计算结果" aria-live="polite"></section>
+  <details id="ufh-details"><summary>编辑房间、墙窗、相邻环境与回路</summary><div class="stack"><div class="viz-row" id="ufh-tabs" aria-label="项目编辑分类"></div><section id="ufh-editor" class="stack" aria-label="参数编辑"></section></div></details>
+  <section id="ufh-audit" class="stack" aria-label="参数来源与缺项"></section>
+  <div class="text-small text-muted">构件填写净面积，门窗单列；内部墙只录入一次。未录入的构件按无热交换处理，未铺管地板可单独添加。模型不自动限制地表温度，结果仍需现场校准。</div>
+</div>
+<script>
+(() => {
+/*__SOLVER__*/
+/*__PROJECT__*/
+const sample=/*__SAMPLE__*/ null;
+const pipeLayout=/*__PIPE_LAYOUT__*/ null;
+const root=document.getElementById('general-ufh');
+const $=id=>root.querySelector('#'+id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const copy=x=>structuredClone(x);
+const tabs={rooms:'房间与地面',surfaces:'墙窗构件',environments:'相邻环境',loops:'地暖回路',json:'JSON'};
+let project=copy(sample),tab='rooms',roomIndex=0,surfaceIndex=0,loopIndex=0,rankGroup='category',rankScope='',xpsScope='',pipeRoom='',pipeLoop='',timer,lastPublished='',offlineExport=false;
+let pageRoom='',pageDetail='settings';
+const stateVersion='v3.3-drawing-20261126';
+const legacyStateVersion='v2.5-kitchen-20261112';
+function projectDelta(base,next,path=[]){
+ if(JSON.stringify(base)===JSON.stringify(next))return [];
+ if(base&&next&&typeof base==='object'&&typeof next==='object'&&Array.isArray(base)===Array.isArray(next)&&(!Array.isArray(base)||base.length===next.length)){
+  return [...new Set([...Object.keys(base),...Object.keys(next)])].flatMap(k=>!Object.hasOwn(next,k)?[{path:[...path,k],remove:true}]:!Object.hasOwn(base,k)?[{path:[...path,k],value:copy(next[k])}]:projectDelta(base[k],next[k],[...path,k]));
+ }
+ return [{path,value:copy(next)}];
+}
+function fromDelta(patches,base=sample){
+ if(!Array.isArray(patches)||patches.length>1000)throw Error('无效保存状态');let p=copy(base);
+ for(const patch of patches){if(!Array.isArray(patch.path)||patch.path.length>20||patch.path.some(k=>typeof k!=='string'||['__proto__','constructor','prototype'].includes(k)))throw Error('无效保存路径');if(!patch.path.length){p=copy(patch.value);continue;}let obj=p;for(const k of patch.path.slice(0,-1)){if(!obj||!Object.hasOwn(obj,k))throw Error('无效保存路径');obj=obj[k];}const key=patch.path.at(-1);if(patch.remove)delete obj[key];else obj[key]=copy(patch.value);}
+ return p;
+}
+function restore(state){const priv=state?.privateContent;try{const p=priv?.baseVersion===stateVersion?fromDelta(priv.projectDelta):priv?.baseVersion===legacyStateVersion?fromDelta(priv.projectDelta,legacySample):priv?.project;if(['2.0','2.1'].includes(p?.schemaVersion)){validateProject(p);project=copy(p);if(typeof pageRoom!=='undefined'){pageRoom=priv.pageRoom??'';pageDetail=priv.pageDetail??'settings';}if(priv.notesFromSample)project.notes=copy((priv.baseVersion===legacyStateVersion?legacySample:sample).notes);tab=Object.hasOwn(tabs,priv.tab)?priv.tab:'rooms';rankScope=project.rooms.some(r=>r.id===priv.rankScope)?priv.rankScope:'';xpsScope=project.rooms.some(r=>r.id===priv.xpsScope)?priv.xpsScope:'';rankGroup=priv.rankGroup==='component'?'component':'category';pipeRoom=project.rooms.some(r=>r.id===priv.pipeRoom)?priv.pipeRoom:'';pipeLoop=project.loops.some(l=>l.id===priv.pipeLoop)?priv.pipeLoop:'';}}catch{}}
+restore(window.openai?.widgetState);
+function options(rows,value){return rows.map(([v,label])=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(label)+'</option>').join('');}
+function at(path){return path.split('.').reduce((v,k)=>v?.[k],project);}
+function field(label,path,type='number',opts=null,step='any'){
+ const id='ufh-field-'+path.replaceAll('.','-'),raw=at(path),v=type==='number'&&Number.isFinite(raw)?Number(raw.toFixed(4)):raw;
+ return '<label class="field" for="'+id+'"><span>'+esc(label)+'</span>'+(opts?'<select class="form-select" id="'+id+'" data-path="'+path+'">'+options(opts,v)+'</select>':'<input class="form-control" id="'+id+'" data-path="'+path+'" type="'+type+'"'+(type==='number'?' step="'+step+'"':'')+' value="'+esc(v)+'">')+'</label>';
+}
+function range(label,path,min,max,step=1,prefix=''){const id='ufh-field-'+prefix+path.replaceAll('.','-');return '<label class="field" for="'+id+'"><span>'+esc(label)+' <span data-range-label="'+path+'" class="tabular-nums">'+esc(at(path))+'℃</span></span><input class="form-range" id="'+id+'" type="range" data-path="'+path+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+esc(at(path))+'"></label>';}
+const envOptions=()=>project.environments.map(e=>[e.id,e.name]);
+const roomOptions=()=>project.rooms.map(r=>[r.id,r.name]);
+function feedback(msg){$('ufh-feedback').textContent=msg;}
+function renderQuick(){
+ $('ufh-quick-environments').innerHTML=project.environments.map((e,i)=>[e,i]).filter(([e])=>e.kind==='outdoor'||project.surfaces.some(s=>s.kind==='wall'&&s.boundary==='env:'+e.id)).map(([e,i])=>range(e.name,'environments.'+i+'.temperatureC',-50,40,1,'quick-')).join('');
+ $('ufh-xps-scope').innerHTML=options([['','全部外墙'],...roomOptions()],xpsScope);syncXpsControls();
+}
+function syncXpsControls(updateInputs=true){
+ const walls=xpsWalls(project,xpsScope),thicknesses=walls.map(s=>s.xps.thicknessMm),ks=walls.map(s=>s.xps.conductivity),same=xs=>xs.every(v=>Math.abs(v-xs[0])<1e-9);
+ $('ufh-xps-thickness').disabled=$('ufh-xps-k').disabled=!walls.length;
+ if(updateInputs){$('ufh-xps-thickness').value=thicknesses[0]??100;$('ufh-xps-k').value=ks.length&&same(ks)?ks[0]:'';}
+ $('ufh-xps-k').placeholder=ks.length&&!same(ks)?'各墙不同':'';
+ $('ufh-xps-value').textContent=!walls.length?'未启用':same(thicknesses)?num(thicknesses[0]/10,1)+' cm':'各墙不同（拖动统一）';
+ const us=walls.map(surfaceU),areas=walls.reduce((sum,s)=>sum+s.areaM2*s.quantity,0);
+ $('ufh-xps-status').textContent=walls.length?walls.length+'面外墙 · '+num(areas,2)+'㎡ · U '+num(Math.min(...us),3)+(Math.max(...us)-Math.min(...us)>1e-8?'～'+num(Math.max(...us),3):'')+' W/(㎡·K)':'该区域未设置XPS联动；可在墙窗构件中启用。';
+}
+function syncKitchenControls(result){
+ const meta=project.kitchenCorridor,eligible=project.rooms.some(r=>r.id==='kitchen')&&project.loops.length===5&&(!!meta||!project.loops.some(l=>l.segments.some(s=>s.roomId==='kitchen')));
+ $('ufh-kitchen-section').hidden=!eligible;if(!eligible)return;
+ $('ufh-kitchen-enabled').checked=!!meta?.enabled;$('ufh-kitchen-length').value=meta?.lengthM??2.8;
+ const kitchen=result?.zones.find(z=>z.id==='kitchen'),length=meta?.lengthM??2.8;
+ $('ufh-kitchen-status').textContent=meta?.enabled?'5根供水＋5根回水 · 有效面积 '+num(length,2)+'㎡ · 裸管共 '+num(length*10,1)+' m · 100 mm等效间距'+(kitchen?' · 向上放热 '+num(kitchen.upW,0)+' W':''):'连续套管基础情景：厨房过路管余热暂按0 W。';
+}
+function renderZones(result){
+ root.querySelector('[data-action="select-zone"][data-room=""]').setAttribute('aria-pressed',String(!rankScope));
+ const home=project.rooms.length===5&&['living','small','big','kitchen','bath'].every(id=>project.rooms.some(r=>r.id===id)),positions={living:'1 / 1 / 3 / 3',small:'1 / 3 / 2 / 4',kitchen:'2 / 3 / 3 / 4',bath:'3 / 3 / 4 / 4',big:'4 / 3 / 5 / 4'};
+ $('ufh-zones').innerHTML=project.rooms.map(room=>{const z=result.zones.find(z=>z.id===room.id),walls=xpsWalls(project,room.id),ts=[...new Set(walls.map(s=>num(s.xps.thicknessMm/10)))];return '<div class="zone-cell"'+''+'><button class="btn btn-block" type="button" data-action="select-zone" data-room="'+esc(room.id)+'" aria-pressed="'+(rankScope===room.id)+'"><span class="zone-content"><span>'+esc(room.name)+'</span><span class="tabular-nums">'+num(z.temperatureC)+'℃ · '+num(room.areaM2,2)+'㎡</span><span class="text-small">XPS '+(ts.length===1?ts[0]+' cm':ts.length?'分墙设置':'未联动')+'</span></span></button></div>';}).join('');
+}
+function renderPipeView(){
+ if(pipeRoom&&!project.rooms.some(r=>r.id===pipeRoom))pipeRoom='';
+ if(pipeLoop&&!project.loops.some(l=>l.id===pipeLoop))pipeLoop='';
+ $('ufh-pipe-room').innerHTML=options([['','全屋管路'],...roomOptions()],pipeRoom);
+ $('ufh-pipe-loop').innerHTML=options([['','全部回路'],...project.loops.map(l=>[l.id,l.name])],pipeLoop);
+ const view=pipeLayout.views[pipeRoom||'whole'],knownRooms=pipeLayout.rooms.filter(r=>project.rooms.some(p=>p.id===r.id));
+ const matched=project.rooms.length===sample.rooms.length&&sample.rooms.every(r=>project.rooms.some(p=>p.id===r.id));
+ const parts=view&&(!pipeRoom?matched:true)?view.parts.filter(p=>project.loops.some(l=>l.id===p.loopId)&&(!pipeLoop||p.loopId===pipeLoop)):[];
+ const name=project.rooms.find(r=>r.id===pipeRoom)?.name??'全屋';
+ const kitchenActive=!!project.kitchenCorridor?.enabled;
+ $('ufh-pipe-summary').textContent=name+' · '+(parts.length?[...new Set(parts.map(p=>p.loopId))].join(' / '):'暂无匹配的管路')+(pipeRoom?(view?.parts.some(p=>p.kind==='coil')?' · 当前计算间距 '+project.rooms.find(r=>r.id===pipeRoom).ground.spacingMm/10+' cm':pipeRoom==='kitchen'&&kitchenActive?' · 十根过路管供热（热计算情景）':' · 本图无独立盘管'):'');
+ const matches=matched&&project.rooms.every(r=>Math.abs(r.areaM2-pipeLayout.referenceRoomAreas[r.id])<1e-6&&r.ground.spacingMm===(r.id==='kitchen'&&kitchenActive?100:pipeLayout.spacingByRoom[r.id]))&&project.loops.length===5&&project.loops.every(l=>Math.abs(l.lengthM-pipeLayout.loopLengthsWithRisers[l.id])<.001);
+ $('ufh-pipe-match').textContent=matches?'房间面积、卧室及卫生间主间距、回路管长与新图一致。'+(kitchenActive?' 厨房1 m通道仅叠加热计算，图中仍为原过路路径，尚未重新排管校核。':''):'当前参数与这版新图不完全一致；以下仍为已绘制方案参考，不会自动重排。';
+ $('ufh-pipe-note').textContent='两卧室及卫生间主盘管100 mm，客餐厅150 mm；未改连接带保留150 mm等效间距。'+(kitchenActive?'厨房按1 m宽、每根'+num(project.kitchenCorridor.lengthM,1)+' m裸管，供水→主房间→回水顺序计算，不重复增加回路管长；图中厨房路径仅供定位，拟议通道宽度与排布待现场复核。':'厨房连续套管余热基础情景暂不计。')+' 修改参数不自动重排；图内长度不含立管。';
+ if(!parts.length){$('ufh-pipe-stage').innerHTML='<div class="text-small">'+(view?'当前筛选没有管段；可切换回路或房间。':'此房间尚未关联管路几何图。')+'</div>';$('ufh-pipe-table').innerHTML='';return;}
+ const width=Math.max(240,$('ufh-pipe-stage').clientWidth),baseSize=parseFloat(getComputedStyle(root).fontSize)||14;
+ const [left,top,right,bottom]=view.bounds,dx=right-left,dy=bottom-top,hasManifold=!pipeRoom||pipeRoom==='kitchen';
+ const padding=16,rightPadding=hasManifold?92:16,height=Math.min(baseSize*36,(width-padding-rightPadding)*dy/dx+padding*2);
+ const scale=Math.min((width-padding-rightPadding)/dx,(height-padding*2)/dy),ox=(width-rightPadding+padding-dx*scale)/2,oy=padding;
+ const point=p=>[ox+(p[0]-left)*scale,oy+(p[1]-top)*scale],coord=v=>Number(v.toFixed(2));
+ const rect=(r,extra='')=>{const a=point([r[0],r[1]]);return '<rect x="'+coord(a[0])+'" y="'+coord(a[1])+'" width="'+coord((r[2]-r[0])*scale)+'" height="'+coord((r[3]-r[1])*scale)+'" '+extra+'/>';};
+ const relevantRects=pipeRoom?view.rects:knownRooms.flatMap(r=>r.rects),clipId='ufh-pipe-clip';
+ let svg='<svg class="pipe-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-labelledby="ufh-pipe-title ufh-pipe-desc"><title id="ufh-pipe-title">'+esc(name)+'新管路分布</title><desc id="ufh-pipe-desc">'+esc(parts.map(p=>p.loopId+' '+p.name).join('；'))+'。实线盘管，虚线连接和过路管。参考图不随热工参数自动重排。</desc><defs><clipPath id="'+clipId+'">'+relevantRects.map(r=>rect(r)).join('')+'</clipPath></defs>';
+ svg+='<g fill="color-mix(in srgb,var(--foreground) 3%,transparent)" stroke="var(--border)" stroke-width="1">'+relevantRects.map(r=>rect(r)).join('')+'</g>';
+ svg+='<g clip-path="url(#'+clipId+')">'+[...pipeLayout.cabinets,...pipeLayout.fixtures].map(r=>rect(r,'fill="var(--muted)" stroke="var(--border)" stroke-width="1"')).join('');
+ for(const p of parts){const color='var(--viz-series-'+(Number(p.loopId.slice(1))||1)+')';
+  for(const line of p.lines){const path=line.map((p,i)=>{const v=point(p);return (i?'L':'M')+coord(v[0])+','+coord(v[1]);}).join('');
+   svg+='<path data-pipe-loop="'+esc(p.loopId)+'" data-pipe-kind="'+p.kind+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(p.kind==='coil'?2:1.8)+'"'+(p.kind==='coil'?'':' stroke-dasharray="6 3"')+' stroke-linejoin="round" stroke-linecap="round" data-tooltip="'+esc(p.loopId+' · '+p.name)+'"/>';}}
+ svg+='</g>';
+ if(hasManifold){const m=pipeLayout.manifold,a=point([m[2],(m[1]+m[3])/2]);svg+=rect(m,'fill="var(--foreground)"')+'<text x="'+coord(a[0]+7)+'" y="'+coord(a[1])+'" fill="currentColor" dominant-baseline="middle">分集水器</text>';}
+ const rulerM=dx<4?.5:1,rulerY=height-7,rulerX=ox;svg+='<line x1="'+coord(rulerX)+'" y1="'+coord(rulerY)+'" x2="'+coord(rulerX+rulerM*scale)+'" y2="'+coord(rulerY)+'" stroke="var(--foreground)"/><text x="'+coord(rulerX+rulerM*scale+6)+'" y="'+coord(rulerY)+'" fill="currentColor" dominant-baseline="middle">'+rulerM+' m</text></svg>';
+ $('ufh-pipe-stage').innerHTML=svg;
+ const rows=[...new Set(parts.map(p=>p.loopId))].sort().map(id=>({id,coil:parts.filter(p=>p.loopId===id&&p.kind==='coil').reduce((s,p)=>s+p.lengthM,0),transit:parts.filter(p=>p.loopId===id&&p.kind!=='coil').reduce((s,p)=>s+p.lengthM,0)}));
+ $('ufh-pipe-table').innerHTML='<table class="table table-sm"><thead><tr><th>回路</th><th>图内盘管</th><th>图内连接 / 过路</th></tr></thead><tbody>'+rows.map(r=>'<tr data-pipe-row="'+r.id+'"><td class="text-nowrap"><span class="pipe-swatch" style="background:var(--viz-series-'+Number(r.id.slice(1))+')"></span>'+r.id+'</td><td class="tabular-nums">'+num(r.coil)+' m</td><td class="tabular-nums">'+num(r.transit)+' m</td></tr>').join('')+'</tbody></table>';
+}
+function wallXpsEditor(s,path){
+ if(!isOutdoorWall(project,s))return '';
+ return '<label class="form-check"><input class="form-check-input" id="ufh-wall-xps" type="checkbox"'+(s.xps?' checked':'')+'><span class="form-check-label">此外墙参与XPS厚度联动</span></label>'+(s.xps?'<div class="fields">'+field('本墙XPS厚度 mm',path+'.xps.thicknessMm')+field('本墙XPS导热系数',path+'.xps.conductivity')+field('除XPS外墙体及表面热阻 ㎡K/W',path+'.xps.otherResistance')+'</div><div class="text-small">本墙 U '+num(surfaceU(s),3)+' W/(㎡·K)</div>':'');
+}
+function roomEditor(){
+ roomIndex=Math.min(roomIndex,project.rooms.length-1);const r=project.rooms[roomIndex],path='rooms.'+roomIndex;
+ if(!r)return '<div>请先添加房间。</div>';
+ const g=path+'.ground';
+ return '<div class="viz-row"><label>当前房间 <select class="form-select" id="ufh-room-select">'+options(project.rooms.map((r,i)=>[i,r.name]),roomIndex)+'</select></label><button class="btn" data-action="add-room">新增房间</button><button class="btn" data-action="delete-room">删除此房间</button></div><div class="fields">'+
+ field('房间名称',path+'.name','text')+field('室内净面积 ㎡',path+'.areaM2')+field('净层高 m',path+'.heightM')+field('目标室温 ℃',path+'.targetC')+
+ field('运行换气次数 次/小时',path+'.infiltrationACH')+field('换气及热桥连接环境',path+'.ventEnvId','text',envOptions())+field('热桥热导 W/K',path+'.thermalBridgeWperK')+field('人员 / 电器等得热 W',path+'.gainsW')+'</div>'+
+ '<details><summary>本房间的地暖地面构造</summary><div class="fields">'+
+ field('管间距 mm',g+'.spacingMm')+field('管顶覆盖层厚度 mm',g+'.coverMm')+field('填充层导热 W/(m·K)',g+'.screedK')+field('面层热阻 ㎡K/W',g+'.finishR')+field('管下保温热阻 ㎡K/W',g+'.insulationR')+field('地暖下方环境',g+'.belowEnvId','text',envOptions())+
+ field('楼板厚度 mm',g+'.slabMm')+field('楼板导热 W/(m·K)',g+'.slabK')+field('下侧抹灰厚度 mm',g+'.plasterMm')+field('抹灰导热 W/(m·K)',g+'.plasterK')+field('楼下顶棚表面换热 W/(㎡K)',g+'.ceilingH')+'</div></details>'+
+ '<div class="text-small text-muted">有效供热面积在“地暖回路”的分段中填写，同一房间各段面积相加；不同回路覆盖面积应避免重复。</div>';
+}
+function environmentEditor(){return '<div class="viz-row"><button class="btn" data-action="add-env">新增环境</button></div>'+project.environments.map((e,i)=>'<div class="stack"><div class="fields">'+
+ field('环境名称','environments.'+i+'.name','text')+field('类型','environments.'+i+'.kind','text',[['outdoor','室外'],['fixed','固定温度空间']])+range('空气温度','environments.'+i+'.temperatureC',-50,40)+'</div><div><button class="btn" data-action="delete-env" data-index="'+i+'">删除 '+esc(e.name)+'</button></div></div>').join('<hr>');}
+function airEditor(){return '<h3>房间间空气交换（情景参数）</h3><div class="text-small text-muted">填写双向交换风量，不是室外新风量；0表示此处不计门口空气交换。没有实测时请只作敏感性比较。</div>'+ (project.airLinks??[]).map((l,i)=>'<div class="fields">'+field('连接名称','airLinks.'+i+'.name','text')+field('房间A','airLinks.'+i+'.a','text',roomOptions())+field('房间B','airLinks.'+i+'.b','text',roomOptions())+field('交换风量 m³/h','airLinks.'+i+'.airflowM3h')+'</div><div><button class="btn" data-action="delete-air" data-index="'+i+'">删除空气交换连接</button></div>').join('')+'<div><button class="btn" data-action="add-air">添加空气交换连接</button></div>';}
+function surfaceEditor(){
+ surfaceIndex=Math.min(surfaceIndex,project.surfaces.length-1);
+ const actions='<div class="viz-row"><button class="btn" data-action="add-wall">新增墙</button><button class="btn" data-action="add-window">新增窗</button><button class="btn" data-action="add-door">新增门</button><button class="btn" data-action="add-ceiling">新增顶棚</button><button class="btn" data-action="add-floor">新增未铺管地板</button></div>';
+ const s=project.surfaces[surfaceIndex];if(!s)return actions+'<div>尚未录入围护构件。</div>';
+ const b=project.environments.map(e=>['env:'+e.id,e.name]).concat(project.rooms.filter(r=>r.id!==s.roomId).map(r=>['room:'+r.id,'内部房间：'+r.name]));
+ const path='surfaces.'+surfaceIndex;
+ let layer='';
+ if(s.mode==='layers')layer='<div class="fields">'+field('内侧表面热阻 ㎡K/W',path+'.rInside')+field('另一侧表面热阻 ㎡K/W',path+'.rOther')+'</div>'+s.layers.map((l,i)=>'<div class="fields">'+field('材料名称',path+'.layers.'+i+'.name','text')+field('厚度 mm',path+'.layers.'+i+'.thicknessMm')+field('导热系数 W/(m·K)',path+'.layers.'+i+'.conductivity')+'</div><div><button class="btn" data-action="delete-layer" data-index="'+i+'">删除此材料层</button></div>').join('')+'<div class="viz-row"><button class="btn" data-action="add-layer">添加材料层</button><span class="text-small">计算 U：'+(Number.isFinite(surfaceU(s))?surfaceU(s).toFixed(3):'—')+' W/(㎡K)</span></div>';
+ return actions+'<div class="viz-row"><label>当前构件 <select class="form-select" id="ufh-surface-select">'+options(project.surfaces.map((x,i)=>[i,x.name]),surfaceIndex)+'</select></label><button class="btn" data-action="delete-surface">删除此构件</button></div><div class="fields">'+
+ field('构件名称',path+'.name','text')+field('所属房间',path+'.roomId','text',roomOptions())+field('类型',path+'.kind','text',Object.entries(surfaceKinds))+field('单项净面积 ㎡',path+'.areaM2')+field('相同构件数量',path+'.quantity','number',null,'1')+field('另一侧环境 / 房间',path+'.boundary','text',b)+(s.xps?'':field('热工参数输入',path+'.mode','text',[['u','直接填写 U'],['layers','按材料层计算']]))+
+ (s.mode==='u'&&!s.xps?field('总传热系数 U W/(㎡K)',path+'.U'):'')+'</div>'+wallXpsEditor(s,path)+layer+
+ '<div class="table-responsive"><table class="table table-sm"><thead><tr><th>构件</th><th>净面积合计</th><th>U</th><th></th></tr></thead><tbody>'+project.surfaces.map((x,i)=>'<tr><td>'+esc(x.name)+'</td><td class="tabular-nums">'+(x.areaM2*x.quantity).toFixed(2)+'㎡</td><td class="tabular-nums">'+surfaceU(x).toFixed(2)+'</td><td><button class="btn" data-action="select-surface" data-index="'+i+'">编辑</button></td></tr>').join('')+'</tbody></table></div>';
+}
+function loopEditor(){
+ loopIndex=Math.min(loopIndex,project.loops.length-1);const l=project.loops[loopIndex];
+ const add='<div class="viz-row"><button class="btn" data-action="add-loop">新增回路</button></div>';
+ if(!l)return add+'<div>没有供暖回路，模型将计算无地暖输入时的热平衡。</div>';
+ const path='loops.'+loopIndex;
+ return add+'<div class="viz-row"><label>当前回路 <select class="form-select" id="ufh-loop-select">'+options(project.loops.map((x,i)=>[i,x.name]),loopIndex)+'</select></label><button class="btn" data-action="delete-loop">删除此回路</button></div><div class="fields">'+
+ field('回路名称',path+'.name','text')+field('运行管长 m',path+'.lengthM')+field('实测 / 设定流量 L/min',path+'.flowLmin')+field('管外径 mm',path+'.outerDiameterMm')+field('管壁厚度 mm',path+'.wallMm')+field('管材导热 W/(m·K)',path+'.pipeK')+'</div><div class="text-small">沿水流方向逐段填写；跨房间回路按实际先后顺序排列。</div>'+
+ l.segments.map((s,i)=>'<div class="fields">'+field('第'+(i+1)+'段所属房间',path+'.segments.'+i+'.roomId','text',roomOptions())+field('有效供热面积 ㎡',path+'.segments.'+i+'.areaM2')+field('分段间距 mm（0/空＝随房间）',path+'.segments.'+i+'.spacingMm')+'</div><div class="viz-row"><button class="btn" data-action="segment-up" data-index="'+i+'">上移</button><button class="btn" data-action="segment-down" data-index="'+i+'">下移</button><button class="btn" data-action="delete-segment" data-index="'+i+'">删除分段</button></div>').join('')+
+ '<div><button class="btn" data-action="add-segment">添加供热分段</button></div>';
+}
+function jsonEditor(){return '<div class="viz-row"><button class="btn" data-action="generate-json">生成当前 JSON</button><button class="btn" data-action="download-json">下载 JSON 文件</button><button class="btn btn-primary" data-action="apply-json">应用下方 JSON</button></div><label class="field">导入 JSON 文件<input class="form-control" id="ufh-json-file" type="file" accept=".json,application/json"></label><label class="field" for="ufh-json-text">项目 JSON（可粘贴、编辑和复制）<textarea class="form-control" id="ufh-json-text" rows="12" spellcheck="false"></textarea></label><div class="text-small text-muted">支持本版通用项目 JSON，以及旧版包含 zones / loops 的 case.json。旧版滑块状态单独文件不能代替完整项目。</div>';}
+function renderEditor(){
+ renderQuick();
+ $('ufh-tabs').innerHTML=Object.entries(tabs).map(([k,v])=>'<button class="btn" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+v+'</button>').join('');
+ $('ufh-project-name').value=project.name??'';$('ufh-supply').value=project.supplyC;$('ufh-supply-value').textContent=num(project.supplyC,2)+'℃';
+ $('ufh-editor').innerHTML=({rooms:roomEditor,surfaces:surfaceEditor,environments:environmentEditor,loops:loopEditor,json:jsonEditor}[tab])();
+ if(tab==='environments')$('ufh-editor').insertAdjacentHTML('beforeend',airEditor());
+ const audit=project.notes?.parameterStatus??[];
+ $('ufh-audit').innerHTML=(project.notes?.modelCaveat?'<div class="text-small">'+esc(project.notes.modelCaveat)+'</div>':'')+(audit.length?'<details><summary>参数来源与待核实项（'+audit.length+'项）</summary><div class="table-responsive"><table class="table table-sm"><thead><tr><th>状态</th><th>参数</th><th>初始值 / 缺项</th><th>依据 / 处理</th></tr></thead><tbody>'+audit.map(x=>'<tr><td>'+esc(x.status)+'</td><td>'+esc(x.label)+'</td><td>'+esc(x.value)+'</td><td>'+esc(x.basis)+'</td></tr>').join('')+'</tbody></table></div></details>':'');
+ if(tab==='json')$('ufh-json-text').value=JSON.stringify(project,null,2);
+}
+const num=(v,d=1)=>Number.isFinite(v)?v.toFixed(d):'—';
+function computeCore(save=false){
+ try{
+  const data=calculateProject(project,rankGroup,rankScope||null),r=data.result,b=data.breakdown;
+  syncKitchenControls(r);
+  renderZones(r);
+  renderPipeView();
+  const area=project.rooms.reduce((s,x)=>s+x.areaM2,0),mean=r.zones.reduce((s,z)=>s+z.temperatureC*project.rooms.find(x=>x.id===z.id).areaM2,0)/area;
+  $('ufh-results').innerHTML=resultMarkup(data);syncNavigation();targetPanelMarkup();
+  if(save){const saved={baseVersion:stateVersion,projectDelta:projectDelta(sample,project),targetSettings:[...targetOptions],pageRoom,pageDetail,tab,rankScope,rankGroup,xpsScope,pipeRoom,pipeLoop},priv=new TextEncoder().encode(JSON.stringify(saved)).length<2800000?saved:null;
+   if(!priv)feedback('项目较大，请导出 JSON 保存；聊天状态不保存大型项目。');
+   const snapshot={modelContent:{model:'管长与预算联动水地暖 v3.3（户型编辑，含暂估参数）',targetPreview:targetPreviewSummary(),name:project.name,roomCount:project.rooms.length,surfaceCount:project.surfaces.length,loopCount:project.loops.length,kitchenCorridor:project.kitchenCorridor??null,rankingScope:rankScope||'whole-home',pipeView:{room:pipeRoom||'whole-home',loop:pipeLoop||'all',geometry:pipeLayout.layoutId},xpsByRoom:project.rooms.map(room=>({name:room.name,walls:xpsWalls(project,room.id).map(s=>({thicknessMm:s.xps.thicknessMm,conductivity:s.xps.conductivity,U:surfaceU(s)}))})),temperatures:r.zones.map(z=>({name:project.rooms.find(x=>x.id===z.id).name,temperatureC:Number(z.temperatureC.toFixed(1))})),airLinks:project.airLinks,topLosses:b.entries.slice(0,3)},privateContent:priv};
+   if(new TextEncoder().encode(JSON.stringify(snapshot)).length>3000000){snapshot.privateContent=null;snapshot.modelContent={model:'水地暖 v2.5',name:project.name,roomCount:project.rooms.length,kitchenCorridor:project.kitchenCorridor??null,supplyC:project.supplyC,temperatures:r.zones.map(z=>({id:z.id,temperatureC:Number(z.temperatureC.toFixed(1))}))};feedback('项目较大，请导出 JSON 保存；聊天状态只保存计算摘要。');}
+   lastPublished=JSON.stringify(snapshot);window.openai?.setWidgetState?.(snapshot)?.catch(()=>{});
+  }
+ }catch(e){$('ufh-results').innerHTML='<div class="text-destructive" role="alert">'+esc(e.message)+'</div>';}
+}
+function updateAll(save=true){clearTimeout(timer);renderEditor();syncNavigation(true);compute(save);}
+function newRoom(){const id=projectId('room');return {id,name:'新房间',areaM2:15,heightM:2.8,targetC:20,infiltrationACH:.3,thermalBridgeWperK:0,gainsW:0,ventEnvId:project.environments[0].id,ground:{...projectGroundDefaults,belowEnvId:project.environments.find(e=>e.kind==='fixed')?.id??project.environments[0].id}};}
+function newLoop(roomId){const room=project.rooms.find(x=>x.id===roomId);const used=project.loops.flatMap(l=>l.segments).filter(s=>s.roomId===roomId).reduce((s,x)=>s+x.areaM2,0);return {id:projectId('loop'),name:'新回路',lengthM:60,flowLmin:1.6,outerDiameterMm:16,wallMm:2.2,pipeK:.35,segments:[{roomId,areaM2:Math.max(.1,Math.min(10,room.areaM2-used))}]};}
+function applyJSON(text){const next=parseProject(text);calculateProject(next);hasPendingEdits=false;lastComparison=null;project=copy(next);pageRoom='';pageDetail='settings';roomIndex=surfaceIndex=loopIndex=0;rankScope=xpsScope=pipeRoom=pipeLoop='';feedback('JSON 已导入并重新计算。');updateAll(true);}
+function selectZone(id){navigateRoom(id);}
+function detachKitchenPreset(){delete project.kitchenCorridor;for(const l of project.loops)for(const s of l.segments)delete s.kitchenCorridorPart;}
+root.addEventListener('input',e=>{
+ const t=e.target;if(t.type!=='range')return;
+ if(t.id==='ufh-xps-thickness'){try{setExteriorXps(project,{thicknessMm:Number(t.value)},xpsScope);syncXpsControls(false);feedback('');clearTimeout(timer);timer=setTimeout(()=>compute(true),100);}catch(err){feedback(err.message);}return;}
+ if(!t.dataset.path)return;const path=t.dataset.path;if(project.kitchenCorridor&&path==='rooms.'+project.rooms.findIndex(r=>r.id==='kitchen')+'.ground.spacingMm')detachKitchenPreset();try{setValue(path,Number(t.value));if(path.endsWith('.spacingMm')){for(const input of root.querySelectorAll('[data-path$=".lengthM"]'))input.value=Number(at(input.dataset.path).toFixed(4));}}catch(err){feedback(err.message);return;}if(path==='supplyC')$('ufh-supply-value').textContent=project.supplyC+'℃';
+ root.querySelectorAll('[data-range-label="'+path+'"]').forEach(label=>label.textContent=t.value+'℃');root.querySelectorAll('[data-path="'+path+'"]').forEach(input=>input.value=t.value);
+ clearTimeout(timer);timer=setTimeout(()=>compute(true),100);
+});
+function setValue(path,value){const match=path.match(/^rooms\.(\d+)\.ground\.spacingMm$/);if(match){changeRoomSpacing(project,project.rooms[Number(match[1])].id,value,pipeLayout);return;}const manual=path.match(/^loops\.(\d+)\.lengthM$/);if(manual)delete project.loops[Number(manual[1])].lengthEstimate;const keys=path.split('.');if(keys.some(k=>['__proto__','constructor','prototype'].includes(k)))throw Error('无效字段');let obj=project;for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;}
+root.addEventListener('change',async e=>{
+ try{const t=e.target;
+  if(t.id==='ufh-kitchen-enabled'||t.id==='ufh-kitchen-length'){const before=copy(project);try{setKitchenCorridor(project,$('ufh-kitchen-enabled').checked,Number($('ufh-kitchen-length').value));validateProject(project);}catch(err){project=before;syncKitchenControls();throw err;}feedback('');updateAll();return;}
+  if(t.id==='ufh-json-file'){if(t.files?.[0]){if(t.files[0].size>3000000)throw Error('JSON文件超过3MB');applyJSON(await t.files[0].text());}return;}
+  if(t.id==='ufh-pipe-room'){pipeRoom=t.value;compute(true);return;}
+  if(t.id==='ufh-pipe-loop'){pipeLoop=t.value;compute(true);return;}
+  if(t.id==='ufh-xps-scope'){selectZone(t.value);return;}
+  if(t.id==='ufh-xps-k'){if(!t.value.trim())throw Error('请填写XPS导热系数');setExteriorXps(project,{conductivity:Number(t.value)},xpsScope);feedback('');updateAll();return;}
+  if(t.id==='ufh-xps-thickness'){clearTimeout(timer);renderEditor();compute(true);return;}
+  if(t.id==='ufh-wall-xps'){
+   const s=project.surfaces[surfaceIndex],u=surfaceU(s);
+   if(t.checked){if(s.mode!=='u')throw Error('请先切换为直接填写U值，再启用XPS联动');const other=1/u-.1/.033;if(other<.05)throw Error('该U值与10cm XPS不相容，请先核对墙体构造和U值');s.xps={thicknessMm:100,conductivity:.033,otherResistance:other};}
+   else{s.U=u;delete s.xps;}updateAll();return;
+  }
+  if(t.id==='ufh-room-select'){roomIndex=Number(t.value);renderEditor();return;}
+  if(t.id==='ufh-surface-select'){surfaceIndex=Number(t.value);renderEditor();return;}
+  if(t.id==='ufh-loop-select'){loopIndex=Number(t.value);renderEditor();return;}
+  if(t.id==='ufh-rank-group'){rankGroup=t.value;compute(true);return;}
+  if(t.id==='ufh-rank-scope'){selectZone(t.value);return;}
+  if(!t.dataset.path||t.type==='range')return;
+  if(project.kitchenCorridor&&(/^loops\.\d+\.segments\./.test(t.dataset.path)||t.dataset.path==='rooms.'+project.rooms.findIndex(r=>r.id==='kitchen')+'.ground.spacingMm'))detachKitchenPreset();
+  setValue(t.dataset.path,t.type==='number'?(t.value.trim()===''?null:Number(t.value)):t.value);
+  for(const s of project.surfaces){if(s.xps){s.U=surfaceU(s);if(!isOutdoorWall(project,s)){delete s.xps;}}}
+  if(t.dataset.path.endsWith('.mode')&&t.value==='layers'){const s=project.surfaces[surfaceIndex];if(!s.layers?.length)s.layers=[{name:'材料层',thicknessMm:200,conductivity:1.4}];s.rInside??=.11;s.rOther=project.environments.find(x=>'env:'+x.id===s.boundary)?.kind==='outdoor' ? .04 : .11;}
+  feedback('');updateAll();
+ }catch(err){feedback(err.message);}
+});
+root.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return;
+ if(btn.dataset.tab){pageRoom='project';syncNavigation();tab=btn.dataset.tab;$('ufh-details').open=true;renderEditor();return;}
+ const a=btn.dataset.action,i=Number(btn.dataset.index);if(!a)return;
+ try{feedback('');
+  if(project.kitchenCorridor&&['add-room','delete-room','add-loop','delete-loop','add-segment','delete-segment','segment-up','segment-down'].includes(a))detachKitchenPreset();
+  if(a==='select-zone'){selectZone(btn.dataset.room);return;}
+  if(a==='generate-json'){$('ufh-json-text').value=serializeProject(project);feedback('已生成当前项目 JSON，可复制或下载。');return;}
+  if(a==='apply-json'){applyJSON($('ufh-json-text').value);return;}
+  if(a==='download-json'){const text=serializeProject(project);if(offlineExport){window.parent.postMessage({type:'ufh-download-json',text},'*');}else{const link=document.createElement('a');link.href='data:application/json;charset=utf-8,'+encodeURIComponent(text);link.download='water-floor-project.json';link.addEventListener('click',event=>event.stopPropagation());root.appendChild(link);link.click();link.remove();}feedback('已发起下载；也可从文本框复制完整 JSON。');return;}
+  if(a==='example'||a==='open-example'){pageRoom='';pageDetail='settings';project=copy(sample);roomIndex=surfaceIndex=loopIndex=0;rankScope=xpsScope=pipeRoom=pipeLoop='';if(a==='open-example'){project.name='示例户型五房间｜各门口交换200m³/h敏感性情景';project.airLinks.forEach(l=>l.airflowM3h=200);}}
+  if(a==='blank'){fpOpen(true);return;}
+  if(a==='legacy-blank'){pageRoom='project';pageDetail='settings';project={schemaVersion:'2.1',name:'新水地暖项目',supplyC:40,environments:[{id:'outside',name:'室外',kind:'outdoor',temperatureC:-10},{id:'below',name:'楼下',kind:'fixed',temperatureC:20}],rooms:[],surfaces:[],loops:[],airLinks:[]};project.rooms.push(newRoom());project.loops.push(newLoop(project.rooms[0].id));roomIndex=surfaceIndex=loopIndex=0;rankScope=xpsScope=pipeRoom=pipeLoop='';tab='rooms';$('ufh-details').open=true;}
+  if(a==='add-room'){project.rooms.push(newRoom());roomIndex=project.rooms.length-1;project.loops.push(newLoop(project.rooms[roomIndex].id));}
+  if(a==='delete-room'){if(project.rooms.length===1)throw Error('至少保留一个房间');const id=project.rooms[roomIndex].id;project.surfaces=project.surfaces.filter(s=>s.roomId!==id&&s.boundary!=='room:'+id);project.loops.forEach(l=>l.segments=l.segments.filter(s=>s.roomId!==id));project.loops=project.loops.filter(l=>l.segments.length);project.airLinks=project.airLinks?.filter(l=>l.a!==id&&l.b!==id);project.rooms.splice(roomIndex,1);if(project.floorPlan)project.floorPlan.regions=project.floorPlan.regions.filter(g=>g.roomId!==id);roomIndex=0;rankScope=xpsScope='';}
+  if(a==='add-env')project.environments.push({id:projectId('env'),name:'新相邻环境',kind:'fixed',temperatureC:10});
+  if(a==='add-air'){if(project.rooms.length<2)throw Error('空气交换至少需要两个房间');project.schemaVersion='2.1';project.airLinks??=[];project.airLinks.push({id:projectId('air'),name:'房间空气交换',a:project.rooms[0].id,b:project.rooms[1].id,airflowM3h:0});}
+  if(a==='delete-air')project.airLinks.splice(i,1);
+  if(a==='delete-env'){const id=project.environments[i].id;if(project.environments.length===1||project.rooms.some(r=>r.ventEnvId===id||r.ground.belowEnvId===id)||project.surfaces.some(s=>s.boundary==='env:'+id))throw Error('此环境仍被引用或是最后一个环境，请先修改引用');project.environments.splice(i,1);}
+  if(a.startsWith('add-')&&['wall','window','door','ceiling','floor'].includes(a.slice(4))){const kind=a.slice(4);project.surfaces.push({id:projectId(kind),name:'新'+surfaceKinds[kind],kind,roomId:project.rooms[Math.max(0,roomIndex)].id,areaM2:kind==='window'?2:5,quantity:1,mode:'u',U:kind==='window'?1.3:.3,boundary:'env:'+project.environments[0].id,rInside:.11,rOther:.04,layers:[]});surfaceIndex=project.surfaces.length-1;}
+  if(a==='delete-surface')project.surfaces.splice(surfaceIndex,1);
+  if(a==='select-surface')surfaceIndex=i;
+  if(a==='add-layer')project.surfaces[surfaceIndex].layers.push({name:'材料层',thicknessMm:20,conductivity:.7});
+  if(a==='delete-layer')project.surfaces[surfaceIndex].layers.splice(i,1);
+  if(a==='add-loop'){project.loops.push(newLoop(project.rooms[Math.max(0,roomIndex)].id));loopIndex=project.loops.length-1;}
+  if(a==='delete-loop')project.loops.splice(loopIndex,1);
+  if(a==='add-segment')project.loops[loopIndex].segments.push({roomId:project.rooms[0].id,areaM2:1});
+  if(a==='delete-segment')project.loops[loopIndex].segments.splice(i,1);
+  if(a==='segment-up'||a==='segment-down'){const arr=project.loops[loopIndex].segments,j=i+(a==='segment-up'?-1:1);if(j>=0&&j<arr.length)[arr[i],arr[j]]=[arr[j],arr[i]];}
+  updateAll();
+ }catch(err){feedback(err.message);}
+});
+window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.widgetState;if(JSON.stringify(state)===lastPublished)return;if(state?.privateContent?.project||[stateVersion,legacyStateVersion].includes(state?.privateContent?.baseVersion)){restore(state);roomIndex=surfaceIndex=loopIndex=0;updateAll(false);}});
+window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.type==='ufh-offline-export-ready')offlineExport=true;});
+// Room-first navigation; all pages share the same thermal project.
+
+const mainNav=document.createElement('div');mainNav.id='ufh-main-nav';mainNav.className='nav nav-pills';mainNav.setAttribute('role','tablist');mainNav.setAttribute('aria-label','全屋与房间');
+const subNav=document.createElement('div');subNav.id='ufh-sub-nav';subNav.className='viz-row';
+const roomForm=document.createElement('section');roomForm.id='ufh-room-form';roomForm.className='stack';
+const overviewControls=document.createElement('section');overviewControls.id='ufh-global-controls';overviewControls.className='stack';
+const projectControls=document.createElement('section');projectControls.id='ufh-project-controls';projectControls.className='stack';
+const xpsSection=$('ufh-xps-thickness').closest('section'),zoneSection=$('ufh-zones').closest('section');
+const supplySection=$('ufh-supply').parentElement,projectNameSection=$('ufh-project-name').parentElement,projectActions=root.querySelector('[data-action="example"]').parentElement;
+overviewControls.append(supplySection,$('ufh-quick-environments'));
+projectControls.append(projectNameSection,projectActions,$('ufh-details'),$('ufh-audit'));
+root.children[1].after(mainNav,subNav);
+subNav.after($('ufh-feedback'),$('ufh-results'),zoneSection,overviewControls,xpsSection,$('ufh-kitchen-section'),roomForm,$('ufh-pipe-section'),projectControls);
+zoneSection.querySelector('.viz-row').hidden=true;
+$('ufh-xps-scope').parentElement.querySelector('label').hidden=true;$('ufh-xps-scope').hidden=true;
+$('ufh-pipe-room').parentElement.hidden=true;
+root.lastElementChild?.classList.contains('text-muted')&&(root.lastElementChild.hidden=true);
+const workPanel=document.createElement('div');workPanel.id='ufh-work-panel';workPanel.className='stack';workPanel.setAttribute('role','tabpanel');const panelChildren=[];for(let node=mainNav.nextElementSibling;node;node=node.nextElementSibling)panelChildren.push(node);mainNav.after(workPanel);workPanel.append(...panelChildren);
+function controlRange(label,path,min,max,step,unit){const id='ufh-local-'+path.replaceAll('.','-');return '<label class="field" for="'+id+'"><span>'+esc(label)+' <span class="tabular-nums" data-unit-label="'+path+'">'+esc(Number(Number(at(path)).toFixed(2)))+' '+unit+'</span></span><input class="form-range" id="'+id+'" data-path="'+path+'" data-unit="'+unit+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+at(path)+'"></label>';}
+function roomFormMarkup(){
+ const i=project.rooms.findIndex(r=>r.id===pageRoom),r=project.rooms[i];if(!r)return '';const p='rooms.'+i,g=p+'.ground';
+ const walls=project.surfaces.map((s,j)=>[s,j]).filter(([s])=>s.roomId===r.id||s.boundary==='room:'+r.id);
+ const loops=project.loops.map((l,j)=>[l,j]).filter(([l])=>l.segments.some(s=>s.roomId===r.id));
+ return '<h3>房间与舒适目标</h3><div class="fields">'+field('面积 ㎡',p+'.areaM2')+field('净层高 m',p+'.heightM')+field('目标室温 ℃',p+'.targetC')+'</div><div class="fields">'+controlRange('漏风 / 换气',p+'.infiltrationACH',0,2,.05,'次/h')+field('额外得热 W',p+'.gainsW')+field('热桥热导 W/K',p+'.thermalBridgeWperK')+'</div>'+
+ '<h3>本房间地暖</h3><div class="fields">'+controlRange('主盘管间距',g+'.spacingMm',50,300,10,'mm')+controlRange('管顶回填厚度',g+'.coverMm',10,100,5,'mm')+field('面层热阻 ㎡K/W',g+'.finishR')+'</div><details><summary>地面材料与楼下环境</summary><div class="fields">'+field('回填导热 W/(m·K)',g+'.screedK')+field('下保温热阻 ㎡K/W',g+'.insulationR')+field('楼下环境',g+'.belowEnvId','text',envOptions())+field('楼板厚度 mm',g+'.slabMm')+field('楼板导热 W/(m·K)',g+'.slabK')+field('抹灰厚度 mm',g+'.plasterMm')+field('抹灰导热 W/(m·K)',g+'.plasterK')+field('楼下顶棚换热系数',g+'.ceilingH')+'</div></details>'+
+ '<details open><summary>相关回路流量（'+loops.length+'路）</summary><div class="stack">'+loops.map(([l,j])=>{const names=[...new Set(l.segments.map(s=>project.rooms.find(r=>r.id===s.roomId)?.name))];return '<div class="fields">'+controlRange(l.id+' 流量','loops.'+j+'.flowLmin',.1,4,.05,'L/min')+field(l.id+' 运行管长 m','loops.'+j+'.lengthM')+'</div><div class="text-small text-muted">'+esc(l.id+' 同时经过：'+names.join('、'))+'；调整此回路会影响这些房间。</div>';}).join('')+'</div></details>'+
+ '<details><summary>本房间墙窗与相邻环境（'+walls.length+'项）</summary><div class="stack">'+walls.map(([s,j])=>{const q='surfaces.'+j,b=s.boundary.startsWith('env:')?project.environments.findIndex(e=>'env:'+e.id===s.boundary):-1;return '<div class="stack"><h3>'+esc(s.name)+(s.roomId!==r.id?'（共用隔墙）':'')+'</h3><div class="fields">'+field('单项净面积 ㎡',q+'.areaM2')+field('数量',q+'.quantity')+(s.xps?'<div>随本房间外墙XPS联动<br>U '+num(surfaceU(s),3)+' W/(㎡·K)</div>':s.mode==='u'?field('传热系数 U W/(㎡·K)',q+'.U'):'<div>材料层计算 U '+num(surfaceU(s),3)+'</div>')+field(s.roomId===r.id?'另一侧环境':'另一侧（相对'+project.rooms.find(r=>r.id===s.roomId).name+'）',q+'.boundary','text',envOptions().map(([id,name])=>['env:'+id,name]).concat(project.rooms.filter(r=>r.id!==s.roomId).map(r=>['room:'+r.id,r.name])))+(b>=0?field('环境温度 ℃（同名环境共用）','environments.'+b+'.temperatureC'):'')+'</div><div><button class="btn" data-local-surface="'+j+'">完整编辑 / 删除</button></div></div>';}).join('<hr>')+'</div></details><div class="viz-row"><button class="btn" data-local-add="wall">添加墙</button><button class="btn" data-local-add="window">添加窗</button><button class="btn" data-local-advanced="rooms">更多房间设置</button></div>';
+}
+function resultMarkup(data){
+ const r=data.result,b=data.breakdown,room=project.rooms.find(r=>r.id===pageRoom),z=r.zones.find(z=>z.id===pageRoom),area=project.rooms.reduce((s,x)=>s+x.areaM2,0),mean=r.zones.reduce((s,z)=>s+z.temperatureC*project.rooms.find(x=>x.id===z.id).areaM2,0)/area;
+ const stat=(label,value)=>'<div class="card viz-stat"><div>'+label+'</div><div class="viz-stat-value tabular-nums">'+value+'</div></div>';
+ if(pageDetail==='pipes')return '';
+ if(pageDetail==='losses')return '<h3>'+esc(room?.name??'全屋')+'散热排名</h3><label class="field">查看方式<select id="ufh-rank-group" class="form-select">'+options([['category','按类别汇总'],['component','逐构件查看']],rankGroup)+'</select></label><div class="table-responsive"><table id="ufh-loss-ranking" class="table table-sm"><thead><tr><th>排名</th><th>散热位置</th><th>功率 W</th><th>占比</th></tr></thead><tbody>'+b.entries.map(e=>'<tr><td>'+(e.rank??'—')+'</td><td>'+esc(e.name)+(e.heatW<0?'（得热）':'')+'</td><td>'+num(e.heatW,0)+'</td><td>'+(e.sharePercent==null?'—':num(e.sharePercent)+'%')+'</td></tr>').join('')+'</tbody></table></div><div class="text-small text-muted">'+(room?'含向其他房间传热。':'全屋内部传热相互抵消。')+'地暖向楼下分流计入一次；得热不参与散热排名。</div>';
+ return '<div class="viz-grid">'+(room?stat('稳定室温',num(z.temperatureC)+'℃')+stat('距目标 '+num(room.targetC)+'℃',num(Math.max(0,room.targetC-z.temperatureC))+'℃')+stat('地暖向上放热',num(z.upW,0)+' W'):stat('全屋平均室温',num(mean)+'℃')+stat('地暖向上放热',num(r.totalUpW/1000,2)+' kW')+stat('混合回水温度',num(r.meanReturnC)+'℃'))+'</div><div class="text-small text-muted">'+(room?'房间之间存在传热；所有房间同时重算。':'点击房间进入独立设置；公共供水与环境条件在下方调整。')+'</div>';
+}
+function syncNavigation(rebuildForm=false){
+ if(pageRoom!=='project'&&!project.rooms.some(r=>r.id===pageRoom))pageRoom='';
+ const isProject=pageRoom==='project',isRoom=!!pageRoom&&!isProject,settings=pageDetail==='settings';
+ mainNav.innerHTML=[['','全屋总览'],...roomOptions(),['project','项目与数据']].map(([id,name],i)=>'<button type="button" class="nav-link'+(pageRoom===id?' active':'')+'" id="ufh-main-'+i+'" role="tab" aria-selected="'+(pageRoom===id)+'" aria-controls="ufh-work-panel" data-main-room="'+esc(id)+'">'+esc(name)+'</button>').join('');
+ subNav.hidden=isProject;subNav.innerHTML=[['settings',isRoom?'参数与室温':'总览与公共参数'],['losses','散热排名'],['pipes','管路图']].map(([id,name])=>'<button type="button" class="btn" data-detail-view="'+id+'" aria-pressed="'+(id===pageDetail)+'">'+name+'</button>').join('');
+ $('ufh-results').hidden=isProject;zoneSection.hidden=isProject||isRoom||!settings;overviewControls.hidden=isProject||isRoom||!settings;roomForm.hidden=!isRoom||!settings;xpsSection.hidden=isProject||!settings;$('ufh-kitchen-section').hidden=!(pageRoom==='kitchen'&&settings&&project.loops.length===5&&(project.kitchenCorridor||!project.loops.some(l=>l.segments.some(s=>s.roomId==='kitchen'))));
+ $('ufh-pipe-section').hidden=isProject||pageDetail!=='pipes';projectControls.hidden=!isProject;
+ if(rebuildForm&&isRoom){const openStates=roomForm.dataset.room===pageRoom?[...roomForm.querySelectorAll('details')].map(d=>d.open):null;roomForm.innerHTML=roomFormMarkup();roomForm.dataset.room=pageRoom;
+ const air=(project.airLinks??[]).map((l,i)=>[l,i]).filter(([l])=>l.a===pageRoom||l.b===pageRoom);roomForm.insertAdjacentHTML('beforeend','<details><summary>门口空气交换与共用回路细项</summary><div class="stack">'+air.map(([l,i])=>field(l.name+' m³/h','airLinks.'+i+'.airflowM3h')).join('')+'<div><button class="btn" data-local-advanced="loops">管径、管材与分段供热面积</button></div><div class="text-small text-muted">共用回路与同名相邻环境的修改会同步影响其他房间。</div></div></details>');
+ if(openStates)roomForm.querySelectorAll('details').forEach((d,i)=>{if(i<openStates.length)d.open=openStates[i];});}
+ if(isRoom){const roomIndex=project.rooms.findIndex(r=>r.id===pageRoom),spacing=roomForm.querySelector('[data-path="rooms.'+roomIndex+'.ground.spacingMm"]');if(spacing){const inherited=project.loops.some(l=>l.segments.some(s=>s.roomId===pageRoom&&!s.spacingMm&&!s.kitchenCorridorPart));spacing.disabled=!inherited;if(!inherited&&!spacing.parentElement.querySelector('.spacing-note'))spacing.parentElement.insertAdjacentHTML('beforeend','<span class="text-small text-muted spacing-note">本区没有随房间间距变化的主盘管；厨房十管长度请在通道设置中调整。</span>');}}
+ workPanel.setAttribute('aria-labelledby',mainNav.querySelector('[aria-selected="true"]').id);
+ xpsSection.querySelector('h3').textContent=isRoom?'本房间外墙XPS':'统一调整全屋外墙XPS';
+ $('ufh-details').open=isProject;
+}
+function navigateRoom(id,detail='settings'){pageRoom=id;pageDetail=detail;rankScope=xpsScope=pipeRoom=id==='project'?'':id;pipeLoop='';const i=project.rooms.findIndex(r=>r.id===id);if(i>=0)roomIndex=i;updateAll(true);}
+root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-main-room'))navigateRoom(t.dataset.mainRoom);
+ if(t.dataset.detailView){pageDetail=t.dataset.detailView;updateAll(true);}
+ if(t.hasAttribute('data-local-surface')){surfaceIndex=Number(t.dataset.localSurface);tab='surfaces';navigateRoom('project');}
+ if(t.dataset.localAdvanced){tab=t.dataset.localAdvanced;if(tab==='loops')loopIndex=Math.max(0,project.loops.findIndex(l=>l.segments.some(s=>s.roomId===pageRoom)));navigateRoom('project');}
+ if(t.dataset.localAdd){const kind=t.dataset.localAdd;project.surfaces.push({id:projectId(kind),name:'新'+surfaceKinds[kind],kind,roomId:pageRoom,areaM2:kind==='window'?2:5,quantity:1,mode:'u',U:kind==='window'?1.3:.3,boundary:'env:'+project.environments[0].id,rInside:.11,rOther:.04,layers:[]});surfaceIndex=project.surfaces.length-1;tab='surfaces';navigateRoom('project');}
+});
+root.addEventListener('input',e=>{const t=e.target;if(t.dataset.unit)root.querySelectorAll('[data-unit-label="'+t.dataset.path+'"]').forEach(l=>l.textContent=t.value+' '+t.dataset.unit);});
+const prior=window.openai?.widgetState?.privateContent;if(prior?.pageRoom!==undefined){pageRoom=prior.pageRoom;pageDetail=prior.pageDetail??'settings';}
+
+const targetPanel=document.createElement('section');targetPanel.id='ufh-target-panel';targetPanel.className='stack';$('ufh-results').after(targetPanel);
+const targetPlans=new Map(),targetOptions=new Map();let targetBusy=false;
+function restoreTargetOptions(state){targetOptions.clear();for(const pair of state?.privateContent?.targetSettings??[]){if(Array.isArray(pair)&&project.rooms.some(r=>r.id===pair[0]))targetOptions.set(pair[0],pair[1]);}}
+restoreTargetOptions(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.widgetState;if(JSON.stringify(state)===lastPublished)return;restoreTargetOptions(state);targetPanelMarkup();});
+function targetPreviewSummary(){const entry=targetPlans.get(pageRoom);if(!entry?.plan||entry.key!==targetKey()||JSON.stringify(entry.options)!==JSON.stringify(targetOptions.get(pageRoom)))return null;const a=entry.plan;return {roomId:pageRoom,targetC:a.targetC,status:a.status,supplyC:a.supplyC,flows:a.flows,temperatures:a.result.zones.map(z=>({id:z.id,temperatureC:Number(z.temperatureC.toFixed(2))}))};}
+function targetKey(){return JSON.stringify(project);}
+function targetPanelMarkup(){
+ const room=project.rooms.find(r=>r.id===pageRoom);targetPanel.hidden=!room||pageDetail!=='settings';if(!room)return;const wasOpen=targetPanel.querySelector('details')?.open??false;
+ const opts={targetC:room.targetC,strategy:'flow-first',maxFlowLmin:3,maxSupplyC:Math.max(55,Math.ceil(project.supplyC)),...targetOptions.get(pageRoom)},entry=targetPlans.get(pageRoom),valid=entry?.key===targetKey()&&JSON.stringify(entry.options)===JSON.stringify(opts),plan=entry?.plan;
+ targetPanel.innerHTML='<div class="viz-row"><h3>达到目标室温</h3><label class="form-label" for="ufh-target-temperature">目标 ℃（16～28）</label><input id="ufh-target-temperature" class="form-control" type="number" min="16" max="28" step="0.5" value="'+opts.targetC+'"><button class="btn btn-primary" id="ufh-target-calculate"'+(targetBusy?' disabled':'')+'>'+(targetBusy?'正在计算…':'计算调整方案')+'</button></div><details><summary>调整顺序与搜索范围</summary><div class="fields"><label class="field">调整策略<select id="ufh-target-strategy" class="form-select">'+options([['flow-first','先增流量，不足再升供水'],['supply-only','保持当前流量，仅升供水']],opts.strategy)+'</select></label><label class="field">每路流量上限 L/min<input id="ufh-target-flow-max" class="form-control" type="number" min="0.1" max="6" step="0.1" value="'+opts.maxFlowLmin+'"></label><label class="field">供水温度上限 ℃<input id="ufh-target-supply-max" class="form-control" type="number" min="20" max="65" step="0.1" value="'+opts.maxSupplyC+'"></label></div><div class="text-small text-muted">相关回路按相同比例向上限增加；其他回路流量保持当前值。供水温度为全屋共用。上限是试算范围，不是设备额定值；此方案不是唯一或全局最优组合。</div></details>';
+ targetPanel.querySelector('details').open=wasOpen;
+ if(!entry)return;
+ if(entry.error){targetPanel.insertAdjacentHTML('beforeend','<div role="alert" class="text-destructive">'+esc(entry.error)+'</div>');return;}
+ if(!valid){targetPanel.insertAdjacentHTML('beforeend','<div role="status">参数已变化，请重新计算目标室温方案。</div>');return;}
+ const reached=plan.status!=='unreachable',message=plan.status==='already'?'当前已达到目标室温，无需增加供水或流量。':reached?'本方案下，'+room.name+'预计达到 '+num(plan.temperatureC,2)+'℃。':'按此调整策略，在设定上限内仍只能达到 '+num(plan.temperatureC,2)+'℃。';
+ targetPanel.insertAdjacentHTML('beforeend','<div id="ufh-target-status" aria-live="polite">'+esc(message)+'</div><div class="viz-row tabular-nums"><span>供水 '+num(project.supplyC,2)+' → <strong>'+num(plan.supplyC,2)+'℃</strong></span><span>总流量 '+num(project.loops.reduce((s,l)=>s+l.flowLmin,0),2)+' → '+num(plan.flows.reduce((s,l)=>s+l.flowLmin,0),2)+' L/min</span></div><div class="table-responsive"><table class="table table-sm" id="ufh-target-flows"><thead><tr><th>回路</th><th>当前流量</th><th>方案流量 L/min</th><th>直管压降 kPa</th></tr></thead><tbody>'+plan.flows.map((l,i)=>'<tr><td>'+esc(l.id)+(plan.relatedLoopIds.includes(l.id)?'（相关）':'')+'</td><td>'+num(project.loops[i].flowLmin,3)+'</td><td>'+num(l.flowLmin,3)+'</td><td>'+num(plan.result.loops[i].straightPressureKPa,1)+'</td></tr>').join('')+'</tbody></table></div><h3>调整后各房间</h3><div class="table-responsive"><table class="table table-sm" id="ufh-target-rooms"><thead><tr><th>房间</th><th>当前 ℃</th><th>方案 ℃</th><th>变化 ℃</th></tr></thead><tbody>'+plan.result.zones.map((z,i)=>{const old=plan.initial.zones.find(o=>o.id===z.id).temperatureC;return '<tr data-target-room="'+esc(z.id)+'"><td>'+esc(project.rooms.find(r=>r.id===z.id).name)+(z.id===pageRoom?'（本次目标）':'')+'</td><td>'+num(old,2)+'</td><td>'+num(z.temperatureC,2)+'</td><td>'+(z.temperatureC-old>=0?'+':'')+num(z.temperatureC-old,2)+'</td></tr>';}).join('')+'</tbody></table></div><div class="text-small text-muted">沿程受热条带均温最大值约 '+num(plan.result.maxStripSurfaceC)+'℃。尚未按地表限温筛选；直管压降不含阀件。现场能否达到这些流量需要可用压差和设备资料，0.3 MPa静压不能用于确认。</div>'+(reached&&plan.status!=='already'?'<div><button id="ufh-target-apply" class="btn">将此方案应用到模型</button></div>':'')+'<div class="text-small text-muted">此处为预览；点击应用后才改变全屋供水与流量。应用保留完整计算精度，表格数字仅作显示。</div>');
+}
+root.addEventListener('change',e=>{if(!e.target.id.startsWith('ufh-target-'))return;const opts={targetC:Number($('ufh-target-temperature').value),strategy:$('ufh-target-strategy').value,maxFlowLmin:Number($('ufh-target-flow-max').value),maxSupplyC:Number($('ufh-target-supply-max').value)};targetOptions.set(pageRoom,opts);compute(true);});
+root.addEventListener('click',async e=>{const id=e.target.closest('button')?.id;if(id==='ufh-target-calculate'){
+ if(targetBusy)return;const roomId=pageRoom,base=copy(project),key=targetKey(),opts={targetC:project.rooms.find(r=>r.id===roomId).targetC,strategy:'flow-first',maxFlowLmin:3,maxSupplyC:Math.max(55,Math.ceil(project.supplyC)),...targetOptions.get(roomId)};targetOptions.set(roomId,opts);targetBusy=true;targetPanelMarkup();await new Promise(r=>setTimeout(r,30));
+ try{if(opts.targetC<16||opts.targetC>28)throw Error('目标室温需在16～28℃');const plan=reachRoomTarget(base,roomId,opts);targetPlans.set(roomId,{key,options:copy(opts),plan});}catch(err){targetPlans.set(roomId,{key,options:copy(opts),error:err.message});}finally{targetBusy=false;compute(true);}
+ }else if(id==='ufh-target-apply'){const entry=targetPlans.get(pageRoom);if(!entry?.plan||entry.key!==targetKey()||entry.plan.status==='unreachable'){targetPanelMarkup();return;}rememberComparison(project,entry.plan.adjustedProject);project=copy(entry.plan.adjustedProject);project.rooms.find(r=>r.id===pageRoom).targetC=entry.plan.targetC;targetPlans.clear();hasPendingEdits=false;navigateRoom('');feedback('目标方案已应用，下方显示其他房间变化。');}
+});
+
+let appliedProject=copy(project),hasPendingEdits=false,lastComparison=null;
+const applyPanel=document.createElement('section');applyPanel.id='ufh-apply-panel';applyPanel.className='stack';subNav.after(applyPanel);
+const comparisonPanel=document.createElement('section');comparisonPanel.id='ufh-comparison';comparisonPanel.className='stack';zoneSection.after(comparisonPanel);
+function renderApplyPanel(){
+ applyPanel.innerHTML='<div class="viz-row"><button class="btn btn-primary" id="ufh-apply-edits"'+(!hasPendingEdits?' disabled':'')+'>应用修改并查看全屋</button><button class="btn" id="ufh-discard-edits"'+(!hasPendingEdits?' disabled':'')+'>撤销未应用修改</button><button class="btn" id="ufh-reset-initial">载入原五房间示例</button></div><div class="text-small" role="status">'+(hasPendingEdits?'有未应用修改：下方输入是编辑值，室温与排名仍为已应用结果。切换房间可继续编辑；刷新会放弃未应用修改。':'设置已应用。载入原五房间示例会恢复示例户型默认方案、温度、流量、间距及管长。')+'</div>';
+ const sum=p=>p.loops.reduce((a,l)=>a+l.lengthM,0);applyPanel.insertAdjacentHTML('beforeend','<div class="text-small tabular-nums">总运行管长：'+num(sum(appliedProject),2)+' m'+(hasPendingEdits?' → 编辑值 '+num(sum(project),2)+' m':'')+'。主盘管间距变化会联动估算管长，连接管固定；图形不会自动重排。</div>');
+ comparisonPanel.hidden=pageRoom!==''||pageDetail!=='settings';
+ if(!lastComparison){comparisonPanel.innerHTML='';return;}
+ comparisonPanel.innerHTML='<h3>最近一次应用：各房间变化</h3><div class="table-responsive"><table class="table table-sm" id="ufh-applied-comparison"><thead><tr><th>房间</th><th>应用前 ℃</th><th>应用后 ℃</th><th>变化 ℃</th></tr></thead><tbody>'+lastComparison.map(z=>'<tr data-compare-room="'+esc(z.id)+'"><td>'+esc(z.name)+'</td><td>'+num(z.before,2)+'</td><td>'+num(z.after,2)+'</td><td>'+(z.after-z.before>=0?'+':'')+num(z.after-z.before,2)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function rememberComparison(before,after){const a=calculateProject(before).result,b=calculateProject(after).result;lastComparison=b.zones.map(z=>({id:z.id,name:after.rooms.find(r=>r.id===z.id).name,before:a.zones.find(r=>r.id===z.id)?.temperatureC??z.temperatureC,after:z.temperatureC}));}
+function compute(save=false){
+ const working=project;if(hasPendingEdits){project=appliedProject;computeCore(false);project=working;syncXpsControls();targetPanel.hidden=true;}
+ else{appliedProject=copy(project);computeCore(save);}renderApplyPanel();renderCostPanel();
+}
+function startDraft(e){const t=e.target;if(t.id?.startsWith('ufh-target-'))return;if(t.dataset.path||['ufh-xps-thickness','ufh-xps-k','ufh-kitchen-enabled','ufh-kitchen-length','ufh-wall-xps'].includes(t.id)){if(!hasPendingEdits)appliedProject=copy(project);hasPendingEdits=true;renderApplyPanel();}}
+root.addEventListener('input',startDraft,true);root.addEventListener('change',startDraft,true);
+root.addEventListener('click',e=>{const b=e.target.closest('button'),a=b?.dataset.action;if(b?.dataset.localAdd||/^(add-|delete-|segment-)/.test(a??'')){if(!hasPendingEdits)appliedProject=copy(project);hasPendingEdits=true;renderApplyPanel();}},true);
+root.addEventListener('click',e=>{const id=e.target.closest('button')?.id;
+ if(id==='ufh-apply-edits'){try{validateProject(project);rememberComparison(appliedProject,project);for(const r of project.rooms)if(r.targetC!==appliedProject.rooms.find(a=>a.id===r.id)?.targetC)targetOptions.set(r.id,{...targetOptions.get(r.id),targetC:r.targetC});hasPendingEdits=false;targetPlans.clear();navigateRoom('');feedback('修改已应用，下方显示所有房间的温度变化。');}catch(err){feedback('无法应用：'+err.message);}}
+ if(id==='ufh-discard-edits'){project=copy(appliedProject);hasPendingEdits=false;targetPlans.clear();updateAll(true);}
+ if(id==='ufh-reset-initial'){project=copy(sample);appliedProject=copy(sample);hasPendingEdits=false;lastComparison=null;targetPlans.clear();targetOptions.clear();roomIndex=surfaceIndex=loopIndex=0;tab='rooms';navigateRoom('');feedback('已还原示例户型初始设置。');}
+});
+// Imports and loading another example replace the whole project, including a pending draft.
+root.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.action;if(['example','open-example','blank'].includes(a)){hasPendingEdits=false;lastComparison=null;}},true);
+window.addEventListener('openai:set_globals',e=>{if(JSON.stringify(e.detail?.globals?.widgetState)!==lastPublished){hasPendingEdits=false;lastComparison=null;}},true);
+
+const costPanel=document.createElement('section');costPanel.id='ufh-cost-panel';costPanel.className='stack';applyPanel.after(costPanel);
+function renderCostPanel(){
+ costPanel.hidden=pageRoom==='project'||pageDetail!=='settings';
+ const opened=new Set([...costPanel.querySelectorAll('details[open]')].map(x=>x.dataset.costDetail)),c={...costDefaults,...project.costs},draft=estimateCost(project),before=estimateCost(appliedProject);
+ const range=(a,b)=>a==null||b==null?'待填写':'¥'+num(a,2)+(Math.abs(b-a)<.005?'':'～'+num(b,2)),delta=x=>(x>=0?'+':'−')+'¥'+num(Math.abs(x),2);
+ const input=(key,label)=>'<label class="field"><span>'+label+'</span><input class="form-control" type="number" min="0" step="0.01" data-cost-key="'+key+'" value="'+(c[key]??'')+'" placeholder="待报价；无此项填0"></label>';
+ const details=(id,label,body)=>'<details data-cost-detail="'+id+'"'+(opened.has(id)?' open':'')+'><summary>'+label+'</summary><div class="stack">'+body+'</div></details>';
+ const entry=(x,k)=>'<input class="form-control" aria-label="'+esc(x.name)+(k==='quantity'?'数量覆盖':k==='low'?'单价下限':'单价上限')+'" type="number" min="0" step="0.01" data-cost-row="'+x.id+'" data-cost-column="'+k+'" value="'+(c.overrides[x.id]?.[k]??'')+'" placeholder="'+num(k==='quantity'?x.autoQuantity:costBudgetSource.rows.find(r=>r.id===x.id)[k],2)+'">';
+ costPanel.innerHTML='<div class="viz-row"><h3>全屋地暖预算</h3><span id="ufh-cost-total" class="tabular-nums">'+(draft.totalLow==null?'材料及设备 '+range(draft.materialLow,draft.materialHigh):'已列项目合计 '+range(draft.totalLow,draft.totalHigh))+'</span></div>'+
+ '<div id="ufh-cost-change" class="text-small tabular-nums" aria-live="polite">'+(hasPendingEdits?'编辑中材料预算：'+range(before.materialLow,before.materialHigh)+' → '+range(draft.materialLow,draft.materialHigh)+'；下限变化 '+delta(draft.materialLow-before.materialLow)+'，上限变化 '+delta(draft.materialHigh-before.materialHigh)+'。': '当前已应用方案')+'</div>'+
+ '<div class="text-small">'+(draft.missing.length?'施工总价待补：'+draft.missing.join('、')+'。已填项目小计 '+range(draft.knownLow,draft.knownHigh)+'。':'包含下列材料及已填写施工费用。')+'</div>'+
+ '<div class="text-small tabular-nums">运行管长 '+num(draft.lengthM,2)+' m · 分回路预留取整 '+num(draft.purchaseM,2)+' m · 管材计费 '+num(draft.items.find(x=>x.id==='m6').quantity,2)+' m</div>'+
+ details('rules','采购与施工费用设置','<div class="fields">'+input('wastePercent','各回路管材预留 %')+input('roundM','每路向上取整步长 m')+'<label class="field">回填材料方案<select class="form-select" data-cost-key="fillMode">'+options([['site','现场拌制'],['ready','成品混凝土']],c.fillMode)+'</select></label><label class="field">施工人工计价<select class="form-select" data-cost-key="laborBasis">'+options([['area','按房屋净面积 元/㎡'],['length','按运行管长 元/m'],['fixed','整项 元']],c.laborBasis)+'</select></label>'+input('laborLow','施工人工单价下限')+input('laborHigh','施工人工单价上限')+input('transportLow','运输上楼费用下限 元')+input('transportHigh','运输上楼费用上限 元')+input('otherLow','其他费用下限 元')+input('otherHigh','其他费用上限 元')+'</div><label class="form-check"><input class="form-check-input" type="checkbox" data-cost-key="includeControls"'+(c.includeControls?' checked':'')+'><span class="form-check-label">计入自动温控配置</span></label>')+
+ details('groups','费用分类汇总','<div class="table-responsive"><table class="table table-sm" id="ufh-cost-groups"><thead><tr><th>项目</th><th>估算费用</th></tr></thead><tbody>'+draft.groups.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+range(x.low,x.high)+'</td></tr>').join('')+draft.extras.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+range(x.amountLow,x.amountHigh)+'</td></tr>').join('')+'</tbody></table></div>')+
+ details('quotes','材料明细与单价调整','<div class="text-small">初始显示演示单价。展开材料后修改。留空沿用原值；数量留空自动计算，填0取消该项。</div><div id="ufh-cost-items" class="stack">'+draft.items.map(x=>details('quote-'+x.id,esc(x.name)+' · '+num(x.quantity,2)+' '+esc(x.unit)+' · '+range(x.amountLow,x.amountHigh)+(x.modified?'（已调整）':''),'<div class="fields"><label class="field">数量覆盖 '+esc(x.unit)+entry(x,'quantity')+'</label><label class="field">单价下限 元/'+esc(x.unit)+entry(x,'low')+'</label><label class="field">单价上限 元/'+esc(x.unit)+entry(x,'high')+'</label></div><div class="text-small">当前单价 '+range(x.low,x.high)+'/'+esc(x.unit)+'；单价说明：'+esc(x.source)+'</div>')).join('')+'</div>')+
+ details('loops','各回路管长与管材费','<div class="table-responsive"><table id="ufh-cost-loops" class="table table-sm"><thead><tr><th>回路</th><th>运行 m</th><th>取整后 m</th><th>管材费用</th></tr></thead><tbody>'+draft.loops.map(l=>'<tr><td>'+esc(l.id)+'</td><td>'+num(l.lengthM,2)+'</td><td>'+num(l.purchaseM,2)+'</td><td>'+range(l.low,l.high)+'</td></tr>').join('')+'</tbody></table></div>'+(draft.pipeQuantityOverridden?'<div class="text-small">总计费米数已手动覆盖，各回路明细仍按自动裁切量展示。</div>':''))+
+ details('source','价格来源与预算范围','<div class="text-small">默认单价为虚构演示数据，可在材料明细中输入自己的单价。</div><div class="text-small">默认逐路预留7%，向上取整至5m；卡钉按运行管长×3×1.05后取整至100只。板材与反射膜按52.91㎡房屋采购56㎡比例估量。回填按房屋面积与回填体积比例估量，不作为混凝土配合比。</div><div class="text-small">套管、边条和设备数量可在明细中按各项目情况调整。外墙XPS、瓷砖、防水、拆改、热源及采暖主管延伸不在本范围内。</div><div class="text-small">只按裁切米数计费，未按整卷采购取整。地面白晶板预算按2cm，不随外墙XPS滑块改变。实际费用以输入的报价和工程量为准。</div>');
+}
+root.addEventListener('change',e=>{const t=e.target;if(!t.dataset.costKey&&!t.dataset.costRow)return;try{
+ const c=copy({...costDefaults,...project.costs});
+ if(t.dataset.costRow){const id=t.dataset.costRow,k=t.dataset.costColumn;c.overrides[id]={...c.overrides[id]};if(t.value.trim()==='')delete c.overrides[id][k];else c.overrides[id][k]=Number(t.value);if(!Object.keys(c.overrides[id]).length)delete c.overrides[id];}
+ else c[t.dataset.costKey]=t.type==='checkbox'?t.checked:t.type==='number'?(t.value.trim()===''?null:Number(t.value)):t.value;
+ validateCosts(c);if(!hasPendingEdits)appliedProject=copy(project);project.costs=c;hasPendingEdits=true;renderApplyPanel();renderCostPanel();targetPanel.hidden=true;feedback('预算已更新；点击应用保存到方案。');
+ }catch(err){feedback(err.message);renderCostPanel();}});
+
+/*__FLOORPLAN_EDITOR__*/
+updateAll(false);
+let pipeWidth=0;new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(Math.abs(w-pipeWidth)>1){pipeWidth=w;renderPipeView();}}).observe($('ufh-pipe-stage'));
+})();
+</script>
+

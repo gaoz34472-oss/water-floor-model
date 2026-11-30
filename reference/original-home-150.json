@@ -1,0 +1,833 @@
+{
+  "schemaVersion": "2.1",
+  "name": "示例户型五房间｜关门近似｜采用用户分房净墙面积",
+  "supplyC": 42,
+  "environments": [
+    {
+      "id": "outside",
+      "name": "室外（用户工况）",
+      "kind": "outdoor",
+      "temperatureC": -40
+    },
+    {
+      "id": "neighbor",
+      "name": "楼道/邻户（用户假设均温）",
+      "kind": "fixed",
+      "temperatureC": 10
+    },
+    {
+      "id": "below",
+      "name": "楼下（温度待核实）",
+      "kind": "fixed",
+      "temperatureC": 20
+    }
+  ],
+  "rooms": [
+    {
+      "id": "living",
+      "name": "客餐厅",
+      "areaM2": 22.78,
+      "heightM": 3.1,
+      "targetC": 20,
+      "infiltrationACH": 0.3,
+      "thermalBridgeWperK": 0.4060631344736476,
+      "gainsW": 0,
+      "ventEnvId": "outside",
+      "ground": {
+        "spacingMm": 150,
+        "coverMm": 45,
+        "screedK": 1.4,
+        "finishR": 0.015,
+        "insulationR": 0.67,
+        "belowEnvId": "below",
+        "slabMm": 120,
+        "slabK": 1.74,
+        "plasterMm": 10,
+        "plasterK": 0.7,
+        "ceilingH": 6
+      }
+    },
+    {
+      "id": "small",
+      "name": "小卧室",
+      "areaM2": 7.84,
+      "heightM": 3.1,
+      "targetC": 20,
+      "infiltrationACH": 0.3,
+      "thermalBridgeWperK": 1.379502155472118,
+      "gainsW": 0,
+      "ventEnvId": "outside",
+      "ground": {
+        "spacingMm": 150,
+        "coverMm": 45,
+        "screedK": 1.4,
+        "finishR": 0.015,
+        "insulationR": 0.67,
+        "belowEnvId": "below",
+        "slabMm": 120,
+        "slabK": 1.74,
+        "plasterMm": 10,
+        "plasterK": 0.7,
+        "ceilingH": 6
+      }
+    },
+    {
+      "id": "big",
+      "name": "大卧室",
+      "areaM2": 12.21,
+      "heightM": 3.1,
+      "targetC": 20,
+      "infiltrationACH": 0.3,
+      "thermalBridgeWperK": 2.5844806007509393,
+      "gainsW": 0,
+      "ventEnvId": "outside",
+      "ground": {
+        "spacingMm": 150,
+        "coverMm": 45,
+        "screedK": 1.4,
+        "finishR": 0.015,
+        "insulationR": 0.67,
+        "belowEnvId": "below",
+        "slabMm": 120,
+        "slabK": 1.74,
+        "plasterMm": 10,
+        "plasterK": 0.7,
+        "ceilingH": 6
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "areaM2": 5.32,
+      "heightM": 3.1,
+      "targetC": 20,
+      "infiltrationACH": 0.3,
+      "thermalBridgeWperK": 0.3170629954109303,
+      "gainsW": 0,
+      "ventEnvId": "outside",
+      "ground": {
+        "spacingMm": 150,
+        "coverMm": 45,
+        "screedK": 1.4,
+        "finishR": 0.015,
+        "insulationR": 0.67,
+        "belowEnvId": "below",
+        "slabMm": 120,
+        "slabK": 1.74,
+        "plasterMm": 10,
+        "plasterK": 0.7,
+        "ceilingH": 6
+      }
+    },
+    {
+      "id": "bath",
+      "name": "卫生间",
+      "areaM2": 4.76,
+      "heightM": 3.1,
+      "targetC": 24,
+      "infiltrationACH": 0.3,
+      "thermalBridgeWperK": 0.31289111389236546,
+      "gainsW": 0,
+      "ventEnvId": "outside",
+      "ground": {
+        "spacingMm": 150,
+        "coverMm": 45,
+        "screedK": 1.4,
+        "finishR": 0.015,
+        "insulationR": 0.67,
+        "belowEnvId": "below",
+        "slabMm": 120,
+        "slabK": 1.74,
+        "plasterMm": 10,
+        "plasterK": 0.7,
+        "ceilingH": 6
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "window_living",
+      "name": "C2421 客餐厅外窗",
+      "kind": "window",
+      "roomId": "living",
+      "areaM2": 5.04,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "窗户",
+      "dataStatus": "图纸编号；整窗U暂估"
+    },
+    {
+      "id": "exterior_living",
+      "name": "客餐厅净外墙（用户提供）",
+      "kind": "wall",
+      "roomId": "living",
+      "areaM2": 5.84,
+      "quantity": 1,
+      "mode": "u",
+      "U": 0.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "保温外墙",
+      "dataStatus": "用户确认已扣除窗面积",
+      "xps": {
+        "thicknessMm": 100,
+        "conductivity": 0.033,
+        "otherResistance": 0.3030303030303032
+      }
+    },
+    {
+      "id": "window_small",
+      "name": "C1521 小卧室外窗",
+      "kind": "window",
+      "roomId": "small",
+      "areaM2": 3.1500000000000004,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "窗户",
+      "dataStatus": "图纸编号；整窗U暂估"
+    },
+    {
+      "id": "exterior_small",
+      "name": "小卧室净外墙（用户提供）",
+      "kind": "wall",
+      "roomId": "small",
+      "areaM2": 19.84,
+      "quantity": 1,
+      "mode": "u",
+      "U": 0.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "保温外墙",
+      "dataStatus": "用户确认已扣除窗面积",
+      "xps": {
+        "thicknessMm": 100,
+        "conductivity": 0.033,
+        "otherResistance": 0.3030303030303032
+      }
+    },
+    {
+      "id": "window_big",
+      "name": "C1521 大卧室外窗",
+      "kind": "window",
+      "roomId": "big",
+      "areaM2": 3.1500000000000004,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "窗户",
+      "dataStatus": "图纸编号；整窗U暂估"
+    },
+    {
+      "id": "exterior_big",
+      "name": "大卧室净外墙（用户提供）",
+      "kind": "wall",
+      "roomId": "big",
+      "areaM2": 37.17,
+      "quantity": 1,
+      "mode": "u",
+      "U": 0.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "保温外墙",
+      "dataStatus": "用户确认已扣除窗面积",
+      "xps": {
+        "thicknessMm": 100,
+        "conductivity": 0.033,
+        "otherResistance": 0.3030303030303032
+      }
+    },
+    {
+      "id": "window_kitchen",
+      "name": "C1218 厨房外窗",
+      "kind": "window",
+      "roomId": "kitchen",
+      "areaM2": 2.16,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "窗户",
+      "dataStatus": "图纸编号；整窗U暂估"
+    },
+    {
+      "id": "exterior_kitchen",
+      "name": "厨房净外墙（用户提供）",
+      "kind": "wall",
+      "roomId": "kitchen",
+      "areaM2": 4.56,
+      "quantity": 1,
+      "mode": "u",
+      "U": 0.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "保温外墙",
+      "dataStatus": "用户确认已扣除窗面积",
+      "xps": {
+        "thicknessMm": 100,
+        "conductivity": 0.033,
+        "otherResistance": 0.3030303030303032
+      }
+    },
+    {
+      "id": "window_bath",
+      "name": "C0618 卫生间外窗",
+      "kind": "window",
+      "roomId": "bath",
+      "areaM2": 1.08,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "窗户",
+      "dataStatus": "图纸编号；整窗U暂估"
+    },
+    {
+      "id": "exterior_bath",
+      "name": "卫生间净外墙（认可的图纸估算）",
+      "kind": "wall",
+      "roomId": "bath",
+      "areaM2": 4.5,
+      "quantity": 1,
+      "mode": "u",
+      "U": 0.3,
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "保温外墙",
+      "dataStatus": "按1.8×3.1－0.6×1.8估算，用户认可；非现场实测",
+      "xps": {
+        "thicknessMm": 100,
+        "conductivity": 0.033,
+        "otherResistance": 0.3030303030303032
+      }
+    },
+    {
+      "id": "internal_living_small",
+      "name": "客餐厅—小卧室隔墙（暂估）",
+      "kind": "wall",
+      "roomId": "living",
+      "areaM2": 7.1000000000000005,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3888888888888888,
+      "boundary": "room:small",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部隔墙",
+      "dataStatus": "长度按轴线初读；10cm加气砖构造暂估"
+    },
+    {
+      "id": "door_living_small",
+      "name": "客餐厅—小卧室门（暂估）",
+      "kind": "door",
+      "roomId": "living",
+      "areaM2": 2.2,
+      "quantity": 1,
+      "mode": "u",
+      "U": 2,
+      "boundary": "room:small",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部门",
+      "dataStatus": "门洞按M1022初读，门U暂估"
+    },
+    {
+      "id": "internal_living_kitchen",
+      "name": "客餐厅—厨房隔墙（暂估）",
+      "kind": "wall",
+      "roomId": "living",
+      "areaM2": 3.6899999999999995,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3888888888888888,
+      "boundary": "room:kitchen",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部隔墙",
+      "dataStatus": "长度按轴线初读；10cm加气砖构造暂估"
+    },
+    {
+      "id": "door_living_kitchen",
+      "name": "客餐厅—厨房门（暂估）",
+      "kind": "door",
+      "roomId": "living",
+      "areaM2": 2.2,
+      "quantity": 1,
+      "mode": "u",
+      "U": 2,
+      "boundary": "room:kitchen",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部门",
+      "dataStatus": "门洞按M1022初读，门U暂估"
+    },
+    {
+      "id": "internal_living_bath",
+      "name": "客餐厅—卫生间隔墙（暂估）",
+      "kind": "wall",
+      "roomId": "living",
+      "areaM2": 3.38,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3888888888888888,
+      "boundary": "room:bath",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部隔墙",
+      "dataStatus": "长度按轴线初读；10cm加气砖构造暂估"
+    },
+    {
+      "id": "door_living_bath",
+      "name": "客餐厅—卫生间门（暂估）",
+      "kind": "door",
+      "roomId": "living",
+      "areaM2": 2.2,
+      "quantity": 1,
+      "mode": "u",
+      "U": 2,
+      "boundary": "room:bath",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部门",
+      "dataStatus": "门洞按M1022初读，门U暂估"
+    },
+    {
+      "id": "internal_small_kitchen",
+      "name": "小卧室—厨房隔墙（暂估）",
+      "kind": "wall",
+      "roomId": "small",
+      "areaM2": 9.3,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3888888888888888,
+      "boundary": "room:kitchen",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部隔墙",
+      "dataStatus": "长度按轴线初读；10cm加气砖构造暂估"
+    },
+    {
+      "id": "internal_kitchen_bath",
+      "name": "厨房—卫生间隔墙（暂估）",
+      "kind": "wall",
+      "roomId": "kitchen",
+      "areaM2": 9.3,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3888888888888888,
+      "boundary": "room:bath",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部隔墙",
+      "dataStatus": "长度按轴线初读；10cm加气砖构造暂估"
+    },
+    {
+      "id": "internal_bath_big",
+      "name": "卫生间—大卧室隔墙（暂估）",
+      "kind": "wall",
+      "roomId": "bath",
+      "areaM2": 7.1000000000000005,
+      "quantity": 1,
+      "mode": "u",
+      "U": 1.3888888888888888,
+      "boundary": "room:big",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部隔墙",
+      "dataStatus": "长度按轴线初读；10cm加气砖构造暂估"
+    },
+    {
+      "id": "door_bath_big",
+      "name": "卫生间—大卧室门（暂估）",
+      "kind": "door",
+      "roomId": "bath",
+      "areaM2": 2.2,
+      "quantity": 1,
+      "mode": "u",
+      "U": 2,
+      "boundary": "room:big",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "内部门",
+      "dataStatus": "门洞按M1022初读，门U暂估"
+    },
+    {
+      "id": "concrete_living",
+      "name": "客餐厅混凝土分户墙（已定位）",
+      "kind": "wall",
+      "roomId": "living",
+      "areaM2": 7.36,
+      "quantity": 1,
+      "mode": "u",
+      "U": 2.99,
+      "boundary": "env:neighbor",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "混凝土相邻墙",
+      "dataStatus": "用户提供房间、面积及材料"
+    },
+    {
+      "id": "aac_living",
+      "name": "客餐厅加气砖分户墙（已定位）",
+      "kind": "wall",
+      "roomId": "living",
+      "areaM2": 25,
+      "quantity": 1,
+      "mode": "u",
+      "U": 0.82,
+      "boundary": "env:neighbor",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "加气砖相邻墙",
+      "dataStatus": "用户提供房间、面积及材料"
+    },
+    {
+      "id": "concrete_big",
+      "name": "大卧室混凝土分户墙（已定位）",
+      "kind": "wall",
+      "roomId": "big",
+      "areaM2": 8.64,
+      "quantity": 1,
+      "mode": "u",
+      "U": 2.99,
+      "boundary": "env:neighbor",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": [],
+      "lossCategory": "混凝土相邻墙",
+      "dataStatus": "面积由用户提供；混凝土属性按7.36+8.64=16㎡总量一致推定"
+    }
+  ],
+  "loops": [
+    {
+      "id": "C1",
+      "name": "C1 客餐厅上区",
+      "lengthM": 66.32,
+      "flowLmin": 1.986935245248663,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "living",
+          "areaM2": 8.536249999994764
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "C2 客餐厅下区",
+      "lengthM": 65.45,
+      "flowLmin": 1.969910094457722,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "living",
+          "areaM2": 8.45874999999484
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "C3 小卧室",
+      "lengthM": 53.54,
+      "flowLmin": 1.625401160805736,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "living",
+          "areaM2": 0.3735937499999926
+        },
+        {
+          "roomId": "small",
+          "areaM2": 6.01859374999692
+        },
+        {
+          "roomId": "living",
+          "areaM2": 0.3735937499999926
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "C4 卫生间→大卧室上区",
+      "lengthM": 55.05,
+      "flowLmin": 1.6153863662228294,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "living",
+          "areaM2": 0.22929687500001397
+        },
+        {
+          "roomId": "bath",
+          "areaM2": 2.67218749999999
+        },
+        {
+          "roomId": "big",
+          "areaM2": 4.106249999998572
+        },
+        {
+          "roomId": "bath",
+          "areaM2": 0.16593750000000407
+        },
+        {
+          "roomId": "living",
+          "areaM2": 0.22929687500001397
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "C5 大卧室下区",
+      "lengthM": 53.56,
+      "flowLmin": 1.6023671332650509,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "living",
+          "areaM2": 0.3279687500000017
+        },
+        {
+          "roomId": "bath",
+          "areaM2": 0.11867187499999782
+        },
+        {
+          "roomId": "big",
+          "areaM2": 5.831874999997492
+        },
+        {
+          "roomId": "bath",
+          "areaM2": 0.11867187499999782
+        },
+        {
+          "roomId": "living",
+          "areaM2": 0.3279687500000017
+        }
+      ]
+    }
+  ],
+  "airLinks": [
+    {
+      "id": "air_living_small",
+      "name": "客餐厅—小卧室门口空气交换",
+      "a": "living",
+      "b": "small",
+      "airflowM3h": 0,
+      "dataStatus": "门开启状态及交换风量未知；关门近似取0"
+    },
+    {
+      "id": "air_living_kitchen",
+      "name": "客餐厅—厨房门口空气交换",
+      "a": "living",
+      "b": "kitchen",
+      "airflowM3h": 0,
+      "dataStatus": "门开启状态及交换风量未知；关门近似取0"
+    },
+    {
+      "id": "air_living_bath",
+      "name": "客餐厅—卫生间门口空气交换",
+      "a": "living",
+      "b": "bath",
+      "airflowM3h": 0,
+      "dataStatus": "门开启状态及交换风量未知；关门近似取0"
+    },
+    {
+      "id": "air_bath_big",
+      "name": "卫生间—大卧室门口空气交换",
+      "a": "bath",
+      "b": "big",
+      "airflowM3h": 0,
+      "dataStatus": "门开启状态及交换风量未知；关门近似取0"
+    }
+  ],
+  "notes": {
+    "modelCaveat": "已用用户分房净外墙及分户墙位置更新。卫生间外墙4.50㎡为用户认可的图纸估算；门开启/换热、隔墙构造、实际流量及套管余热仍未知。厨房无专属盘管，基础情景暂不计未知余热。",
+    "parameterStatus": [
+      {
+        "status": "已确认",
+        "label": "公共条件",
+        "value": "供水42℃、室外-40℃、净高3.1m；底保温R0.67；管16×2.2、管顶回填45mm",
+        "basis": "用户提供"
+      },
+      {
+        "status": "图纸",
+        "label": "五房间面积",
+        "value": "客餐厅22.78、小卧7.84、大卧12.21、厨房5.32、卫生间4.76㎡",
+        "basis": "图纸标注；合计52.91㎡"
+      },
+      {
+        "status": "图纸已核对",
+        "label": "窗面积",
+        "value": "5.04 / 3.15 / 3.15 / 2.16 / 1.08㎡",
+        "basis": "按C2421/C1521/C1521/C1218/C0618；合计14.58㎡"
+      },
+      {
+        "status": "已提供/图纸估算",
+        "label": "各房间净外墙面积",
+        "value": "客餐厅5.84、小卧19.84、大卧37.17、厨房4.56、卫生间4.50㎡；合计71.91㎡",
+        "basis": "四间由用户确认扣窗后面积；卫生间按1.8×3.1－1.08估算获认可，替代旧63.5㎡"
+      },
+      {
+        "status": "已定位",
+        "label": "分户墙逐房间位置/面积",
+        "value": "客餐厅7.36㎡混凝土＋25㎡加气砖，大卧室8.64㎡临墙",
+        "basis": "混凝土7.36+8.64=16㎡总量一致，大卧室按20cm C30混凝土处理；其余房间不再分摊"
+      },
+      {
+        "status": "图形估计",
+        "label": "回路分段有效面积",
+        "value": "同版盘管范围和连接带按房间边界取样",
+        "basis": "不是实测热有效面积；C4保留卫生间在前、卧室在后；往返分段面积暂各半"
+      },
+      {
+        "status": "缺失→暂不计",
+        "label": "厨房经行管余热",
+        "value": "厨房没有独立盘管，基础模型有效供热面积为0",
+        "basis": "经行管有套管，实际余热未测；厨房可通过墙体/门口从其他房间得热"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "室内隔墙和门",
+        "value": "隔墙暂按10cm加气砖，门U暂2.0",
+        "basis": "长度按图纸轴线初读，门洞按1×2.2m；具体材料厚度与尺寸待核对"
+      },
+      {
+        "status": "缺失→情景参数",
+        "label": "门开启与空气交换",
+        "value": "基础情景取0；对照情景各门口200m³/h",
+        "basis": "200仅为敏感性试算量，不是实测值或推荐开门通风量"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "整窗/外墙U、漏风",
+        "value": "整窗1.3、外墙0.30、换气0.30/h",
+        "basis": "均未取得现场检测值；各房间通风/排风不同也尚未知"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "水力与套管",
+        "value": "五路采用原设计流量，合计8.8 L/min",
+        "basis": "尚非实测；连接带套管对非厨房供热的削弱也未精确求解"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "上下层与热桥",
+        "value": "楼下20℃、上层净得热暂0；热桥总5W/K",
+        "basis": "未铺管区地板/顶棚被动换热尚未录入；热桥总5W/K按本次净外墙面积分摊"
+      },
+      {
+        "status": "目标假设",
+        "label": "目标温度",
+        "value": "普通房间20℃、卫生间24℃",
+        "basis": "仅用于显示目标供热缺口，不是预测室温"
+      },
+      {
+        "status": "暂估，可调整",
+        "label": "外墙XPS厚度联动",
+        "value": "100mm，λ0.033 W/(m·K)",
+        "basis": "100mm为用户资料；λ暂估。其余构造等效热阻由旧U0.30减去XPS热阻获得，非实测。热桥与漏风不随厚度自动改变。"
+      }
+    ],
+    "windowTable": [
+      {
+        "room": "客餐厅",
+        "code": "C2421",
+        "widthM": 2.4,
+        "heightM": 2.1,
+        "areaM2": 5.04
+      },
+      {
+        "room": "小卧室",
+        "code": "C1521",
+        "widthM": 1.5,
+        "heightM": 2.1,
+        "areaM2": 3.1500000000000004
+      },
+      {
+        "room": "大卧室",
+        "code": "C1521",
+        "widthM": 1.5,
+        "heightM": 2.1,
+        "areaM2": 3.1500000000000004
+      },
+      {
+        "room": "厨房",
+        "code": "C1218",
+        "widthM": 1.2,
+        "heightM": 1.8,
+        "areaM2": 2.16
+      },
+      {
+        "room": "卫生间",
+        "code": "C0618",
+        "widthM": 0.6,
+        "heightM": 1.8,
+        "areaM2": 1.08
+      }
+    ],
+    "userRoomAreaUpdate": {
+      "exteriorNetAreaM2": {
+        "living": 5.84,
+        "small": 19.84,
+        "kitchen": 4.56,
+        "big": 37.17,
+        "bath": 4.5
+      },
+      "totalExteriorNetAreaM2": 71.91,
+      "supersedesOldExteriorTotalM2": 63.5,
+      "livingConcreteM2": 7.36,
+      "livingAacM2": 25,
+      "bigConcreteM2": 8.64
+    }
+  }
+}

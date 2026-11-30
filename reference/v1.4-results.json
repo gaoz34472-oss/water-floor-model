@@ -1,0 +1,194 @@
+{
+  "parametersSource": "case.json plus ui-state.json",
+  "result": {
+    "zones": [
+      {
+        "id": "whole_home",
+        "temperatureC": 17.951224095752817,
+        "HoutWperK": 59.488110500000005,
+        "upW": 3990.7954746367786,
+        "outsideLossW": 3447.4088226184067,
+        "boundaryLossW": 543.3866547037476,
+        "interzoneLossW": 0,
+        "gainsW": 0,
+        "residualW": -2.685375648070476e-06
+      }
+    ],
+    "loops": [
+      {
+        "id": "C1",
+        "flowLmin": 1.986935245248663,
+        "returnC": 34.56789647835464,
+        "upW": 900.846513890944,
+        "downW": 119.66006150323675,
+        "waterW": 1020.5065753941843,
+        "energyResidualW": 3.538502824085299e-12,
+        "meanSurfaceC": 27.39727997407754,
+        "maxStripSurfaceC": 29.15364745158456,
+        "minStripSurfaceC": 25.844852081263003,
+        "areaM2": 8.536249999999997,
+        "byZone": {
+          "whole_home": 900.846513890944
+        },
+        "innerDiameterM": 0.0116,
+        "velocityMps": 0.31334776643364265,
+        "Re": 5522.943927600825,
+        "filmH": 2041.4914581101043,
+        "straightPressureKPa": 10.460342471546774,
+        "heatCapacityWperK": 137.31059752088316
+      },
+      {
+        "id": "C2",
+        "flowLmin": 1.969910094457722,
+        "returnC": 34.57169538445706,
+        "upW": 892.6709640640336,
+        "downW": 118.57419090515609,
+        "waterW": 1011.2451549691879,
+        "energyResidualW": -1.7905676941154525e-12,
+        "meanSurfaceC": 27.397316460554226,
+        "maxStripSurfaceC": 29.15252989623082,
+        "minStripSurfaceC": 25.845788437692637,
+        "areaM2": 8.458750000000004,
+        "byZone": {
+          "whole_home": 892.6709640640336
+        },
+        "innerDiameterM": 0.0116,
+        "velocityMps": 0.3106628309349673,
+        "Re": 5475.620315317956,
+        "filmH": 2023.883912404389,
+        "straightPressureKPa": 10.171845278363598,
+        "heatCapacityWperK": 136.13404502196428
+      },
+      {
+        "id": "C3",
+        "flowLmin": 1.625401160805736,
+        "returnC": 34.77556699604365,
+        "upW": 716.3139176166605,
+        "downW": 95.17889383725345,
+        "waterW": 811.4928114539119,
+        "energyResidualW": -2.0605739337042905e-12,
+        "meanSurfaceC": 27.425356870724357,
+        "maxStripSurfaceC": 29.124120228115974,
+        "minStripSurfaceC": 25.917555946290864,
+        "areaM2": 6.765781249999998,
+        "byZone": {
+          "whole_home": 716.3139176166605
+        },
+        "innerDiameterM": 0.0116,
+        "velocityMps": 0.2563323714323599,
+        "Re": 4518.013102064586,
+        "filmH": 1659.0827860312288,
+        "straightPressureKPa": 5.989850068049018,
+        "heatCapacityWperK": 112.32615916148858
+      },
+      {
+        "id": "C4",
+        "flowLmin": 1.6153863662228294,
+        "returnC": 34.186366830446104,
+        "upW": 770.1140693423894,
+        "downW": 102.15359861318973,
+        "waterW": 872.2676679555774,
+        "energyResidualW": -1.7053025658242404e-12,
+        "meanSurfaceC": 27.274193775148156,
+        "maxStripSurfaceC": 29.123083186663745,
+        "minStripSurfaceC": 25.652594479658326,
+        "areaM2": 7.402968750000002,
+        "byZone": {
+          "whole_home": 770.1140693423894
+        },
+        "innerDiameterM": 0.0116,
+        "velocityMps": 0.2547529976096097,
+        "Re": 4490.175683074662,
+        "filmH": 1648.207298012344,
+        "straightPressureKPa": 6.094240138417584,
+        "heatCapacityWperK": 111.63406945624219
+      },
+      {
+        "id": "C5",
+        "flowLmin": 1.6023671332650509,
+        "returnC": 34.727746557456996,
+        "upW": 710.8500097227512,
+        "downW": 94.43826892150815,
+        "waterW": 805.2882786442576,
+        "energyResidualW": -1.7621459846850485e-12,
+        "meanSurfaceC": 27.41121822892873,
+        "maxStripSurfaceC": 29.121712213388562,
+        "minStripSurfaceC": 25.894446862791,
+        "areaM2": 6.725156250000005,
+        "byZone": {
+          "whole_home": 710.8500097227512
+        },
+        "innerDiameterM": 0.0116,
+        "velocityMps": 0.2526998116400344,
+        "Re": 4453.9870383877615,
+        "filmH": 1634.0435419279668,
+        "straightPressureKPa": 5.848082394886489,
+        "heatCapacityWperK": 110.7343528394219
+      }
+    ],
+    "totalUpW": 3990.7954746367786,
+    "totalDownW": 530.0050137803441,
+    "meanReturnC": 34.566175128974876,
+    "meanSurfaceC": 27.380726432851258,
+    "maxStripSurfaceC": 29.15364745158456,
+    "iterations": 3,
+    "maxResidualW": 2.685375648070476e-06
+  },
+  "heatLossBreakdown": {
+    "entries": [
+      {
+        "id": "outside-wall",
+        "name": "外墙",
+        "heatW": 1103.9708190240913,
+        "rank": 1,
+        "sharePercent": 24.419808421027298
+      },
+      {
+        "id": "window",
+        "name": "窗户",
+        "heatW": 1098.407501510899,
+        "rank": 2,
+        "sharePercent": 24.296747969141805
+      },
+      {
+        "id": "ventilation",
+        "name": "换气及漏风",
+        "heatW": 955.274381604652,
+        "rank": 3,
+        "sharePercent": 21.130646740212306
+      },
+      {
+        "id": "downward",
+        "name": "地暖向楼下",
+        "heatW": 530.0050137803441,
+        "rank": 4,
+        "sharePercent": 11.723698376503464
+      },
+      {
+        "id": "corridor_neighbor_walls",
+        "name": "混凝土相邻墙",
+        "heatW": 380.3865607408148,
+        "rank": 5,
+        "sharePercent": 8.414141731966788
+      },
+      {
+        "id": "bridge",
+        "name": "热桥（暂估）",
+        "heatW": 289.7561204787641,
+        "rank": 6,
+        "sharePercent": 6.409398535702702
+      },
+      {
+        "id": "neighbor_aac_walls",
+        "name": "加气砖相邻墙",
+        "heatW": 163.00009396293274,
+        "rank": 7,
+        "sharePercent": 3.605558225445634
+      }
+    ],
+    "lossTotalW": 4520.800491102498,
+    "gainTotalW": 0,
+    "netWaterW": 4520.80048841712,
+    "energyResidualW": 2.6853786039282568e-06
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "2.0",
+  "name": "我的水地暖项目",
+  "supplyC": 42,
+  "environments": [
+    {
+      "id": "outside",
+      "name": "室外",
+      "kind": "outdoor",
+      "temperatureC": -40
+    },
+    {
+      "id": "below",
+      "name": "楼下",
+      "kind": "fixed",
+      "temperatureC": 20
+    },
+    {
+      "id": "env_r2briat0",
+      "name": "相邻空间 10℃",
+      "kind": "fixed",
+      "temperatureC": 10
+    }
+  ],
+  "rooms": [
+    {
+      "id": "whole_home",
+      "name": "全屋（原户型示例）",
+      "areaM2": 52.91,
+      "heightM": 3.1,
+      "targetC": 20,
+      "infiltrationACH": 0.3,
+      "thermalBridgeWperK": 5,
+      "gainsW": 0,
+      "ventEnvId": "outside",
+      "ground": {
+        "spacingMm": 150,
+        "coverMm": 45,
+        "screedK": 1.4,
+        "finishR": 0.015,
+        "insulationR": 0.67,
+        "belowEnvId": "below",
+        "slabMm": 120,
+        "slabK": 1.74,
+        "plasterMm": 10,
+        "plasterK": 0.7,
+        "ceilingH": 6
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "wall_whole_home",
+      "name": "保温外墙",
+      "kind": "wall",
+      "roomId": "whole_home",
+      "areaM2": 63.5,
+      "quantity": 1,
+      "U": 0.3,
+      "mode": "u",
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": []
+    },
+    {
+      "id": "window_whole_home",
+      "name": "外窗",
+      "kind": "window",
+      "roomId": "whole_home",
+      "areaM2": 14.58,
+      "quantity": 1,
+      "U": 1.3,
+      "mode": "u",
+      "boundary": "env:outside",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": []
+    },
+    {
+      "id": "corridor_neighbor_walls",
+      "name": "混凝土分户墙",
+      "kind": "wall",
+      "roomId": "whole_home",
+      "areaM2": 16,
+      "quantity": 1,
+      "U": 2.99,
+      "mode": "u",
+      "boundary": "env:env_r2briat0",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": []
+    },
+    {
+      "id": "neighbor_aac_walls",
+      "name": "加气砖分户墙",
+      "kind": "wall",
+      "roomId": "whole_home",
+      "areaM2": 25,
+      "quantity": 1,
+      "U": 0.82,
+      "mode": "u",
+      "boundary": "env:env_r2briat0",
+      "rInside": 0.11,
+      "rOther": 0.11,
+      "layers": []
+    }
+  ],
+  "loops": [
+    {
+      "id": "C1",
+      "name": "C1",
+      "lengthM": 66.32,
+      "flowLmin": 1.986935245248663,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "whole_home",
+          "areaM2": 8.53625
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "C2",
+      "lengthM": 65.45,
+      "flowLmin": 1.969910094457722,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "whole_home",
+          "areaM2": 8.45875
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "C3",
+      "lengthM": 53.54,
+      "flowLmin": 1.625401160805736,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "whole_home",
+          "areaM2": 6.76578125
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "C4",
+      "lengthM": 55.05,
+      "flowLmin": 1.6153863662228294,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "whole_home",
+          "areaM2": 7.40296875
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "C5",
+      "lengthM": 53.56,
+      "flowLmin": 1.6023671332650509,
+      "outerDiameterMm": 16,
+      "wallMm": 2.2,
+      "pipeK": 0.35,
+      "segments": [
+        {
+          "roomId": "whole_home",
+          "areaM2": 6.72515625
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "user_confirmed": [
+      "进水实测42℃，室外-40℃",
+      "4层，上下邻居供暖，净高3.1m",
+      "主要管距15cm，管16×2.2mm，管顶豆石混凝土45mm，上铺瓷砖",
+      "底保温板热阻0.67m²K/W，外墙10cm XPS",
+      "右侧、左下缺口和上下窗所在边界朝室外",
+      "更新：窗面积14.58m²，直接对外墙面积63.5m²；相邻墙41m²，邻侧均温假设10℃，相邻墙无XPS",
+      "v1.3：相邻墙总41m²，拆分为25m²的20cm加气混凝土砌块、16m²的20cm C30钢筋混凝土。"
+    ],
+    "drawing_readings_unverified": {
+      "room_areas": [
+        22.78,
+        7.84,
+        5.32,
+        4.76,
+        12.21
+      ],
+      "exterior_length": "已停用图纸轴线29.5m推算面积，改用用户提供63.5m²净外墙；暂按不含窗面积解释。",
+      "windows": "已停用编号估算14.22m²，改用用户提供14.58m²。",
+      "flows": "图中原试调流量合计8.787 L/min，尚未现场确认",
+      "active_areas": "同工作区匹配版本hydraulic.png/本次计算结果.json的房间及经过区37.89m²；几何分配不等于实测热有效面积。厨房带套管经过区不计，需校准。"
+    },
+    "assumed": [
+      "整窗Uw、墙体U、运行换气次数及热桥均为情景输入",
+      "豆石混凝土导热1.4 W/(m K)，瓷砖+粘结层热阻0.015 m²K/W",
+      "下层室温20℃，楼板120mm、导热1.74，顶棚抹灰10mm、导热0.7、表面换热6",
+      "41m²相邻墙用10℃边界，按20cm钢筋混凝土及双侧室内热阻计算U约2.987；上层等其他未单列边界净得热仍暂0。",
+      "全屋视为同温区；房门关闭时不能据此认定每间房都达到此温度",
+      "不重复扣除加热地面向下热量；向下热量只进入水侧能量平衡",
+      "63.5m²按不含窗净外墙；相邻墙导热取1.74，双侧表面热阻各0.11，未知抹灰层未计。",
+      "加气砌块密度与砌筑构造未知，暂采用等效导热0.20 W/(m K)；两种相邻墙共用相邻空间温度。"
+    ],
+    "limitations": [
+      "近似传热网络，需要厂家性能曲线或现场数据校准；并非认证计算",
+      "未精确模拟套管、局部管距、家具遮挡、横向热扩散和管正上方表面热点",
+      "无地表限温控制；输出为连续全开稳态，最高条带平均温度不是实际局部最高地表温度",
+      "此模型不计算升温时间；极端天气持续时间不足时温度另受蓄热影响",
+      "两层之间热交换缺实测；可通过boundaries及neighborNetGainsW输入",
+      "没有用0.3MPa表压推断流量，水力压降只报告直管值"
+    ]
+  }
+}

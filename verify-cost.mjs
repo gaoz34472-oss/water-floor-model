@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {estimateCost,validateCosts} from './cost-model.mjs';
+import {validateProject,serializeProject} from './project.mjs';
+import {changeRoomSpacing} from './lengths.mjs';
+const p=JSON.parse(await fs.readFile(new URL('sample.json',import.meta.url))),layout=JSON.parse(await fs.readFile(new URL('pipe-layout.json',import.meta.url)));
+const a=estimateCost(p),item=(x,id)=>x.items.find(i=>i.id===id),near=(x,y)=>assert(Math.abs(x-y)<1e-6,`${x} vs ${y}`);
+assert.deepEqual(a.loops.map(x=>x.purchaseM),[75,75,80,80,80]);assert.equal(a.purchaseM,390);assert.equal(item(a,'m19').quantity,1200);near(a.materialLow,a.items.reduce((total,row)=>total+row.quantity*row.low,0));assert.equal(a.totalLow,null);assert.equal(a.missing.length,2);
+changeRoomSpacing(p,'small',150,layout);const b=estimateCost(p);assert.equal(b.purchaseM,370);assert.equal(item(b,'m19').quantity,1100);near(a.materialLow-b.materialLow,20*item(a,'m6').low+100*item(a,'m19').low);near(a.materialHigh-b.materialHigh,20*item(a,'m6').high+100*item(a,'m19').high);assert.equal(item(a,'m16').quantity,item(b,'m16').quantity);near(item(a,'f10').quantity,item(b,'f10').quantity);
+p.costs={laborLow:25,laborHigh:30,transportLow:100,transportHigh:200};const complete=estimateCost(p);near(complete.totalLow,b.materialLow+52.91*25+100);assert.equal(complete.missing.length,0);
+p.costs.laborBasis='length';near(estimateCost(p).extras[0].amountLow,b.lengthM*25);
+p.costs.fillMode='ready';let ready=estimateCost(p);assert(!item(ready,'f8'));near(item(ready,'f15').quantity,3.5);p.costs.includeControls=false;assert(!item(estimateCost(p),'m50'));
+p.costs.overrides={m20:{quantity:0},m6:{low:6}};const adjusted=estimateCost(p);assert.equal(item(adjusted,'m20').amountLow,0);assert.equal(item(adjusted,'m6').amountLow,adjusted.purchaseM*6);validateProject(p);const roundtrip=JSON.parse(serializeProject(p));assert.deepEqual(roundtrip.costs,p.costs);near(estimateCost(roundtrip).materialLow,adjusted.materialLow);
+for(const c of [{wastePercent:-1},{roundM:0},{roundM:null},{includeControls:null},{overrides:{m6:{low:11}}},{laborLow:40,laborHigh:30},{overrides:{unknown:{low:1}}}])assert.throws(()=>validateCosts(c));assert.throws(()=>validateProject({...p,costs:{laborLow:-1}}));
+await fs.writeFile(new URL('reference/cost-check.json',import.meta.url),JSON.stringify({status:'passed',default:{lengthM:a.lengthM,purchaseM:a.purchaseM,materialLow:a.materialLow,materialHigh:a.materialHigh},small150:{purchaseM:b.purchaseM,materialLow:b.materialLow,materialHigh:b.materialHigh},checks:['per-loop rounding','clips depend on length','spacing changes pipe and clip costs','area costs unchanged by spacing','labor area and length','exclusive fill options','controls toggle','price and quantity overrides','JSON roundtrip','invalid inputs rejected']},null,2));console.log('Cost checks passed',a.materialLow,a.materialHigh);

@@ -1,0 +1,59 @@
+# 水地暖计算与布管工具
+
+Water Floor Model 是一个离线运行的水地暖计算和布管工具。可单独或联立估算房间稳定室温、散热量、供热缺口、各回路压降及工程量，并查看或编辑平面管线。
+
+## 本地运行
+
+需要 Node.js 18 或更高版本。构建和计算不需要下载 npm 依赖，所需第三方模块已随源码提供。
+
+```powershell
+npm run build
+```
+
+用 Edge 或 Chrome 打开生成的 `index.html`。首次使用可加载五房间示例，也可以新建项目，导入自己的户型图片，标定尺寸并编辑房间参数。保存项目请使用 JSON 导出。
+
+总览可调整供水条件和邻区温度。进入房间页可编辑墙窗、回路和目标温度，应用后查看对其他房间的影响。预算页默认显示演示单价，可按项目覆盖。
+
+打开“布线编辑与检查”可查看五回路参考、编辑管线、检查冲突并导出 SVG、DXF 或 JSON。试用自动布管时，可先载入“双回路平衡示例”，生成候选并检查后再采用。
+
+## 示例和计算边界
+
+- 五房间示例来自实际户型的数字模型，保留相对平面几何、房间面积、管路和热工输入。围护结构系数、邻区温度、流量及换气量包含估算。发布整理移除了原始图纸、整层截图与原报价，保留的几何仍反映原户型。
+- 计算页默认工况沿用 v3.5 的热工示例，内含部分区域 100 mm 间距和厨房经行管供热假设。布线编辑器另外载有卧室 120 mm、卫生间湿区 100 mm 的五回路参考路径。采用布线后，需核对回路长度、分段供热面积、管距、流量和厨房套管条件，再应用至计算。
+- 自动布管是试验功能。在矩形、L 形及双回路用例上通过验证。五房间示例的完整连接搜索曾在 C2 失败，保留的五回路图为人工调整的参考路径。几何检查重点覆盖交叉、越界、障碍和弯曲半径。
+- 回路流量是输入。压降和热量随输入变化，可用压差需要现场测量。模拟结果用于方案比较，现场施工需另行核对节点、材料、水力及构造条件。
+
+## 计算与验证
+
+```powershell
+npm run build
+npm run calculate
+npm run verify
+npm run verify-routing
+npm run verify-auto
+node verify-drawing.mjs
+```
+
+`npm run calculate -- path/to/project.json` 可读取自定义项目。测试会在 `reference/` 写入检查结果，生成项由 `.gitignore` 排除。
+
+## Windows 安装包
+
+先生成离线网页，再在 Windows PowerShell 中运行 `./native/build.ps1`。脚本调用 Windows 的 .NET Framework C# 编译器，输出位于 `dist/`。安装器依赖 Edge 或 Chrome。
+
+## 源码目录
+
+| 位置 | 用途 |
+| --- | --- |
+| `project.mjs`、`solver.mjs`、`target.mjs` | 项目模型、热平衡和目标温度反算 |
+| `pressure.mjs`、`lengths.mjs`、`cost-model.mjs` | 压降、长度和预算 |
+| `routing-*.mjs`、`auto-*.mjs` | 手绘布管、几何检查和自动候选 |
+| `sample.json`、`pipe-layout.json`、`routing-home.json` | 五房间工况、计算界面管线和布线编辑器参考 |
+| `ui/`、`native/`、`vendor/` | 浏览器界面、Windows 启动器和第三方模块 |
+
+## 许可证
+
+项目自身源码采用 **GNU General Public License v3.0**（`GPL-3.0-only`）。完整条款见 [LICENSE](LICENSE)，项目按许可证条款提供，无担保。
+
+随附的第三方模块继续适用各自的许可。RBush 使用 MIT，quickselect 使用 ISC，robust-predicates 使用 Unlicense。原始声明见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) 和 `vendor/` 内的许可证文件。
+
+如果在 GitHub Releases 分发构建后的 HTML 或 Windows 安装包，请在同一发布页提供对应版本的源码及构建脚本，并随下载包附上 `LICENSE` 和第三方许可声明。

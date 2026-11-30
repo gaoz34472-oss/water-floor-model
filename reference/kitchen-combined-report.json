@@ -1,0 +1,3129 @@
+{
+  "conditions": {
+    "supplyC": 42,
+    "outdoorC": -40,
+    "neighborC": 10,
+    "belowC": 20,
+    "xpsMm": 150,
+    "doorMode": "关门近似",
+    "flow": "原归一化设计流量8.8L/min，未实测"
+  },
+  "kitchenAssumptions": {
+    "enabled": true,
+    "widthM": 1,
+    "lengthM": 2.8,
+    "pipeCount": 10,
+    "inactiveRoomSpacingMm": 150
+  },
+  "baselineSleeved": {
+    "rooms": [
+      {
+        "id": "living",
+        "name": "客餐厅",
+        "temperatureC": 21.79358024268439,
+        "upW": 1628.8260654313074,
+        "ranking": [
+          {
+            "id": "vent_living",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 438.5557744825776,
+            "rank": 1,
+            "sharePercent": 22.856458681760174
+          },
+          {
+            "id": "window_living",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 404.8715377500681,
+            "rank": 2,
+            "sharePercent": 21.1009183151749
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 289.912879137675,
+            "rank": 3,
+            "sharePercent": 15.109553057734608
+          },
+          {
+            "id": "concrete_living",
+            "name": "混凝土相邻墙",
+            "category": "混凝土相邻墙",
+            "heatW": 259.53424425260977,
+            "rank": 4,
+            "sharePercent": 13.526292607275401
+          },
+          {
+            "id": "aac_living",
+            "name": "加气砖相邻墙",
+            "category": "加气砖相邻墙",
+            "heatW": 241.76839497502996,
+            "rank": 5,
+            "sharePercent": 12.600379819013817
+          },
+          {
+            "id": "internal_living_small",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 107.94274614036549,
+            "rank": 6,
+            "sharePercent": 5.625712989559563
+          },
+          {
+            "id": "door_living_small",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": 76.63090732238352,
+            "rank": 7,
+            "sharePercent": 3.9938162233215193
+          },
+          {
+            "id": "exterior_living",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 74.43036740231335,
+            "rank": 8,
+            "sharePercent": 3.8791294430140675
+          },
+          {
+            "id": "bridge_living",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 25.092094883693285,
+            "rank": 9,
+            "sharePercent": 1.3077388631459586
+          },
+          {
+            "id": "air_living_small",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "name": "小卧室",
+        "temperatureC": 17.618695005166096,
+        "upW": 716.8875256841162,
+        "ranking": [
+          {
+            "id": "window_small",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 235.9485560461552,
+            "rank": 1,
+            "sharePercent": 27.10665690409224
+          },
+          {
+            "id": "exterior_small",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 235.7756999611397,
+            "rank": 2,
+            "sharePercent": 27.086798547385943
+          },
+          {
+            "id": "vent_small",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 140.73665872225848,
+            "rank": 3,
+            "sharePercent": 16.16835629655783
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 94.01903174159445,
+            "rank": 4,
+            "sharePercent": 10.801259726191432
+          },
+          {
+            "id": "internal_small_kitchen",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 84.47999991806148,
+            "rank": 5,
+            "sharePercent": 9.705379898950003
+          },
+          {
+            "id": "bridge_small",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 79.4851139551172,
+            "rank": 6,
+            "sharePercent": 9.131548626822568
+          },
+          {
+            "id": "air_living_small",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_small",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -18.36949504508049,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_small",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -41.169007203305384,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "big",
+        "name": "大卧室",
+        "temperatureC": 16.876651439784446,
+        "upW": 1175.8516634814948,
+        "ranking": [
+          {
+            "id": "exterior_big",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 436.0341838909626,
+            "rank": 1,
+            "sharePercent": 32.15361864335981
+          },
+          {
+            "id": "window_big",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 232.90988764591734,
+            "rank": 2,
+            "sharePercent": 17.175019717048897
+          },
+          {
+            "id": "vent_big",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 216.3602324315518,
+            "rank": 3,
+            "sharePercent": 15.95463076108835
+          },
+          {
+            "id": "concrete_big",
+            "name": "混凝土相邻墙",
+            "category": "混凝土相邻墙",
+            "heatW": 177.64866263481548,
+            "rank": 4,
+            "sharePercent": 13.099998949373958
+          },
+          {
+            "id": "bridge_big",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 146.99660228179587,
+            "rank": 5,
+            "sharePercent": 10.839683828138647
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 146.14720120901256,
+            "rank": 6,
+            "sharePercent": 10.777048100990324
+          },
+          {
+            "id": "air_bath_big",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_bath_big",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -10.520272698431702,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_bath_big",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -23.577631363278115,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "kitchen",
+        "name": "厨房",
+        "temperatureC": 11.07830791473553,
+        "upW": 0,
+        "ranking": [
+          {
+            "id": "window_kitchen",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 143.42788862457738,
+            "rank": 1,
+            "sharePercent": 49.06509848668124
+          },
+          {
+            "id": "vent_kitchen",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 84.65953714004677,
+            "rank": 2,
+            "sharePercent": 28.96109374157973
+          },
+          {
+            "id": "exterior_kitchen",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 48.039148593808775,
+            "rank": 3,
+            "sharePercent": 16.433662794417277
+          },
+          {
+            "id": "bridge_kitchen",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 16.195041307967877,
+            "rank": 4,
+            "sharePercent": 5.540144977321744
+          },
+          {
+            "id": "air_living_kitchen",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_kitchen",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -47.14719824297498,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_kitchen",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -245.17441742342578,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "bath",
+        "name": "卫生间",
+        "temperatureC": 19.267622507609833,
+        "upW": 361.56076510436526,
+        "ranking": [
+          {
+            "id": "internal_kitchen_bath",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 129.35627818790454,
+            "rank": 1,
+            "sharePercent": 29.57655786771275
+          },
+          {
+            "id": "vent_bath",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 87.89258029109021,
+            "rank": 2,
+            "sharePercent": 20.09612539521171
+          },
+          {
+            "id": "window_bath",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 83.21174200068421,
+            "rank": 3,
+            "sharePercent": 19.025879045324505
+          },
+          {
+            "id": "exterior_bath",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 55.00776213987538,
+            "rank": 4,
+            "sharePercent": 12.577203695827498
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 52.82787959441441,
+            "rank": 5,
+            "sharePercent": 12.078786277254364
+          },
+          {
+            "id": "bridge_bath",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 18.54431242415827,
+            "rank": 6,
+            "sharePercent": 4.240048780108973
+          },
+          {
+            "id": "door_bath_big",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": 10.520272698431702,
+            "rank": 7,
+            "sharePercent": 2.4053989385602024
+          },
+          {
+            "id": "air_living_bath",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_bath",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -11.114214034328047,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_bath",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -11.857968256322218,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      }
+    ],
+    "loopResults": [
+      {
+        "id": "C1",
+        "lengthM": 66.32317218012376,
+        "flowLmin": 1.986935245248663,
+        "returnC": 35.64614652854969,
+        "straightPressureKPa": 10.460842804635977
+      },
+      {
+        "id": "C2",
+        "lengthM": 65.44809283325715,
+        "flowLmin": 1.969910094457722,
+        "returnC": 35.649395039403075,
+        "straightPressureKPa": 10.171548877981193
+      },
+      {
+        "id": "C3",
+        "lengthM": 74.33862177470307,
+        "flowLmin": 1.625401160805736,
+        "returnC": 34.126872005443694,
+        "straightPressureKPa": 8.316720184831443
+      },
+      {
+        "id": "C4",
+        "lengthM": 73.25449423129113,
+        "flowLmin": 1.6153863662228294,
+        "returnC": 33.46425097795135,
+        "straightPressureKPa": 8.109545487081087
+      },
+      {
+        "id": "C5",
+        "lengthM": 72.06601815897355,
+        "flowLmin": 1.6023671332650509,
+        "returnC": 33.946406848777166,
+        "straightPressureKPa": 7.868708216300658
+      }
+    ],
+    "maxStripSurfaceC": 31.214713048336165,
+    "kitchenHeatedStripMeanSurfaceC": null,
+    "kitchenLegs": [],
+    "energyResidualW": 4.136925781494938e-06
+  },
+  "combined": {
+    "rooms": [
+      {
+        "id": "living",
+        "name": "客餐厅",
+        "temperatureC": 22.310938041212264,
+        "upW": 1555.0674323123285,
+        "ranking": [
+          {
+            "id": "vent_living",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 442.22751917073,
+            "rank": 1,
+            "sharePercent": 23.97297618867527
+          },
+          {
+            "id": "window_living",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 408.2612660460228,
+            "rank": 2,
+            "sharePercent": 22.131679249705808
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 289.6243370126642,
+            "rank": 3,
+            "sharePercent": 15.70041897864101
+          },
+          {
+            "id": "concrete_living",
+            "name": "混凝土相邻墙",
+            "category": "混凝土相邻墙",
+            "heatW": 270.9194269101336,
+            "rank": 4,
+            "sharePercent": 14.686433315016671
+          },
+          {
+            "id": "aac_living",
+            "name": "加气砖相邻墙",
+            "category": "加气砖相邻墙",
+            "heatW": 252.3742298448514,
+            "rank": 5,
+            "sharePercent": 13.68110563099106
+          },
+          {
+            "id": "exterior_living",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 75.05352487064019,
+            "rank": 6,
+            "sharePercent": 4.068621437159745
+          },
+          {
+            "id": "internal_living_small",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 50.31974632682772,
+            "rank": 7,
+            "sharePercent": 2.727813236895149
+          },
+          {
+            "id": "door_living_small",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": 30.60954664938043,
+            "rank": 8,
+            "sharePercent": 1.659331229200244
+          },
+          {
+            "id": "bridge_living",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 25.302174813007902,
+            "rank": 9,
+            "sharePercent": 1.3716207337150375
+          },
+          {
+            "id": "air_living_small",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "name": "小卧室",
+        "temperatureC": 19.111554093536746,
+        "upW": 656.8722026529204,
+        "ranking": [
+          {
+            "id": "window_small",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 242.061814013033,
+            "rank": 1,
+            "sharePercent": 30.072281198488525
+          },
+          {
+            "id": "exterior_small",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 241.8844793507524,
+            "rank": 2,
+            "sharePercent": 30.05025022325154
+          },
+          {
+            "id": "vent_small",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 144.3830446742764,
+            "rank": 3,
+            "sharePercent": 17.937267542351783
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 95.05947419708042,
+            "rank": 4,
+            "sharePercent": 11.809608427048936
+          },
+          {
+            "id": "bridge_small",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 81.54451628534065,
+            "rank": 5,
+            "sharePercent": 10.130592608859235
+          },
+          {
+            "id": "air_living_small",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_small",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -14.077289369772279,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_small",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -38.92436195590914,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "big",
+        "name": "大卧室",
+        "temperatureC": 17.014035084945508,
+        "upW": 1156.5518994709485,
+        "ranking": [
+          {
+            "id": "exterior_big",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 437.0874098471564,
+            "rank": 1,
+            "sharePercent": 32.11908764913622
+          },
+          {
+            "id": "window_big",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 233.4724736728519,
+            "rank": 2,
+            "sharePercent": 17.156574810016263
+          },
+          {
+            "id": "vent_big",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 216.8828433210274,
+            "rank": 3,
+            "sharePercent": 15.937496476180591
+          },
+          {
+            "id": "concrete_big",
+            "name": "混凝土相邻墙",
+            "category": "混凝土相邻墙",
+            "heatW": 181.1977767704483,
+            "rank": 4,
+            "sharePercent": 13.315202274880882
+          },
+          {
+            "id": "bridge_big",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 147.35166764757508,
+            "rank": 5,
+            "sharePercent": 10.828042679320943
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 144.84165634473035,
+            "rank": 6,
+            "sharePercent": 10.643596110465106
+          },
+          {
+            "id": "air_bath_big",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_bath_big",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -18.33918744709947,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_bath_big",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -41.10108297803226,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "kitchen",
+        "name": "厨房",
+        "temperatureC": 19.682512650500016,
+        "upW": 304.53389139388605,
+        "ranking": [
+          {
+            "id": "window_kitchen",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 167.58849552260406,
+            "rank": 1,
+            "sharePercent": 42.46028796652363
+          },
+          {
+            "id": "vent_kitchen",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 98.92054186252066,
+            "rank": 2,
+            "sharePercent": 25.062547880684733
+          },
+          {
+            "id": "exterior_kitchen",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 56.13140314779527,
+            "rank": 3,
+            "sharePercent": 14.221474655454228
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 45.7562367046348,
+            "rank": 4,
+            "sharePercent": 11.592818353579451
+          },
+          {
+            "id": "bridge_kitchen",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 18.923116234618277,
+            "rank": 5,
+            "sharePercent": 4.794368265198241
+          },
+          {
+            "id": "internal_small_kitchen",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 7.374881360775563,
+            "rank": 6,
+            "sharePercent": 1.8685028785597178
+          },
+          {
+            "id": "air_living_kitchen",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_kitchen",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -11.565071719133893,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_kitchen",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -32.83947472195033,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "bath",
+        "name": "卫生间",
+        "temperatureC": 21.18203223201357,
+        "upW": 321.1013623525206,
+        "ranking": [
+          {
+            "id": "vent_bath",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 90.73160779536703,
+            "rank": 1,
+            "sharePercent": 23.584841980026894
+          },
+          {
+            "id": "window_bath",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 85.89957325374706,
+            "rank": 2,
+            "sharePercent": 22.328799307850662
+          },
+          {
+            "id": "internal_kitchen_bath",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 60.46987757258232,
+            "rank": 3,
+            "sharePercent": 15.718585195993299
+          },
+          {
+            "id": "exterior_bath",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 56.784573665337604,
+            "rank": 4,
+            "sharePercent": 14.760624542449358
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 53.33492181922704,
+            "rank": 5,
+            "sharePercent": 13.863919461898805
+          },
+          {
+            "id": "bridge_bath",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 19.14331421527333,
+            "rank": 6,
+            "sharePercent": 4.97612741261572
+          },
+          {
+            "id": "door_bath_big",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": 18.33918744709947,
+            "rank": 7,
+            "sharePercent": 4.767102099165267
+          },
+          {
+            "id": "air_living_bath",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_bath",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -4.96718556047426,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_bath",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -5.299585604293874,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      }
+    ],
+    "loopResults": [
+      {
+        "id": "C1",
+        "lengthM": 66.32317218012376,
+        "flowLmin": 1.986935245248663,
+        "returnC": 35.36354386234404,
+        "straightPressureKPa": 10.460842804635977
+      },
+      {
+        "id": "C2",
+        "lengthM": 65.44809283325715,
+        "flowLmin": 1.969910094457722,
+        "returnC": 35.363018578740586,
+        "straightPressureKPa": 10.171548877981193
+      },
+      {
+        "id": "C3",
+        "lengthM": 74.33862177470307,
+        "flowLmin": 1.625401160805736,
+        "returnC": 34.056056215646166,
+        "straightPressureKPa": 8.316720184831443
+      },
+      {
+        "id": "C4",
+        "lengthM": 73.25449423129113,
+        "flowLmin": 1.6153863662228294,
+        "returnC": 33.24389847739753,
+        "straightPressureKPa": 8.109545487081087
+      },
+      {
+        "id": "C5",
+        "lengthM": 72.06601815897355,
+        "flowLmin": 1.6023671332650509,
+        "returnC": 33.5276825530763,
+        "straightPressureKPa": 7.868708216300658
+      }
+    ],
+    "maxStripSurfaceC": 31.64845103615165,
+    "kitchenHeatedStripMeanSurfaceC": 29.3773763960668,
+    "kitchenLegs": [
+      {
+        "loop": "C1",
+        "kitchenSupplyOutletC": 41.69070312395596,
+        "kitchenReturnInletC": 35.58048702355871,
+        "supplyUpW": 36.95245019762434,
+        "returnUpW": 25.873496579407174,
+        "supplyStripSurfaceC": 31.263496484524488,
+        "returnStripSurfaceC": 28.058364660258764
+      },
+      {
+        "loop": "C2",
+        "kitchenSupplyOutletC": 41.688075513221534,
+        "kitchenReturnInletC": 35.58182447464205,
+        "supplyUpW": 36.94703014161918,
+        "returnUpW": 25.87204528257746,
+        "supplyStripSurfaceC": 31.261952092237454,
+        "returnStripSurfaceC": 28.057937447978535
+      },
+      {
+        "loop": "C3",
+        "kitchenSupplyOutletC": 41.623345462734086,
+        "kitchenReturnInletC": 34.29799877857432,
+        "supplyUpW": 36.81112278598371,
+        "returnUpW": 23.595147564171384,
+        "supplyStripSurfaceC": 31.22321954719696,
+        "returnStripSurfaceC": 27.385084039359043
+      },
+      {
+        "loop": "C4",
+        "kitchenSupplyOutletC": 41.6210604323523,
+        "kitchenReturnInletC": 33.4729453401631,
+        "supplyUpW": 36.80623225153618,
+        "returnUpW": 22.19421235336722,
+        "supplyStripSurfaceC": 31.22182552981542,
+        "returnStripSurfaceC": 26.968181052637267
+      },
+      {
+        "loop": "C5",
+        "kitchenSupplyOutletC": 41.61804822213725,
+        "kitchenReturnInletC": 33.76364818145613,
+        "supplyUpW": 36.79977472949434,
+        "returnUpW": 22.68237948013575,
+        "supplyStripSurfaceC": 31.21998482518771,
+        "returnStripSurfaceC": 27.11371828147234
+      }
+    ],
+    "energyResidualW": 4.752507265948225e-06
+  },
+  "combinedXPS100": {
+    "rooms": [
+      {
+        "id": "living",
+        "name": "客餐厅",
+        "temperatureC": 21.838515278951007,
+        "upW": 1595.099955329665,
+        "ranking": [
+          {
+            "id": "vent_living",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 438.87468333288075,
+            "rank": 1,
+            "sharePercent": 23.332283245456168
+          },
+          {
+            "id": "window_living",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 405.165952107687,
+            "rank": 2,
+            "sharePercent": 21.540196131161128
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 285.87619359816404,
+            "rank": 3,
+            "sharePercent": 15.198289114129667
+          },
+          {
+            "id": "concrete_living",
+            "name": "混凝土相邻墙",
+            "category": "混凝土相邻墙",
+            "heatW": 260.52310263470747,
+            "rank": 4,
+            "sharePercent": 13.850420298788354
+          },
+          {
+            "id": "aac_living",
+            "name": "加气砖相邻墙",
+            "category": "加气砖相邻墙",
+            "heatW": 242.68956321849566,
+            "rank": 5,
+            "sharePercent": 12.902320058035903
+          },
+          {
+            "id": "exterior_living",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 108.34107876872217,
+            "rank": 6,
+            "sharePercent": 5.759832665109019
+          },
+          {
+            "id": "internal_living_small",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 71.091823081006,
+            "rank": 7,
+            "sharePercent": 3.779517515034609
+          },
+          {
+            "id": "door_living_small",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": 43.303412921890306,
+            "rank": 8,
+            "sharePercent": 2.302177669752121
+          },
+          {
+            "id": "bridge_living",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 25.110341345367395,
+            "rank": 9,
+            "sharePercent": 1.3349633025330319
+          },
+          {
+            "id": "air_living_small",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "name": "小卧室",
+        "temperatureC": 17.303250618074408,
+        "upW": 715.2348705982185,
+        "ranking": [
+          {
+            "id": "exterior_small",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 341.0689476787789,
+            "rank": 1,
+            "sharePercent": 38.47487194601716
+          },
+          {
+            "id": "window_small",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 234.65681128101474,
+            "rank": 2,
+            "sharePercent": 26.47086703947249
+          },
+          {
+            "id": "vent_small",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 139.96616940367892,
+            "rank": 3,
+            "sharePercent": 15.789125574846794
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 91.7300640984496,
+            "rank": 4,
+            "sharePercent": 10.347768372955828
+          },
+          {
+            "id": "bridge_small",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 79.04995774319262,
+            "rank": 5,
+            "sharePercent": 8.917367066707726
+          },
+          {
+            "id": "air_living_small",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_small",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -19.955164507857038,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_small",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -59.55185027353782,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "big",
+        "name": "大卧室",
+        "temperatureC": 15.115331911151536,
+        "upW": 1256.0304961129132,
+        "ranking": [
+          {
+            "id": "exterior_big",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 614.5910661412507,
+            "rank": 1,
+            "sharePercent": 41.99994882517848
+          },
+          {
+            "id": "window_big",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 225.69728417616557,
+            "rank": 2,
+            "sharePercent": 15.423710020545771
+          },
+          {
+            "id": "vent_big",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 209.66012803098423,
+            "rank": 3,
+            "sharePercent": 14.327762203360598
+          },
+          {
+            "id": "bridge_big",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 142.44450612832034,
+            "rank": 4,
+            "sharePercent": 9.734378349135143
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 138.77342227644837,
+            "rank": 5,
+            "sharePercent": 9.483503674240136
+          },
+          {
+            "id": "concrete_big",
+            "name": "混凝土相邻墙",
+            "category": "混凝土相邻墙",
+            "heatW": 132.14743845992433,
+            "rank": 6,
+            "sharePercent": 9.030696927539866
+          },
+          {
+            "id": "air_bath_big",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_bath_big",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -21.137461228186297,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_bath_big",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -47.3724667677155,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "kitchen",
+        "name": "厨房",
+        "temperatureC": 18.451310091700577,
+        "upW": 323.1097389245737,
+        "ranking": [
+          {
+            "id": "window_kitchen",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 164.13127873749525,
+            "rank": 1,
+            "sharePercent": 39.16755043142899
+          },
+          {
+            "id": "vent_kitchen",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 96.87989010624877,
+            "rank": 2,
+            "sharePercent": 23.11898140753926
+          },
+          {
+            "id": "exterior_kitchen",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 79.96139220544639,
+            "rank": 3,
+            "sharePercent": 19.081627133260273
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 44.71471845257814,
+            "rank": 4,
+            "sharePercent": 10.670519376258344
+          },
+          {
+            "id": "bridge_kitchen",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 18.532747463367723,
+            "rank": 5,
+            "sharePercent": 4.422571532299696
+          },
+          {
+            "id": "internal_small_kitchen",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 14.829101534338022,
+            "rank": 6,
+            "sharePercent": 3.5387501192134385
+          },
+          {
+            "id": "air_living_kitchen",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_kitchen",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -14.903702823901893,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_kitchen",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -36.32096770652265,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      },
+      {
+        "id": "bath",
+        "name": "卫生间",
+        "temperatureC": 19.919300372102967,
+        "upW": 342.64224930821547,
+        "ranking": [
+          {
+            "id": "vent_bath",
+            "name": "换气及漏风",
+            "category": "换气及漏风",
+            "heatW": 88.85900422722052,
+            "rank": 1,
+            "sharePercent": 21.549144403391043
+          },
+          {
+            "id": "window_bath",
+            "name": "窗户",
+            "category": "窗户",
+            "heatW": 84.12669772243257,
+            "rank": 2,
+            "sharePercent": 20.401515560150603
+          },
+          {
+            "id": "exterior_bath",
+            "name": "保温外墙",
+            "category": "保温外墙",
+            "heatW": 80.891055502339,
+            "rank": 3,
+            "sharePercent": 19.616841884760195
+          },
+          {
+            "id": "internal_kitchen_bath",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": 66.33400788957971,
+            "rank": 4,
+            "sharePercent": 16.086620903527383
+          },
+          {
+            "id": "down",
+            "name": "地暖向楼下分流",
+            "category": "地暖向楼下分流",
+            "heatW": 52.25869518667372,
+            "rank": 5,
+            "sharePercent": 12.673225169514748
+          },
+          {
+            "id": "door_bath_big",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": 21.137461228186297,
+            "rank": 6,
+            "sharePercent": 5.126033183564898
+          },
+          {
+            "id": "bridge_bath",
+            "name": "热桥",
+            "category": "热桥",
+            "heatW": 18.748216637078524,
+            "rank": 7,
+            "sharePercent": 4.546618895091131
+          },
+          {
+            "id": "air_living_bath",
+            "name": "房间空气交换",
+            "category": "房间空气交换",
+            "heatW": 0,
+            "rank": null,
+            "sharePercent": 0
+          },
+          {
+            "id": "door_living_bath",
+            "name": "内部门",
+            "category": "内部门",
+            "heatW": -8.444545590131378,
+            "rank": null,
+            "sharePercent": null
+          },
+          {
+            "id": "internal_living_bath",
+            "name": "内部隔墙",
+            "category": "内部隔墙",
+            "heatW": -9.009647757147745,
+            "rank": null,
+            "sharePercent": null
+          }
+        ]
+      }
+    ],
+    "loopResults": [
+      {
+        "id": "C1",
+        "lengthM": 66.32317218012376,
+        "flowLmin": 1.986935245248663,
+        "returnC": 35.207672492013906,
+        "straightPressureKPa": 10.460842804635977
+      },
+      {
+        "id": "C2",
+        "lengthM": 65.44809283325715,
+        "flowLmin": 1.969910094457722,
+        "returnC": 35.20700970709586,
+        "straightPressureKPa": 10.171548877981193
+      },
+      {
+        "id": "C3",
+        "lengthM": 74.33862177470307,
+        "flowLmin": 1.625401160805736,
+        "returnC": 33.53147352983531,
+        "straightPressureKPa": 8.316720184831443
+      },
+      {
+        "id": "C4",
+        "lengthM": 73.25449423129113,
+        "flowLmin": 1.6153863662228294,
+        "returnC": 32.70229083150098,
+        "straightPressureKPa": 8.109545487081087
+      },
+      {
+        "id": "C5",
+        "lengthM": 72.06601815897355,
+        "flowLmin": 1.6023671332650509,
+        "returnC": 32.979525143058815,
+        "straightPressureKPa": 7.868708216300658
+      }
+    ],
+    "maxStripSurfaceC": 31.093917552178663,
+    "kitchenHeatedStripMeanSurfaceC": 28.682401738654384,
+    "kitchenLegs": [
+      {
+        "loop": "C1",
+        "kitchenSupplyOutletC": 41.67508609451422,
+        "kitchenReturnInletC": 35.437942363287185,
+        "supplyUpW": 39.15427499664594,
+        "returnUpW": 27.795531330512404,
+        "supplyStripSurfaceC": 30.657955236015596,
+        "returnStripSurfaceC": 27.39094492935347
+      },
+      {
+        "loop": "C2",
+        "kitchenSupplyOutletC": 41.67232591964853,
+        "kitchenReturnInletC": 35.439255160053385,
+        "supplyUpW": 39.148565998938835,
+        "returnUpW": 27.793802356211472,
+        "supplyStripSurfaceC": 30.656337050281014,
+        "returnStripSurfaceC": 27.39043929672351
+      },
+      {
+        "loop": "C3",
+        "kitchenSupplyOutletC": 41.6043308503288,
+        "kitchenReturnInletC": 33.783108690604905,
+        "supplyUpW": 39.00541453276837,
+        "returnUpW": 24.869428287856863,
+        "supplyStripSurfaceC": 30.61575415286618,
+        "returnStripSurfaceC": 26.53113965858083
+      },
+      {
+        "loop": "C4",
+        "kitchenSupplyOutletC": 41.60193058489992,
+        "kitchenReturnInletC": 32.94075653179623,
+        "supplyUpW": 39.00026336253698,
+        "returnUpW": 23.4354579881292,
+        "supplyStripSurfaceC": 30.61429355226112,
+        "returnStripSurfaceC": 26.10647588189293
+      },
+      {
+        "loop": "C5",
+        "kitchenSupplyOutletC": 41.598766470130954,
+        "kitchenReturnInletC": 33.2248797371172,
+        "supplyUpW": 38.993461697823264,
+        "returnUpW": 23.91353834393908,
+        "supplyStripSurfaceC": 30.6123649303522,
+        "returnStripSurfaceC": 26.248312698217042
+      }
+    ],
+    "energyResidualW": 2.7792166292783804e-06
+  },
+  "lengthSensitivity": [
+    {
+      "lengthM": 2,
+      "result": {
+        "rooms": [
+          {
+            "id": "living",
+            "name": "客餐厅",
+            "temperatureC": 22.206786560318687,
+            "upW": 1570.7119752655874,
+            "ranking": [
+              {
+                "id": "vent_living",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 441.4883447583168,
+                "rank": 1,
+                "sharePercent": 23.729380321608712
+              },
+              {
+                "id": "window_living",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 407.5788655432081,
+                "rank": 2,
+                "sharePercent": 21.906793296704375
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 289.80160848333935,
+                "rank": 3,
+                "sharePercent": 15.576430651367858
+              },
+              {
+                "id": "concrete_living",
+                "name": "混凝土相邻墙",
+                "category": "混凝土相邻墙",
+                "heatW": 268.6274277609972,
+                "rank": 4,
+                "sharePercent": 14.438348087412542
+              },
+              {
+                "id": "aac_living",
+                "name": "加气砖相邻墙",
+                "category": "加气砖相邻墙",
+                "heatW": 250.2391244865331,
+                "rank": 5,
+                "sharePercent": 13.450002535260518
+              },
+              {
+                "id": "exterior_living",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 74.92807441190386,
+                "rank": 6,
+                "sharePercent": 4.027279079041578
+              },
+              {
+                "id": "internal_living_small",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 62.36132240538915,
+                "rank": 7,
+                "sharePercent": 3.351833755715612
+              },
+              {
+                "id": "door_living_small",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": 40.228935419053045,
+                "rank": 8,
+                "sharePercent": 2.1622489468317094
+              },
+              {
+                "id": "bridge_living",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 25.259882736216184,
+                "rank": 9,
+                "sharePercent": 1.3576833260570929
+              },
+              {
+                "id": "air_living_small",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              }
+            ]
+          },
+          {
+            "id": "small",
+            "name": "小卧室",
+            "temperatureC": 18.804132720420096,
+            "upW": 669.5030729363742,
+            "ranking": [
+              {
+                "id": "window_small",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 240.80292349012035,
+                "rank": 1,
+                "sharePercent": 29.62209129446077
+              },
+              {
+                "id": "exterior_small",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 240.6265110919591,
+                "rank": 2,
+                "sharePercent": 29.60039012867728
+              },
+              {
+                "id": "vent_small",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 143.63215198452758,
+                "rank": 3,
+                "sharePercent": 17.668741962263187
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 94.88799019864821,
+                "rank": 4,
+                "sharePercent": 11.672535647299052
+              },
+              {
+                "id": "bridge_small",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 81.12042783848803,
+                "rank": 5,
+                "sharePercent": 9.978934991526371
+              },
+              {
+                "id": "internal_small_kitchen",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 11.846683473406964,
+                "rank": 6,
+                "sharePercent": 1.4573059757733313
+              },
+              {
+                "id": "air_living_small",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_small",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -14.9716768955538,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_small",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -33.55394758788888,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "big",
+            "name": "大卧室",
+            "temperatureC": 16.9895978460972,
+            "upW": 1160.7719033954868,
+            "ranking": [
+              {
+                "id": "exterior_big",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 436.9000663375081,
+                "rank": 1,
+                "sharePercent": 32.12252798040414
+              },
+              {
+                "id": "window_big",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 233.37240317976807,
+                "rank": 2,
+                "sharePercent": 17.158412480544587
+              },
+              {
+                "id": "vent_big",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 216.78988344129885,
+                "rank": 3,
+                "sharePercent": 15.939203569111076
+              },
+              {
+                "id": "concrete_big",
+                "name": "混凝土相邻墙",
+                "category": "混凝土相邻墙",
+                "heatW": 180.56647491693667,
+                "rank": 4,
+                "sharePercent": 13.275923007897896
+              },
+              {
+                "id": "bridge_big",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 147.28851007783572,
+                "rank": 5,
+                "sharePercent": 10.829202489780288
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 145.18752865002926,
+                "rank": 6,
+                "sharePercent": 10.674730472262015
+              },
+              {
+                "id": "air_bath_big",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_bath_big",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -16.705564117183208,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_bath_big",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -37.43986907575782,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "kitchen",
+            "name": "厨房",
+            "temperatureC": 17.886970128930525,
+            "upW": 240.84481880615385,
+            "ranking": [
+              {
+                "id": "window_kitchen",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 162.54661212203695,
+                "rank": 1,
+                "sharePercent": 44.721686766109386
+              },
+              {
+                "id": "vent_kitchen",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 95.9445270923154,
+                "rank": 2,
+                "sharePercent": 26.397357850335094
+              },
+              {
+                "id": "exterior_kitchen",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 54.44269540625917,
+                "rank": 3,
+                "sharePercent": 14.978898291853946
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 32.174964078135936,
+                "rank": 4,
+                "sharePercent": 8.852344853136056
+              },
+              {
+                "id": "bridge_kitchen",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 18.35381614434176,
+                "rank": 5,
+                "sharePercent": 5.049712238565528
+              },
+              {
+                "id": "air_living_kitchen",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_kitchen",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -19.007192298107913,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_kitchen",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -71.4356392992537,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "name": "卫生间",
+            "temperatureC": 20.78631696363884,
+            "upW": 329.6025061833799,
+            "ranking": [
+              {
+                "id": "vent_bath",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 90.1447707581032,
+                "rank": 1,
+                "sharePercent": 22.776817939809153
+              },
+              {
+                "id": "window_bath",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 85.34398901694894,
+                "rank": 2,
+                "sharePercent": 21.563807681227942
+              },
+              {
+                "id": "internal_kitchen_bath",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 74.88976569074022,
+                "rank": 3,
+                "sharePercent": 18.92234618101377
+              },
+              {
+                "id": "exterior_bath",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 56.41730043187731,
+                "rank": 4,
+                "sharePercent": 14.254920943119433
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 53.25331933804092,
+                "rank": 5,
+                "sharePercent": 13.455479991267753
+              },
+              {
+                "id": "bridge_bath",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 19.019498424167345,
+                "rank": 6,
+                "sharePercent": 4.805643735854812
+              },
+              {
+                "id": "door_bath_big",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": 16.705564117183208,
+                "rank": 7,
+                "sharePercent": 4.220983527707147
+              },
+              {
+                "id": "air_living_bath",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_bath",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -6.25006622539133,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_bath",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -6.66831560663595,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          }
+        ],
+        "loopResults": [
+          {
+            "id": "C1",
+            "lengthM": 66.32317218012376,
+            "flowLmin": 1.986935245248663,
+            "returnC": 35.42854250687288,
+            "straightPressureKPa": 10.460842804635977
+          },
+          {
+            "id": "C2",
+            "lengthM": 65.44809283325715,
+            "flowLmin": 1.969910094457722,
+            "returnC": 35.42883852938269,
+            "straightPressureKPa": 10.171548877981193
+          },
+          {
+            "id": "C3",
+            "lengthM": 74.33862177470307,
+            "flowLmin": 1.625401160805736,
+            "returnC": 34.07684237139239,
+            "straightPressureKPa": 8.316720184831443
+          },
+          {
+            "id": "C4",
+            "lengthM": 73.25449423129113,
+            "flowLmin": 1.6153863662228294,
+            "returnC": 33.29428007913496,
+            "straightPressureKPa": 8.109545487081087
+          },
+          {
+            "id": "C5",
+            "lengthM": 72.06601815897355,
+            "flowLmin": 1.6023671332650509,
+            "returnC": 33.61942694455489,
+            "straightPressureKPa": 7.868708216300658
+          }
+        ],
+        "maxStripSurfaceC": 31.496518751695977,
+        "kitchenHeatedStripMeanSurfaceC": 28.52590663919616,
+        "kitchenLegs": [
+          {
+            "loop": "C1",
+            "kitchenSupplyOutletC": 41.762300336330746,
+            "kitchenReturnInletC": 35.600078113292625,
+            "supplyUpW": 28.749141666114177,
+            "returnUpW": 20.80645039827857,
+            "supplyStripSurfaceC": 30.403435056961573,
+            "returnStripSurfaceC": 27.215664948031417
+          },
+          {
+            "loop": "C2",
+            "kitchenSupplyOutletC": 41.76027682173691,
+            "kitchenReturnInletC": 35.60185306698158,
+            "supplyUpW": 28.745468632202844,
+            "returnUpW": 20.80602448810464,
+            "supplyStripSurfaceC": 30.40198122088496,
+            "returnStripSurfaceC": 27.215491290985767
+          },
+          {
+            "loop": "C3",
+            "kitchenSupplyOutletC": 41.71040623765096,
+            "kitchenReturnInletC": 34.2692145589707,
+            "supplyUpW": 28.65311155094067,
+            "returnUpW": 19.10831750960142,
+            "supplyStripSurfaceC": 30.365419321868092,
+            "returnStripSurfaceC": 26.520863464346718
+          },
+          {
+            "loop": "C4",
+            "kitchenSupplyOutletC": 41.70864498081014,
+            "kitchenReturnInletC": 33.47790612946253,
+            "supplyUpW": 28.649778437738597,
+            "returnUpW": 18.140217440085394,
+            "supplyStripSurfaceC": 30.364099618461758,
+            "returnStripSurfaceC": 26.122270437694652
+          },
+          {
+            "loop": "C5",
+            "kitchenSupplyOutletC": 41.70632314671032,
+            "kitchenReturnInletC": 33.808692674596195,
+            "supplyUpW": 28.64537627083617,
+            "returnUpW": 18.540932411413337,
+            "supplyStripSurfaceC": 30.362356615008505,
+            "returnStripSurfaceC": 26.28748441771819
+          }
+        ],
+        "energyResidualW": 4.864686161454301e-06
+      }
+    },
+    {
+      "lengthM": 2.8,
+      "result": {
+        "rooms": [
+          {
+            "id": "living",
+            "name": "客餐厅",
+            "temperatureC": 22.310938041212264,
+            "upW": 1555.0674323123285,
+            "ranking": [
+              {
+                "id": "vent_living",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 442.22751917073,
+                "rank": 1,
+                "sharePercent": 23.97297618867527
+              },
+              {
+                "id": "window_living",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 408.2612660460228,
+                "rank": 2,
+                "sharePercent": 22.131679249705808
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 289.6243370126642,
+                "rank": 3,
+                "sharePercent": 15.70041897864101
+              },
+              {
+                "id": "concrete_living",
+                "name": "混凝土相邻墙",
+                "category": "混凝土相邻墙",
+                "heatW": 270.9194269101336,
+                "rank": 4,
+                "sharePercent": 14.686433315016671
+              },
+              {
+                "id": "aac_living",
+                "name": "加气砖相邻墙",
+                "category": "加气砖相邻墙",
+                "heatW": 252.3742298448514,
+                "rank": 5,
+                "sharePercent": 13.68110563099106
+              },
+              {
+                "id": "exterior_living",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 75.05352487064019,
+                "rank": 6,
+                "sharePercent": 4.068621437159745
+              },
+              {
+                "id": "internal_living_small",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 50.31974632682772,
+                "rank": 7,
+                "sharePercent": 2.727813236895149
+              },
+              {
+                "id": "door_living_small",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": 30.60954664938043,
+                "rank": 8,
+                "sharePercent": 1.659331229200244
+              },
+              {
+                "id": "bridge_living",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 25.302174813007902,
+                "rank": 9,
+                "sharePercent": 1.3716207337150375
+              },
+              {
+                "id": "air_living_small",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              }
+            ]
+          },
+          {
+            "id": "small",
+            "name": "小卧室",
+            "temperatureC": 19.111554093536746,
+            "upW": 656.8722026529204,
+            "ranking": [
+              {
+                "id": "window_small",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 242.061814013033,
+                "rank": 1,
+                "sharePercent": 30.072281198488525
+              },
+              {
+                "id": "exterior_small",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 241.8844793507524,
+                "rank": 2,
+                "sharePercent": 30.05025022325154
+              },
+              {
+                "id": "vent_small",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 144.3830446742764,
+                "rank": 3,
+                "sharePercent": 17.937267542351783
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 95.05947419708042,
+                "rank": 4,
+                "sharePercent": 11.809608427048936
+              },
+              {
+                "id": "bridge_small",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 81.54451628534065,
+                "rank": 5,
+                "sharePercent": 10.130592608859235
+              },
+              {
+                "id": "air_living_small",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_small",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -14.077289369772279,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_small",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -38.92436195590914,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "big",
+            "name": "大卧室",
+            "temperatureC": 17.014035084945508,
+            "upW": 1156.5518994709485,
+            "ranking": [
+              {
+                "id": "exterior_big",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 437.0874098471564,
+                "rank": 1,
+                "sharePercent": 32.11908764913622
+              },
+              {
+                "id": "window_big",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 233.4724736728519,
+                "rank": 2,
+                "sharePercent": 17.156574810016263
+              },
+              {
+                "id": "vent_big",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 216.8828433210274,
+                "rank": 3,
+                "sharePercent": 15.937496476180591
+              },
+              {
+                "id": "concrete_big",
+                "name": "混凝土相邻墙",
+                "category": "混凝土相邻墙",
+                "heatW": 181.1977767704483,
+                "rank": 4,
+                "sharePercent": 13.315202274880882
+              },
+              {
+                "id": "bridge_big",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 147.35166764757508,
+                "rank": 5,
+                "sharePercent": 10.828042679320943
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 144.84165634473035,
+                "rank": 6,
+                "sharePercent": 10.643596110465106
+              },
+              {
+                "id": "air_bath_big",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_bath_big",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -18.33918744709947,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_bath_big",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -41.10108297803226,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "kitchen",
+            "name": "厨房",
+            "temperatureC": 19.682512650500016,
+            "upW": 304.53389139388605,
+            "ranking": [
+              {
+                "id": "window_kitchen",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 167.58849552260406,
+                "rank": 1,
+                "sharePercent": 42.46028796652363
+              },
+              {
+                "id": "vent_kitchen",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 98.92054186252066,
+                "rank": 2,
+                "sharePercent": 25.062547880684733
+              },
+              {
+                "id": "exterior_kitchen",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 56.13140314779527,
+                "rank": 3,
+                "sharePercent": 14.221474655454228
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 45.7562367046348,
+                "rank": 4,
+                "sharePercent": 11.592818353579451
+              },
+              {
+                "id": "bridge_kitchen",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 18.923116234618277,
+                "rank": 5,
+                "sharePercent": 4.794368265198241
+              },
+              {
+                "id": "internal_small_kitchen",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 7.374881360775563,
+                "rank": 6,
+                "sharePercent": 1.8685028785597178
+              },
+              {
+                "id": "air_living_kitchen",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_kitchen",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -11.565071719133893,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_kitchen",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -32.83947472195033,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "name": "卫生间",
+            "temperatureC": 21.18203223201357,
+            "upW": 321.1013623525206,
+            "ranking": [
+              {
+                "id": "vent_bath",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 90.73160779536703,
+                "rank": 1,
+                "sharePercent": 23.584841980026894
+              },
+              {
+                "id": "window_bath",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 85.89957325374706,
+                "rank": 2,
+                "sharePercent": 22.328799307850662
+              },
+              {
+                "id": "internal_kitchen_bath",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 60.46987757258232,
+                "rank": 3,
+                "sharePercent": 15.718585195993299
+              },
+              {
+                "id": "exterior_bath",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 56.784573665337604,
+                "rank": 4,
+                "sharePercent": 14.760624542449358
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 53.33492181922704,
+                "rank": 5,
+                "sharePercent": 13.863919461898805
+              },
+              {
+                "id": "bridge_bath",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 19.14331421527333,
+                "rank": 6,
+                "sharePercent": 4.97612741261572
+              },
+              {
+                "id": "door_bath_big",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": 18.33918744709947,
+                "rank": 7,
+                "sharePercent": 4.767102099165267
+              },
+              {
+                "id": "air_living_bath",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_bath",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -4.96718556047426,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_bath",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -5.299585604293874,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          }
+        ],
+        "loopResults": [
+          {
+            "id": "C1",
+            "lengthM": 66.32317218012376,
+            "flowLmin": 1.986935245248663,
+            "returnC": 35.36354386234404,
+            "straightPressureKPa": 10.460842804635977
+          },
+          {
+            "id": "C2",
+            "lengthM": 65.44809283325715,
+            "flowLmin": 1.969910094457722,
+            "returnC": 35.363018578740586,
+            "straightPressureKPa": 10.171548877981193
+          },
+          {
+            "id": "C3",
+            "lengthM": 74.33862177470307,
+            "flowLmin": 1.625401160805736,
+            "returnC": 34.056056215646166,
+            "straightPressureKPa": 8.316720184831443
+          },
+          {
+            "id": "C4",
+            "lengthM": 73.25449423129113,
+            "flowLmin": 1.6153863662228294,
+            "returnC": 33.24389847739753,
+            "straightPressureKPa": 8.109545487081087
+          },
+          {
+            "id": "C5",
+            "lengthM": 72.06601815897355,
+            "flowLmin": 1.6023671332650509,
+            "returnC": 33.5276825530763,
+            "straightPressureKPa": 7.868708216300658
+          }
+        ],
+        "maxStripSurfaceC": 31.64845103615165,
+        "kitchenHeatedStripMeanSurfaceC": 29.3773763960668,
+        "kitchenLegs": [
+          {
+            "loop": "C1",
+            "kitchenSupplyOutletC": 41.69070312395596,
+            "kitchenReturnInletC": 35.58048702355871,
+            "supplyUpW": 36.95245019762434,
+            "returnUpW": 25.873496579407174,
+            "supplyStripSurfaceC": 31.263496484524488,
+            "returnStripSurfaceC": 28.058364660258764
+          },
+          {
+            "loop": "C2",
+            "kitchenSupplyOutletC": 41.688075513221534,
+            "kitchenReturnInletC": 35.58182447464205,
+            "supplyUpW": 36.94703014161918,
+            "returnUpW": 25.87204528257746,
+            "supplyStripSurfaceC": 31.261952092237454,
+            "returnStripSurfaceC": 28.057937447978535
+          },
+          {
+            "loop": "C3",
+            "kitchenSupplyOutletC": 41.623345462734086,
+            "kitchenReturnInletC": 34.29799877857432,
+            "supplyUpW": 36.81112278598371,
+            "returnUpW": 23.595147564171384,
+            "supplyStripSurfaceC": 31.22321954719696,
+            "returnStripSurfaceC": 27.385084039359043
+          },
+          {
+            "loop": "C4",
+            "kitchenSupplyOutletC": 41.6210604323523,
+            "kitchenReturnInletC": 33.4729453401631,
+            "supplyUpW": 36.80623225153618,
+            "returnUpW": 22.19421235336722,
+            "supplyStripSurfaceC": 31.22182552981542,
+            "returnStripSurfaceC": 26.968181052637267
+          },
+          {
+            "loop": "C5",
+            "kitchenSupplyOutletC": 41.61804822213725,
+            "kitchenReturnInletC": 33.76364818145613,
+            "supplyUpW": 36.79977472949434,
+            "returnUpW": 22.68237948013575,
+            "supplyStripSurfaceC": 31.21998482518771,
+            "returnStripSurfaceC": 27.11371828147234
+          }
+        ],
+        "energyResidualW": 4.752507265948225e-06
+      }
+    },
+    {
+      "lengthM": 3,
+      "result": {
+        "rooms": [
+          {
+            "id": "living",
+            "name": "客餐厅",
+            "temperatureC": 22.333477606534785,
+            "upW": 1551.5910941282982,
+            "ranking": [
+              {
+                "id": "vent_living",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 442.38748492263653,
+                "rank": 1,
+                "sharePercent": 24.027603642583777
+              },
+              {
+                "id": "window_living",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 408.40894527801595,
+                "rank": 2,
+                "sharePercent": 22.18211092237824
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 289.57247316160857,
+                "rank": 3,
+                "sharePercent": 15.727688617020004
+              },
+              {
+                "id": "concrete_living",
+                "name": "混凝土相邻墙",
+                "category": "混凝土相邻墙",
+                "heatW": 271.41544160044714,
+                "rank": 4,
+                "sharePercent": 14.741517053523436
+              },
+              {
+                "id": "aac_living",
+                "name": "加气砖相邻墙",
+                "category": "加气砖相邻墙",
+                "heatW": 252.83629093396308,
+                "rank": 5,
+                "sharePercent": 13.73241873260644
+              },
+              {
+                "id": "exterior_living",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 75.08067377707115,
+                "rank": 6,
+                "sharePercent": 4.077892644384095
+              },
+              {
+                "id": "internal_living_small",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 47.66354478596746,
+                "rank": 7,
+                "sharePercent": 2.5887729679288807
+              },
+              {
+                "id": "door_living_small",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": 28.487387871957885,
+                "rank": 8,
+                "sharePercent": 1.5472491603591652
+              },
+              {
+                "id": "bridge_living",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 25.31132729955244,
+                "rank": 9,
+                "sharePercent": 1.3747462592159712
+              },
+              {
+                "id": "air_living_small",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              }
+            ]
+          },
+          {
+            "id": "small",
+            "name": "小卧室",
+            "temperatureC": 19.17886452212095,
+            "upW": 654.0759052370148,
+            "ranking": [
+              {
+                "id": "window_small",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 242.3374502180853,
+                "rank": 1,
+                "sharePercent": 30.075095425875222
+              },
+              {
+                "id": "exterior_small",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 242.15991362451894,
+                "rank": 2,
+                "sharePercent": 30.053062388933185
+              },
+              {
+                "id": "vent_small",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 144.5474538962356,
+                "rank": 3,
+                "sharePercent": 17.938946149612303
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 95.09231251001313,
+                "rank": 4,
+                "sharePercent": 11.801355384535452
+              },
+              {
+                "id": "bridge_small",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 81.6373711666583,
+                "rank": 5,
+                "sharePercent": 10.131540651043833
+              },
+              {
+                "id": "air_living_small",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_small",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -13.880297571420877,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_small",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -42.72598576390579,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "big",
+            "name": "大卧室",
+            "temperatureC": 17.01895915107316,
+            "upW": 1155.6007282258788,
+            "ranking": [
+              {
+                "id": "exterior_big",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 437.12515927686167,
+                "rank": 1,
+                "sharePercent": 32.11873837816547
+              },
+              {
+                "id": "window_big",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 233.49263772364463,
+                "rank": 2,
+                "sharePercent": 17.156388245142313
+              },
+              {
+                "id": "vent_big",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 216.9015745941407,
+                "rank": 3,
+                "sharePercent": 15.937323167868525
+              },
+              {
+                "id": "concrete_big",
+                "name": "混凝土相邻墙",
+                "category": "混凝土相邻墙",
+                "heatW": 181.32498312516367,
+                "rank": 4,
+                "sharePercent": 13.32325438338291
+              },
+              {
+                "id": "bridge_big",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 147.36439380095882,
+                "rank": 5,
+                "sharePercent": 10.827924932483944
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 144.75740815125673,
+                "rank": 6,
+                "sharePercent": 10.636370892956837
+              },
+              {
+                "id": "air_bath_big",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_bath_big",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -18.69947448104778,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_bath_big",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -41.90854444931793,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "kitchen",
+            "name": "厨房",
+            "temperatureC": 20.078322247999868,
+            "upW": 318.58890189896465,
+            "ranking": [
+              {
+                "id": "window_kitchen",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 168.69992887238362,
+                "rank": 1,
+                "sharePercent": 41.69164865493848
+              },
+              {
+                "id": "vent_kitchen",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 99.5765748966584,
+                "rank": 2,
+                "sharePercent": 24.60885195745484
+              },
+              {
+                "id": "exterior_kitchen",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 56.50366207424388,
+                "rank": 3,
+                "sharePercent": 13.96402975782395
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 49.190447597333815,
+                "rank": 4,
+                "sharePercent": 12.156678856448101
+              },
+              {
+                "id": "bridge_kitchen",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 19.048612811213975,
+                "rank": 5,
+                "sharePercent": 4.707577993644901
+              },
+              {
+                "id": "internal_small_kitchen",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 11.617995625936024,
+                "rank": 6,
+                "sharePercent": 2.871212779689733
+              },
+              {
+                "id": "air_living_kitchen",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_kitchen",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -9.922683577553638,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_kitchen",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -26.93518849390039,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "name": "卫生间",
+            "temperatureC": 21.268839714947656,
+            "upW": 319.22065531857567,
+            "ranking": [
+              {
+                "id": "vent_bath",
+                "name": "换气及漏风",
+                "category": "换气及漏风",
+                "heatW": 90.86034138279366,
+                "rank": 1,
+                "sharePercent": 23.769672615907204
+              },
+              {
+                "id": "window_bath",
+                "name": "窗户",
+                "category": "窗户",
+                "heatW": 86.02145095978652,
+                "rank": 2,
+                "sharePercent": 22.503786538123773
+              },
+              {
+                "id": "internal_kitchen_bath",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": 57.28606173072687,
+                "rank": 3,
+                "sharePercent": 14.98641664857193
+              },
+              {
+                "id": "exterior_bath",
+                "name": "保温外墙",
+                "category": "保温外墙",
+                "heatW": 56.865141860435806,
+                "rank": 4,
+                "sharePercent": 14.876301197077014
+              },
+              {
+                "id": "down",
+                "name": "地暖向楼下分流",
+                "category": "地暖向楼下分流",
+                "heatW": 53.350284282109165,
+                "rank": 5,
+                "sharePercent": 13.956790961292382
+              },
+              {
+                "id": "bridge_bath",
+                "name": "热桥",
+                "category": "热桥",
+                "heatW": 19.170475505302772,
+                "rank": 6,
+                "sharePercent": 5.015124527570915
+              },
+              {
+                "id": "door_bath_big",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": 18.69947448104778,
+                "rank": 7,
+                "sharePercent": 4.891907511456795
+              },
+              {
+                "id": "air_living_bath",
+                "name": "房间空气交换",
+                "category": "房间空气交换",
+                "heatW": 0,
+                "rank": null,
+                "sharePercent": 0
+              },
+              {
+                "id": "door_living_bath",
+                "name": "内部门",
+                "category": "内部门",
+                "heatW": -4.6844067229833675,
+                "rank": null,
+                "sharePercent": null
+              },
+              {
+                "id": "internal_living_bath",
+                "name": "内部隔墙",
+                "category": "内部隔墙",
+                "heatW": -4.997883435506243,
+                "rank": null,
+                "sharePercent": null
+              }
+            ]
+          }
+        ],
+        "loopResults": [
+          {
+            "id": "C1",
+            "lengthM": 66.32317218012376,
+            "flowLmin": 1.986935245248663,
+            "returnC": 35.34855780191038,
+            "straightPressureKPa": 10.460842804635977
+          },
+          {
+            "id": "C2",
+            "lengthM": 65.44809283325715,
+            "flowLmin": 1.969910094457722,
+            "returnC": 35.347847876236685,
+            "straightPressureKPa": 10.171548877981193
+          },
+          {
+            "id": "C3",
+            "lengthM": 74.33862177470307,
+            "flowLmin": 1.625401160805736,
+            "returnC": 34.050821864554756,
+            "straightPressureKPa": 8.316720184831443
+          },
+          {
+            "id": "C4",
+            "lengthM": 73.25449423129113,
+            "flowLmin": 1.6153863662228294,
+            "returnC": 33.23231245477071,
+            "straightPressureKPa": 8.109545487081087
+          },
+          {
+            "id": "C5",
+            "lengthM": 72.06601815897355,
+            "flowLmin": 1.6023671332650509,
+            "returnC": 33.5069802798199,
+            "straightPressureKPa": 7.868708216300658
+          }
+        ],
+        "maxStripSurfaceC": 31.68124084980107,
+        "kitchenHeatedStripMeanSurfaceC": 29.56418744667539,
+        "kitchenLegs": [
+          {
+            "loop": "C1",
+            "kitchenSupplyOutletC": 41.674149289811886,
+            "kitchenReturnInletC": 35.57552483613512,
+            "supplyUpW": 38.814540714829455,
+            "returnUpW": 26.954176284106325,
+            "supplyStripSurfaceC": 31.452402923527483,
+            "returnStripSurfaceC": 28.243112896633043
+          },
+          {
+            "loop": "C2",
+            "kitchenSupplyOutletC": 41.671382465979306,
+            "kitchenReturnInletC": 35.57676165180765,
+            "supplyUpW": 38.80866242897305,
+            "returnUpW": 26.952413469390763,
+            "supplyStripSurfaceC": 31.45083678885125,
+            "returnStripSurfaceC": 28.24262734163123
+          },
+          {
+            "loop": "C3",
+            "kitchenSupplyOutletC": 41.60323052408854,
+            "kitchenReturnInletC": 34.30359043209854,
+            "supplyUpW": 38.66135390283317,
+            "returnUpW": 24.536471335707006,
+            "supplyStripSurfaceC": 31.411582386183948,
+            "returnStripSurfaceC": 27.574524280202297
+          },
+          {
+            "loop": "C4",
+            "kitchenSupplyOutletC": 41.60082496342593,
+            "kitchenReturnInletC": 33.471114583095776,
+            "supplyUpW": 38.656056467898175,
+            "returnUpW": 23.025138933107428,
+            "supplyStripSurfaceC": 31.410170473795382,
+            "returnStripSurfaceC": 27.153566198590795
+          },
+          {
+            "loop": "C5",
+            "kitchenSupplyOutletC": 41.597653893490055,
+            "kitchenReturnInletC": 33.752965239078556,
+            "supplyUpW": 38.64906204382785,
+            "returnUpW": 23.531026291382886,
+            "supplyStripSurfaceC": 31.40830623886565,
+            "returnStripSurfaceC": 27.29474493847287
+          }
+        ],
+        "energyResidualW": 4.792045729118399e-06
+      }
+    }
+  ],
+  "notes": {
+    "modelCaveat": "已叠加厨房1m宽通道十根管取消连续套管的热计算情景：每根有效裸管长度暂估2.8m、总等效供热面积2.8㎡、间距100mm。两卧室及卫生间主盘管100mm及实际新管长沿用。门口与止水节点保护不按裸管取消。流量、U值、漏风与套管边界仍待实测，结果不是现场保证。",
+    "parameterStatus": [
+      {
+        "status": "已确认",
+        "label": "公共条件",
+        "value": "供水42℃、室外-40℃、净高3.1m；底保温R0.67；管16×2.2、管顶回填45mm",
+        "basis": "用户提供"
+      },
+      {
+        "status": "图纸",
+        "label": "五房间面积",
+        "value": "客餐厅22.78、小卧7.84、大卧12.21、厨房5.32、卫生间4.76㎡",
+        "basis": "图纸标注；合计52.91㎡"
+      },
+      {
+        "status": "图纸已核对",
+        "label": "窗面积",
+        "value": "5.04 / 3.15 / 3.15 / 2.16 / 1.08㎡",
+        "basis": "按C2421/C1521/C1521/C1218/C0618；合计14.58㎡"
+      },
+      {
+        "status": "已提供/图纸估算",
+        "label": "各房间净外墙面积",
+        "value": "客餐厅5.84、小卧19.84、大卧37.17、厨房4.56、卫生间4.50㎡；合计71.91㎡",
+        "basis": "四间由用户确认扣窗后面积；卫生间按1.8×3.1－1.08估算获认可，替代旧63.5㎡"
+      },
+      {
+        "status": "已定位",
+        "label": "分户墙逐房间位置/面积",
+        "value": "客餐厅7.36㎡混凝土＋25㎡加气砖，大卧室8.64㎡临墙",
+        "basis": "混凝土7.36+8.64=16㎡总量一致，大卧室按20cm C30混凝土处理；其余房间不再分摊"
+      },
+      {
+        "status": "新路径复核，热有效面积仍暂估",
+        "label": "回路分段有效面积",
+        "value": "原有效供热37.8889㎡＋厨房2.8㎡＝40.6889㎡",
+        "basis": "厨房供热面积均分给十根管，每根0.28㎡；其余房间面积保持不变，管长不重复增加。厨房均匀间距100mm为热计算假设，未重新放样施工图"
+      },
+      {
+        "status": "方案已确认，长度暂估",
+        "label": "厨房经行管余热",
+        "value": "1m宽通道，5根供水＋5根回水；有效裸管长度暂估2.8m/根，面积2.8㎡",
+        "basis": "仅取消通道连续套管，门口/止水等节点保护另计。供水为各路首段，回水为末段，计算沿途降温；并非十根管都按42℃。1m通道净宽及2.8m裸露长度尚需现场复核"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "室内隔墙和门",
+        "value": "隔墙暂按10cm加气砖，门U暂2.0",
+        "basis": "长度按图纸轴线初读，门洞按1×2.2m；具体材料厚度与尺寸待核对"
+      },
+      {
+        "status": "缺失→情景参数",
+        "label": "门开启与空气交换",
+        "value": "基础情景取0；对照情景各门口200m³/h",
+        "basis": "200仅为敏感性试算量，不是实测值或推荐开门通风量"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "整窗/外墙U、漏风",
+        "value": "整窗1.3、外墙0.30、换气0.30/h",
+        "basis": "均未取得现场检测值；各房间通风/排风不同也尚未知"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "水力与套管",
+        "value": "C1～C5约66.323/65.448/74.339/73.254/72.066m，设计流量合计8.8L/min",
+        "basis": "各路含供回水合计1.2m上墙暂留。流量沿用原模型归一化设计值，不是按泵曲线预测的实际流量；连接带保护对传热的削弱仍为暂估"
+      },
+      {
+        "status": "缺失→暂估",
+        "label": "上下层与热桥",
+        "value": "楼下20℃、上层净得热暂0；热桥总5W/K",
+        "basis": "未铺管区地板/顶棚被动换热尚未录入；热桥总5W/K按本次净外墙面积分摊"
+      },
+      {
+        "status": "目标假设",
+        "label": "目标温度",
+        "value": "普通房间20℃、卫生间24℃",
+        "basis": "仅用于显示目标供热缺口，不是预测室温"
+      },
+      {
+        "status": "暂估，可调整",
+        "label": "外墙XPS厚度联动",
+        "value": "默认150mm，λ0.033 W/(m·K)",
+        "basis": "沿用用户当前滑块150mm作为本次默认比较工况；实际原房屋为100mm，仍可用滑块切换。材料λ及旧外墙U0.30均为暂估"
+      },
+      {
+        "status": "用户指定，新图已校核",
+        "label": "两卧室与卫生间新布管",
+        "value": "C3小卧室、C4/C5大卧室及C4卫生间主盘管100mm，最小复核半径150mm",
+        "basis": "新图五回路连续，未发现交叉、重叠、固定设施侵入；详细校核在evidence/geometry-check-100.json和radius-check-100.json。图纸与模型的面积代理仍非现场实测"
+      },
+      {
+        "status": "需放样核实",
+        "label": "厨房1m通道几何适配",
+        "value": "原示意图两排600mm柜体之间净宽约0.72m，尚不能证明有1m裸管通道",
+        "basis": "本版将1m×2.8m作为用户提出的热计算情景，保留既有管线图并明确标注未重排；若柜体不调整，应按实际可用净宽/有效面积重新计算"
+      }
+    ],
+    "windowTable": [
+      {
+        "room": "客餐厅",
+        "code": "C2421",
+        "widthM": 2.4,
+        "heightM": 2.1,
+        "areaM2": 5.04
+      },
+      {
+        "room": "小卧室",
+        "code": "C1521",
+        "widthM": 1.5,
+        "heightM": 2.1,
+        "areaM2": 3.1500000000000004
+      },
+      {
+        "room": "大卧室",
+        "code": "C1521",
+        "widthM": 1.5,
+        "heightM": 2.1,
+        "areaM2": 3.1500000000000004
+      },
+      {
+        "room": "厨房",
+        "code": "C1218",
+        "widthM": 1.2,
+        "heightM": 1.8,
+        "areaM2": 2.16
+      },
+      {
+        "room": "卫生间",
+        "code": "C0618",
+        "widthM": 0.6,
+        "heightM": 1.8,
+        "areaM2": 1.08
+      }
+    ],
+    "userRoomAreaUpdate": {
+      "exteriorNetAreaM2": {
+        "living": 5.84,
+        "small": 19.84,
+        "kitchen": 4.56,
+        "big": 37.17,
+        "bath": 4.5
+      },
+      "totalExteriorNetAreaM2": 71.91,
+      "supersedesOldExteriorTotalM2": 63.5,
+      "livingConcreteM2": 7.36,
+      "livingAacM2": 25,
+      "bigConcreteM2": 8.64
+    }
+  }
+}
