@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "name": "图纸方案 · D05敞口200m³/h敏感性（非实测）",
+  "name": "五回路示例｜敞口空气交换对照",
   "supplyC": 42,
   "environments": [
     {
@@ -76,7 +76,7 @@
       "gainsW": 0,
       "ventEnvId": "outside",
       "ground": {
-        "spacingMm": 100,
+        "spacingMm": 120,
         "coverMm": 45,
         "screedK": 1.4,
         "finishR": 0.015,
@@ -100,7 +100,7 @@
       "gainsW": 0,
       "ventEnvId": "outside",
       "ground": {
-        "spacingMm": 100,
+        "spacingMm": 120,
         "coverMm": 45,
         "screedK": 1.4,
         "finishR": 0.015,
@@ -600,7 +600,7 @@
     {
       "id": "C1",
       "name": "C1 客餐厅上区",
-      "lengthM": 66.32317218012376,
+      "lengthM": 66.32317356156753,
       "flowLmin": 1.986935245248663,
       "outerDiameterMm": 16,
       "wallMm": 2.2,
@@ -608,26 +608,44 @@
       "segments": [
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "supply"
+          "areaM2": 0.1796,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         },
         {
           "roomId": "living",
-          "areaM2": 8.536249999994764
+          "areaM2": 0.1236,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
+        },
+        {
+          "roomId": "living",
+          "areaM2": 8.3712,
+          "layoutPart": "coil",
+          "layoutName": "客餐厅上区"
+        },
+        {
+          "roomId": "living",
+          "areaM2": 0.142,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "return"
+          "areaM2": 0.1224,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         }
       ]
     },
     {
       "id": "C2",
       "name": "C2 客餐厅下区",
-      "lengthM": 65.44809283325715,
+      "lengthM": 65.44809434746233,
       "flowLmin": 1.969910094457722,
       "outerDiameterMm": 16,
       "wallMm": 2.2,
@@ -635,26 +653,44 @@
       "segments": [
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "supply"
+          "areaM2": 0.1796,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         },
         {
           "roomId": "living",
-          "areaM2": 8.45874999999484
+          "areaM2": 0.1344,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
+        },
+        {
+          "roomId": "living",
+          "areaM2": 8.2356,
+          "layoutPart": "coil",
+          "layoutName": "客餐厅下区"
+        },
+        {
+          "roomId": "living",
+          "areaM2": 0.1544,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "return"
+          "areaM2": 0.1236,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         }
       ]
     },
     {
       "id": "C3",
       "name": "C3 小卧室",
-      "lengthM": 74.33862177470307,
+      "lengthM": 64.31209627521385,
       "flowLmin": 1.625401160805736,
       "outerDiameterMm": 16,
       "wallMm": 2.2,
@@ -662,44 +698,58 @@
       "segments": [
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "supply"
+          "areaM2": 0.2484,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         },
         {
           "roomId": "living",
-          "areaM2": 0.3735937499999926
-        },
-        {
-          "roomId": "small",
-          "areaM2": 0.07179687499999882,
+          "areaM2": 0.3832,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "small",
-          "areaM2": 5.8749999999969225
+          "areaM2": 0.0696,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "small",
-          "areaM2": 0.07179687499999882,
+          "areaM2": 5.674,
+          "layoutPart": "coil",
+          "layoutName": "小卧室"
+        },
+        {
+          "roomId": "small",
+          "areaM2": 0.0708,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "living",
-          "areaM2": 0.3735937499999926
+          "areaM2": 0.3728,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "return"
+          "areaM2": 0.1224,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         }
       ]
     },
     {
       "id": "C4",
-      "name": "C4 卫生间→大卧室上区",
-      "lengthM": 73.25449423129113,
+      "name": "C4 大卧室上区 → 湿区 → 干区回水",
+      "lengthM": 60.23015638727651,
       "flowLmin": 1.6153863662228294,
       "outerDiameterMm": 16,
       "wallMm": 2.2,
@@ -707,58 +757,85 @@
       "segments": [
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "supply"
+          "areaM2": 0.2016,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         },
         {
           "roomId": "living",
-          "areaM2": 0.22929687500001397
-        },
-        {
-          "roomId": "bath",
-          "areaM2": 0.16593750000000407,
+          "areaM2": 0.242,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "bath",
-          "areaM2": 2.506249999999986
-        },
-        {
-          "roomId": "big",
-          "areaM2": 0.022812499999999857,
+          "areaM2": 0.1616,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "big",
-          "areaM2": 4.060624999998573
+          "areaM2": 0.0552,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "big",
-          "areaM2": 0.022812499999999857,
+          "areaM2": 3.9052,
+          "layoutPart": "coil",
+          "layoutName": "大卧室上区"
+        },
+        {
+          "roomId": "big",
+          "areaM2": 0.1324,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "bath",
-          "areaM2": 0.16593750000000407,
+          "areaM2": 1.034,
+          "layoutPart": "coil",
+          "layoutName": "卫生间湿区"
+        },
+        {
+          "roomId": "big",
+          "areaM2": 0.052,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
+        },
+        {
+          "roomId": "bath",
+          "areaM2": 0.7456,
+          "layoutPart": "dry-return",
+          "layoutName": "卫生间干区回水段",
+          "spacingMm": 300
         },
         {
           "roomId": "living",
-          "areaM2": 0.22929687500001397
+          "areaM2": 0.2148,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "return"
+          "areaM2": 0.2348,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         }
       ]
     },
     {
       "id": "C5",
       "name": "C5 大卧室下区",
-      "lengthM": 72.06601815897355,
+      "lengthM": 60.70043931237425,
       "flowLmin": 1.6023671332650509,
       "outerDiameterMm": 16,
       "wallMm": 2.2,
@@ -766,47 +843,65 @@
       "segments": [
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "supply"
+          "areaM2": 0.1784,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         },
         {
           "roomId": "living",
-          "areaM2": 0.3279687500000017
-        },
-        {
-          "roomId": "bath",
-          "areaM2": 0.11867187499999782,
-          "spacingMm": 150
-        },
-        {
-          "roomId": "big",
-          "areaM2": 0.2787500000000115,
-          "spacingMm": 150
-        },
-        {
-          "roomId": "big",
-          "areaM2": 5.274374999997469
-        },
-        {
-          "roomId": "big",
-          "areaM2": 0.2787500000000115,
+          "areaM2": 0.3516,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "bath",
-          "areaM2": 0.11867187499999782,
+          "areaM2": 0.116,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
+        },
+        {
+          "roomId": "big",
+          "areaM2": 0.3236,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
+        },
+        {
+          "roomId": "big",
+          "areaM2": 4.944,
+          "layoutPart": "coil",
+          "layoutName": "大卧室下区"
+        },
+        {
+          "roomId": "big",
+          "areaM2": 0.2908,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
+        },
+        {
+          "roomId": "bath",
+          "areaM2": 0.1184,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
           "spacingMm": 150
         },
         {
           "roomId": "living",
-          "areaM2": 0.3279687500000017
+          "areaM2": 0.3048,
+          "layoutPart": "transit",
+          "layoutName": "连接段",
+          "spacingMm": 150
         },
         {
           "roomId": "kitchen",
-          "areaM2": 0.27999999999999997,
-          "spacingMm": 100,
-          "kitchenCorridorPart": "return"
+          "areaM2": 0.1252,
+          "layoutPart": "transit",
+          "layoutName": "厨房过路管",
+          "spacingMm": 100
         }
       ]
     }
@@ -947,51 +1042,32 @@
         "basis": "图纸标注；合计52.91㎡"
       },
       {
-        "status": "新路径复核，热有效面积仍暂估",
-        "label": "回路分段有效面积",
-        "value": "原有效供热37.8889㎡＋厨房2.8㎡＝40.6889㎡",
-        "basis": "厨房供热面积均分给十根管，每根0.28㎡；其余房间面积保持不变，管长不重复增加。厨房均匀间距100mm为热计算假设，未重新放样施工图"
-      },
-      {
-        "status": "方案已确认，长度暂估",
-        "label": "厨房经行管余热",
-        "value": "1m宽通道，5根供水＋5根回水；有效裸管长度暂估2.8m/根，面积2.8㎡",
-        "basis": "仅取消通道连续套管，门口/止水等节点保护另计。供水为各路首段，回水为末段，计算沿途降温；并非十根管都按42℃。1m通道净宽及2.8m裸露长度尚需现场复核"
-      },
-      {
-        "status": "缺失→暂估",
-        "label": "水力与套管",
-        "value": "C1～C5约66.323/65.448/74.339/73.254/72.066m，设计流量合计8.8L/min",
-        "basis": "各路含供回水合计1.2m上墙暂留。流量沿用原模型归一化设计值，不是按泵曲线预测的实际流量；连接带保护对传热的削弱仍为暂估"
-      },
-      {
         "status": "目标假设",
         "label": "目标温度",
         "value": "普通房间20℃、卫生间24℃",
         "basis": "仅用于显示目标供热缺口，不是预测室温"
       },
       {
-        "status": "用户指定，新图已校核",
-        "label": "两卧室与卫生间新布管",
-        "value": "C3小卧室、C4/C5大卧室及C4卫生间主盘管100mm，最小复核半径150mm",
-        "basis": "新图五回路连续，未发现交叉、重叠、固定设施侵入；详细校核在evidence/geometry-check-100.json和radius-check-100.json。图纸与模型的面积代理仍非现场实测"
+        "status": "图面",
+        "label": "最新布线",
+        "value": "两卧室120mm、湿区100mm、客餐厅150mm。C4先走大卧室上区，再进湿区、经干区回水。",
+        "basis": "长度取完整中心线加每路供回水上墙合计1.2m。"
       },
       {
-        "status": "需放样核实",
-        "label": "厨房1m通道几何适配",
-        "value": "原示意图两排600mm柜体之间净宽约0.72m，尚不能证明有1m裸管通道",
-        "basis": "本版将1m×2.8m作为用户提出的热计算情景，保留既有管线图并明确标注未重排；若柜体不调整，应按实际可用净宽/有效面积重新计算"
+        "status": "由图估算",
+        "label": "有效供热面积",
+        "value": "按管线两侧各半个计算间距覆盖，20mm网格，裁去房间外和障碍物，并按最近管线分配重叠。",
+        "basis": "干区回水300mm、一般连接150mm为等效间距。面积用于热平衡，需结合地面构造、套管及现场条件核对。"
+      },
+      {
+        "status": "待现场核对",
+        "label": "厨房过路管",
+        "value": "按实际过路管覆盖计入热工，取100mm等效间距，不再假定每根裸管2.8m。",
+        "basis": "未量化保护套管对散热的削弱，密集管段仍应核对保护构造。"
       }
     ]
   },
-  "geometryRef": "home-dense-100-20261112",
-  "kitchenCorridor": {
-    "enabled": true,
-    "widthM": 1,
-    "lengthM": 2.8,
-    "pipeCount": 10,
-    "inactiveRoomSpacingMm": 150
-  },
+  "geometryRef": "home-balanced-wet-wall-120-100",
   "drawingSource": {
     "wallAreaM2": 67.92,
     "windowAreaM2": 14.58,

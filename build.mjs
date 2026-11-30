@@ -1,8 +1,10 @@
 import fs from 'node:fs/promises';
 const read=n=>fs.readFile(new URL(n,import.meta.url),'utf8');
+const {version}=JSON.parse(await read('package.json'));
 const pressure=(await read('pressure.mjs')).replace(/\bexport /g,'');
 const drawingOpenSample=JSON.parse(await read('drawing-opening-sensitivity.json'));
 const legacySample=JSON.parse(await read('legacy-sample-v3.2.json'));
+const priorDrawingSample=JSON.parse(await read('reference/default-v35.json'));
 const drawingUI=await read('ui/drawing-panel.js');
 const pressureUI=await read('ui/pressure-panel.js');
 const routingUI=await read('ui/routing.generated.js');
@@ -18,7 +20,10 @@ const themeJS=(await read('ui/theme.js')).replace('/*__APP_ICON_URI__*/',()=>ico
 const floorplanEditor=await read('ui/floorplan-editor.js');
 const sample=(await read('sample.json')).trim().replace(/</g,'\\u003c');
 const layout=(await read('pipe-layout.json')).trim().replace(/</g,'\\u003c');
-let fragment=(await read('ui/template.fragment.html')).replace('/*__SOLVER__*/',()=>solver).replace('/*__PROJECT__*/',()=> 'const legacySample='+JSON.stringify(legacySample).replace(/</g,'\\u003c')+';const drawingOpenSample='+JSON.stringify(drawingOpenSample).replace(/</g,'\\u003c')+';\n'+pressure+'\n'+floorplan+'\n'+costs+'\n'+project+'\n'+target+'\n'+lengths).replace('/*__SAMPLE__*/ null',()=>sample).replace('/*__PIPE_LAYOUT__*/ null',()=>layout);
+const asScriptJson=value=>JSON.stringify(value).replace(/</g,'\\u003c');
+const presets='const legacySample='+asScriptJson(legacySample)+';const priorDrawingSample='+asScriptJson(priorDrawingSample)+';const drawingOpenSample='+asScriptJson(drawingOpenSample)+';\n';
+let fragment=(await read('ui/template.fragment.html')).replace('/*__SOLVER__*/',()=>solver).replace('/*__PROJECT__*/',()=> presets+[pressure,floorplan,costs,project,target,lengths].join('\n')).replace('/*__SAMPLE__*/ null',()=>sample).replace('/*__PIPE_LAYOUT__*/ null',()=>layout);
+fragment=fragment.replace('__HEATING_APP_VERSION__',()=>`v${version}`);
 fragment=fragment.replace('/*__FLOORPLAN_EDITOR__*/',()=>floorplanEditor+'\n'+themeJS+'\n'+pressureUI+'\n'+drawingUI+'\n'+routingUI);
 fragment=fragment.replace('</style>',()=>themeCSS+'\n</style>');
 if(/\/\*__(?:SOLVER|PROJECT|SAMPLE|PIPE_LAYOUT)__\*\//.test(fragment))throw Error('Unexpanded template');

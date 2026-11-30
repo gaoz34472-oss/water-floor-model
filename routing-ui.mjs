@@ -98,5 +98,12 @@ export function mountRoutingEditor(host,sampleDrawing){
  svg.addEventListener('pointerup',()=>{if(drag?.type==='vertex'&&drag.moved){history.push(drag.original);if(history.length>20)history.shift();future=[];changed();}drag=null;});
  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){pending=[];redrawId=null;drag=null;render();}if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();panel.querySelector('[data-act="undo"]').click();}});
  $('re-license').textContent=host.licenses;
- return {open(){const stored=JSON.stringify(host.get()?.pipeDrawing??null);if(!data||!dirty||stored!==lastStored){data=clone(host.get()?.pipeDrawing??empty());validateDrawing(data);selected=data.paths[0]?.id??'';vertex=-1;history=[];future=[];report=null;dirty=false;fit();}lastStored=stored;panel.hidden=false;render();status('选择工具开始绘图；已有方案可载入示例户型五回路。检查前的标注不能视为已通过。');$('re-close').focus();},getData:()=>data,getReport:()=>report};
+ return {open(){
+  const currentDrawing=host.get()?.pipeDrawing??host.defaultDrawing?.()??null;
+  const stored=JSON.stringify(currentDrawing);
+  if(!data||!dirty||stored!==lastStored){data=clone(currentDrawing??empty());validateDrawing(data);selected=data.paths[0]?.id??'';vertex=-1;history=[];future=[];report=null;dirty=false;fit();}
+  lastStored=stored;panel.hidden=false;render();
+  status(currentDrawing?'已打开当前项目布线。可检查、编辑或另行导出。':'选择工具开始绘图，或载入五回路示例。');
+  $('re-close').focus();
+ },getData:()=>data,getReport:()=>report};
 }

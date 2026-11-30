@@ -22,7 +22,9 @@ Open the generated `index.html` in Microsoft Edge or Google Chrome. Load the fiv
 ## Example and model limitations
 
 - The five-room example uses the relative geometry, room areas, pipe routes, and thermal inputs of a real apartment. Envelope thermal transmittance, temperatures in adjacent spaces, circuit flow rates, and air changes include estimates. The public source package omits the original drawings, whole-floor screenshots, and quotes. The layout geometry still reflects the original apartment.
-- The default thermal case uses the v3.5 example, including 100 mm pipe spacing in some zones and assumed heat from pipes passing through the kitchen. The layout editor supplies a separate five-circuit reference with 120 mm spacing in the bedrooms and 100 mm in the bathroom wet zone. Check circuit lengths, heated areas by segment, pipe spacing, flow rates, and kitchen sleeve conditions before applying a layout to the thermal model.
+- The default case and layout editor share the five circuits in `routing-home.json`. Spacing is 150 mm in the living and dining room, 120 mm in both bedrooms, and 100 mm in the bathroom wet zone. C4 heats the upper part of the large bedroom, enters the wet zone, and returns through a U-shaped run in the dry zone with an equivalent spacing of 300 mm.
+- Each operating length includes the full drawn centerline plus 1.2 m for supply and return risers. The heated footprint is estimated on a 20 mm grid using each section's equivalent spacing as the strip width. Cells outside the room or inside obstacles are excluded. Overlapping cells are assigned to the closest pipe. Kitchen transit pipes use their drawn routes with an equivalent spacing of 100 mm. The effect of pipe sleeves on heat output needs to be checked on site.
+- Thermal calculations, pressure drop, and pipe costs use the same circuit data. Insulation and screed quantities use the floor construction area. Adjusting spacing estimates a new length and cost while retaining the reference drawing. After editing a drawing, you can synchronize the measured lengths and check the heated areas, sequence, and spacing separately.
 - Automatic routing is experimental. It has been verified with rectangular, L-shaped, and two-circuit test cases. The search for a complete layout for the five-room example previously failed to connect circuit C2, so the editor includes a manually adjusted reference layout. The geometry checks cover crossings, routes outside the permitted area, obstacles, and bend radius.
 - Circuit flow rates are model inputs. Heat output and pressure drop depend on those inputs, and the available supply-to-return pressure difference must be measured on site. Use the model to compare options. Verify construction details, materials, and hydraulic conditions separately before installing the system.
 
@@ -50,7 +52,8 @@ Build the offline page first, then run `./native/build.ps1` in Windows PowerShel
 | `project.mjs`, `solver.mjs`, `target.mjs` | Project model, heat balance, and target temperature solver |
 | `pressure.mjs`, `lengths.mjs`, `cost-model.mjs` | Pressure drop, pipe length, and cost estimates |
 | `routing-*.mjs`, `auto-*.mjs` | Manual layout editing, geometry checks, and automatic routing |
-| `sample.json`, `pipe-layout.json`, `routing-home.json` | Five-room thermal case and reference layouts |
+| `routing-home.json`, `home-drawing-model.json` | Five-circuit centerlines, room boundaries, and coil markers |
+| `generate-example.mjs`, `sample.json`, `pipe-layout.json` | Build-time generation of the default thermal case and room pipe views |
 | `ui/`, `native/`, `vendor/` | Browser interface, Windows launcher, and bundled dependencies |
 
 ## License
