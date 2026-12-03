@@ -132,18 +132,19 @@ function matchesReferenceLayout(p){
  return sameRoom&&sameLoops;
 }
 function renderPipeView(){
+ const layout=referenceView(project),redrawn=layout!==pipeLayout;
  if(pipeRoom&&!project.rooms.some(r=>r.id===pipeRoom))pipeRoom='';
  if(pipeLoop&&!project.loops.some(l=>l.id===pipeLoop))pipeLoop='';
  $('ufh-pipe-room').innerHTML=options([['','全屋管路'],...roomOptions()],pipeRoom);
  $('ufh-pipe-loop').innerHTML=options([['','全部回路'],...project.loops.map(l=>[l.id,l.name])],pipeLoop);
- const view=pipeLayout.views[pipeRoom||'whole'];
+ const view=layout.views[pipeRoom||'whole'];
  const matched=project.rooms.length===sample.rooms.length&&sample.rooms.every(r=>project.rooms.some(p=>p.id===r.id));
  const parts=view&&(!pipeRoom?matched:true)?view.parts.filter(p=>project.loops.some(l=>l.id===p.loopId)&&(!pipeLoop||p.loopId===pipeLoop)):[];
  const name=project.rooms.find(r=>r.id===pipeRoom)?.name??'全屋';
  $('ufh-pipe-summary').textContent=name+' · '+(parts.length?[...new Set(parts.map(p=>p.loopId))].join(' / '):'暂无匹配的管路')+
-  (pipeRoom==='bath'?' · 湿区100 mm / 干区回水等效300 mm':pipeRoom==='kitchen'?' · 10根过路管，无独立盘管':
-   pipeRoom&&view?.parts.some(p=>p.kind==='coil')?' · 图面主间距 '+pipeLayout.spacingByRoom[pipeRoom]+' mm':'');
- $('ufh-pipe-match').textContent=matchesReferenceLayout(project)?'当前示例的管路、回路长度、间距与热工分段使用同一套图面数据。':'当前计算与固定参考图存在差异。修改参数后，图形保持原样，可在布线工作台核对。';
+  (pipeRoom==='bath'?' · 湿区'+layout.spacingByRoom.bath+' mm / 干区回水等效300 mm':pipeRoom==='kitchen'?' · 10根过路管，无独立盘管':
+   pipeRoom&&view?.parts.some(p=>p.kind==='coil')?' · 图面主间距 '+layout.spacingByRoom[pipeRoom]+' mm':'');
+ $('ufh-pipe-match').textContent=redrawn&&matchesRedrawnLayout(project,layout)?(hasPendingEdits?'草稿盘管已重画。应用后以新管长和有效面积计算。':'当前参考图与计算采用同一套重画数据。'):matchesReferenceLayout(project)?'当前示例的管路、回路长度、间距与热工分段使用同一套图面数据。':'当前计算与参考图存在差异，可在布线工作台核对。';
  $('ufh-pipe-note').textContent='面积按图面管线覆盖估算并去重。厨房过路管采用100 mm等效间距，套管对散热的影响待现场核对。图内长度为地面部分，每路另计1.2 m上墙预留。';
  if(!parts.length){$('ufh-pipe-stage').innerHTML='<div class="text-small">'+(view?'当前筛选没有管段；可切换回路或房间。':'此房间尚未关联管路几何图。')+'</div>';$('ufh-pipe-table').innerHTML='';return;}
  const width=Math.max(240,$('ufh-pipe-stage').clientWidth),baseSize=parseFloat(getComputedStyle(root).fontSize)||14;
@@ -152,16 +153,16 @@ function renderPipeView(){
  const scale=Math.min((width-padding-rightPadding)/dx,(height-padding*2)/dy),ox=(width-rightPadding+padding-dx*scale)/2,oy=padding;
  const point=p=>[ox+(p[0]-left)*scale,oy+(p[1]-top)*scale],coord=v=>Number(v.toFixed(2));
  const rect=(r,extra='')=>{const a=point([r[0],r[1]]);return '<rect x="'+coord(a[0])+'" y="'+coord(a[1])+'" width="'+coord((r[2]-r[0])*scale)+'" height="'+coord((r[3]-r[1])*scale)+'" '+extra+'/>';};
- const relevantRects=pipeRoom?view.rects:pipeLayout.floorRects,clipId='ufh-pipe-clip';
- let svg='<svg class="pipe-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-labelledby="ufh-pipe-title ufh-pipe-desc"><title id="ufh-pipe-title">'+esc(name)+'新管路分布</title><desc id="ufh-pipe-desc">'+esc(parts.map(p=>p.loopId+' '+p.name).join('；'))+'。实线盘管，虚线连接和过路管。参考图不随热工参数自动重排。</desc><defs><clipPath id="'+clipId+'">'+relevantRects.map(r=>rect(r)).join('')+'</clipPath></defs>';
+ const relevantRects=pipeRoom?view.rects:layout.floorRects,clipId='ufh-pipe-clip';
+ let svg='<svg class="pipe-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-labelledby="ufh-pipe-title ufh-pipe-desc"><title id="ufh-pipe-title">'+esc(name)+'新管路分布</title><desc id="ufh-pipe-desc">'+esc(parts.map(p=>p.loopId+' '+p.name).join('；'))+'。实线盘管，虚线连接和过路管。</desc><defs><clipPath id="'+clipId+'">'+relevantRects.map(r=>rect(r)).join('')+'</clipPath></defs>';
  svg+='<g fill="color-mix(in srgb,var(--foreground) 3%,transparent)" stroke="var(--border)" stroke-width="1">'+relevantRects.map(r=>rect(r)).join('')+'</g>';
- svg+='<g clip-path="url(#'+clipId+')">'+pipeLayout.obstacles.map(r=>rect(r,'fill="var(--muted)" stroke="var(--border)" stroke-width="1"')).join('');
- for(const [a,b] of pipeLayout.barriers){const [x1,y1]=point(a),[x2,y2]=point(b);svg+='<line x1="'+coord(x1)+'" y1="'+coord(y1)+'" x2="'+coord(x2)+'" y2="'+coord(y2)+'" stroke="var(--foreground)" stroke-opacity=".6" stroke-dasharray="4 3"/>';}
+ svg+='<g clip-path="url(#'+clipId+')">'+layout.obstacles.map(r=>rect(r,'fill="var(--muted)" stroke="var(--border)" stroke-width="1"')).join('');
+ for(const [a,b] of layout.barriers){const [x1,y1]=point(a),[x2,y2]=point(b);svg+='<line x1="'+coord(x1)+'" y1="'+coord(y1)+'" x2="'+coord(x2)+'" y2="'+coord(y2)+'" stroke="var(--foreground)" stroke-opacity=".6" stroke-dasharray="4 3"/>';}
  for(const p of parts){const color='var(--viz-series-'+(Number(p.loopId.slice(1))||1)+')';
   for(const line of p.lines){const path=line.map((p,i)=>{const v=point(p);return (i?'L':'M')+coord(v[0])+','+coord(v[1]);}).join('');
    svg+='<path data-pipe-loop="'+esc(p.loopId)+'" data-pipe-kind="'+p.kind+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(p.kind==='coil'?2:1.8)+'"'+(p.kind==='coil'?'':p.kind==='dry-return'?' stroke-dasharray="2 3"':' stroke-dasharray="6 3"')+' stroke-linejoin="round" stroke-linecap="round" data-tooltip="'+esc(p.loopId+' · '+p.name)+'"/>';}}
  svg+='</g>';
- if(hasManifold){const m=pipeLayout.manifold,a=point([m[2],(m[1]+m[3])/2]);svg+=rect(m,'fill="var(--foreground)"')+'<text x="'+coord(a[0]+7)+'" y="'+coord(a[1])+'" fill="currentColor" dominant-baseline="middle">分集水器</text>';}
+ if(hasManifold){const m=layout.manifold,a=point([m[2],(m[1]+m[3])/2]);svg+=rect(m,'fill="var(--foreground)"')+'<text x="'+coord(a[0]+7)+'" y="'+coord(a[1])+'" fill="currentColor" dominant-baseline="middle">分集水器</text>';}
  const rulerM=dx<4?.5:1,rulerY=height-7,rulerX=ox;svg+='<line x1="'+coord(rulerX)+'" y1="'+coord(rulerY)+'" x2="'+coord(rulerX+rulerM*scale)+'" y2="'+coord(rulerY)+'" stroke="var(--foreground)"/><text x="'+coord(rulerX+rulerM*scale+6)+'" y="'+coord(rulerY)+'" fill="currentColor" dominant-baseline="middle">'+rulerM+' m</text></svg>';
  $('ufh-pipe-stage').innerHTML=svg;
  const rows=[...new Set(parts.map(p=>p.loopId))].sort().map(id=>{
@@ -172,7 +173,7 @@ function renderPipeView(){
  $('ufh-pipe-table').innerHTML='<table class="table table-sm"><thead><tr><th>回路</th><th>地面盘管</th><th>连接 / 过路</th>'+
   (!pipeRoom?'<th>含上墙总长</th>':'')+'<th>图面有效供热面积</th></tr></thead><tbody>'+
   rows.map(r=>'<tr data-pipe-row="'+r.id+'"><td class="text-nowrap"><span class="pipe-swatch" style="background:var(--viz-series-'+Number(r.id.slice(1))+')"></span>'+r.id+'</td><td class="tabular-nums">'+num(r.coil,2)+' m</td><td class="tabular-nums">'+num(r.transit,2)+' m</td>'+
-   (!pipeRoom?'<td class="tabular-nums">'+num(pipeLayout.loopLengthsWithRisers[r.id],2)+' m</td>':'')+'<td class="tabular-nums">'+num(r.area,2)+' ㎡</td></tr>').join('')+'</tbody></table>';
+   (!pipeRoom?'<td class="tabular-nums">'+num(layout.loopLengthsWithRisers[r.id],2)+' m</td>':'')+'<td class="tabular-nums">'+num(r.area,2)+' ㎡</td></tr>').join('')+'</tbody></table>';
 }
 function wallXpsEditor(s,path){
  if(!isOutdoorWall(project,s))return '';
@@ -253,11 +254,12 @@ function detachKitchenPreset(){delete project.kitchenCorridor;for(const l of pro
 root.addEventListener('input',e=>{
  const t=e.target;if(t.type!=='range')return;
  if(t.id==='ufh-xps-thickness'){try{setExteriorXps(project,{thicknessMm:Number(t.value)},xpsScope);syncXpsControls(false);feedback('');clearTimeout(timer);timer=setTimeout(()=>compute(true),100);}catch(err){feedback(err.message);}return;}
- if(!t.dataset.path)return;const path=t.dataset.path;if(project.kitchenCorridor&&path==='rooms.'+project.rooms.findIndex(r=>r.id==='kitchen')+'.ground.spacingMm')detachKitchenPreset();try{setValue(path,Number(t.value));if(path.endsWith('.spacingMm')){for(const input of root.querySelectorAll('[data-path$=".lengthM"]'))input.value=Number(at(input.dataset.path).toFixed(4));}}catch(err){feedback(err.message);return;}if(path==='supplyC')$('ufh-supply-value').textContent=project.supplyC+'℃';
+ if(!t.dataset.path)return;const path=t.dataset.path;const spacingRoom=roomBySpacingField(path);if(spacingRoom&&canRedrawSpacing(spacingRoom))return;if(project.kitchenCorridor&&path==='rooms.'+project.rooms.findIndex(r=>r.id==='kitchen')+'.ground.spacingMm')detachKitchenPreset();try{setValue(path,Number(t.value));if(path.endsWith('.spacingMm')){for(const input of root.querySelectorAll('[data-path$=".lengthM"]'))input.value=Number(at(input.dataset.path).toFixed(4));}}catch(err){feedback(err.message);return;}if(path==='supplyC')$('ufh-supply-value').textContent=project.supplyC+'℃';
  root.querySelectorAll('[data-range-label="'+path+'"]').forEach(label=>label.textContent=t.value+'℃');root.querySelectorAll('[data-path="'+path+'"]').forEach(input=>input.value=t.value);
  clearTimeout(timer);timer=setTimeout(()=>compute(true),100);
 });
-function setValue(path,value){const match=path.match(/^rooms\.(\d+)\.ground\.spacingMm$/);if(match){changeRoomSpacing(project,project.rooms[Number(match[1])].id,value,pipeLayout);return;}const manual=path.match(/^loops\.(\d+)\.lengthM$/);if(manual)delete project.loops[Number(manual[1])].lengthEstimate;const keys=path.split('.');if(keys.some(k=>['__proto__','constructor','prototype'].includes(k)))throw Error('无效字段');let obj=project;for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;}
+function roomBySpacingField(path){const match=path?.match(/^rooms\.(\d+)\.ground\.spacingMm$/);return match?project.rooms[Number(match[1])]:null;}
+function setValue(path,value){const room=roomBySpacingField(path);if(room){changeRoomSpacing(project,room.id,value,pipeLayout);return;}const manual=path.match(/^loops\.(\d+)\.lengthM$/);if(manual)delete project.loops[Number(manual[1])].lengthEstimate;const keys=path.split('.');if(keys.some(k=>['__proto__','constructor','prototype'].includes(k)))throw Error('无效字段');let obj=project;for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;}
 root.addEventListener('change',async e=>{
  try{const t=e.target;
   if(t.id==='ufh-kitchen-enabled'||t.id==='ufh-kitchen-length'){const before=copy(project);try{setKitchenCorridor(project,$('ufh-kitchen-enabled').checked,Number($('ufh-kitchen-length').value));validateProject(project);}catch(err){project=before;syncKitchenControls();throw err;}feedback('');updateAll();return;}
@@ -277,6 +279,8 @@ root.addEventListener('change',async e=>{
   if(t.id==='ufh-loop-select'){loopIndex=Number(t.value);renderEditor();return;}
   if(t.id==='ufh-rank-group'){rankGroup=t.value;compute(true);return;}
   if(t.id==='ufh-rank-scope'){selectZone(t.value);return;}
+  const spacingRoom=roomBySpacingField(t.dataset.path);
+  if(spacingRoom&&canRedrawSpacing(spacingRoom)){await redrawSpacingField(spacingRoom,t.value.trim()?Number(t.value):null);return;}
   if(!t.dataset.path||t.type==='range')return;
   if(project.kitchenCorridor&&(/^loops\.\d+\.segments\./.test(t.dataset.path)||t.dataset.path==='rooms.'+project.rooms.findIndex(r=>r.id==='kitchen')+'.ground.spacingMm'))detachKitchenPreset();
   setValue(t.dataset.path,t.type==='number'?(t.value.trim()===''?null:Number(t.value)):t.value);
@@ -410,23 +414,23 @@ const applyPanel=document.createElement('section');applyPanel.id='ufh-apply-pane
 const comparisonPanel=document.createElement('section');comparisonPanel.id='ufh-comparison';comparisonPanel.className='stack';zoneSection.after(comparisonPanel);
 function renderApplyPanel(){
  applyPanel.innerHTML='<div class="viz-row"><button class="btn btn-primary" id="ufh-apply-edits"'+(!hasPendingEdits?' disabled':'')+'>应用修改并查看全屋</button><button class="btn" id="ufh-discard-edits"'+(!hasPendingEdits?' disabled':'')+'>撤销未应用修改</button><button class="btn" id="ufh-reset-initial">载入原五房间示例</button></div><div class="text-small" role="status">'+(hasPendingEdits?'有未应用修改：下方输入是编辑值，室温与排名仍为已应用结果。切换房间可继续编辑；刷新会放弃未应用修改。':'设置已应用。载入原五房间示例会恢复示例户型默认方案、温度、流量、间距及管长。')+'</div>';
- const sum=p=>p.loops.reduce((a,l)=>a+l.lengthM,0);applyPanel.insertAdjacentHTML('beforeend','<div class="text-small tabular-nums">总运行管长：'+num(sum(appliedProject),2)+' m'+(hasPendingEdits?' → 编辑值 '+num(sum(project),2)+' m':'')+'。主盘管间距变化会联动估算管长，连接管固定；图形不会自动重排。</div>');
+ const sum=p=>p.loops.reduce((a,l)=>a+l.lengthM,0);applyPanel.insertAdjacentHTML('beforeend','<div class="text-small tabular-nums">总运行管长：'+num(sum(appliedProject),2)+' m'+(hasPendingEdits?' → 编辑值 '+num(sum(project),2)+' m':'')+'。示例房间修改主盘管间距时会重画盘管、保留连接管。自定义项目按已填有效面积估算管长。</div>');
  comparisonPanel.hidden=pageRoom!==''||pageDetail!=='settings';
  if(!lastComparison){comparisonPanel.innerHTML='';return;}
  comparisonPanel.innerHTML='<h3>最近一次应用：各房间变化</h3><div class="table-responsive"><table class="table table-sm" id="ufh-applied-comparison"><thead><tr><th>房间</th><th>应用前 ℃</th><th>应用后 ℃</th><th>变化 ℃</th></tr></thead><tbody>'+lastComparison.map(z=>'<tr data-compare-room="'+esc(z.id)+'"><td>'+esc(z.name)+'</td><td>'+num(z.before,2)+'</td><td>'+num(z.after,2)+'</td><td>'+(z.after-z.before>=0?'+':'')+num(z.after-z.before,2)+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function rememberComparison(before,after){const a=calculateProject(before).result,b=calculateProject(after).result;lastComparison=b.zones.map(z=>({id:z.id,name:after.rooms.find(r=>r.id===z.id).name,before:a.zones.find(r=>r.id===z.id)?.temperatureC??z.temperatureC,after:z.temperatureC}));}
 function compute(save=false){
- const working=project;if(hasPendingEdits){project=appliedProject;computeCore(false);project=working;syncXpsControls();targetPanel.hidden=true;}
+ const working=project;if(hasPendingEdits){project=appliedProject;computeCore(false);project=working;renderPipeView();syncXpsControls();targetPanel.hidden=true;}
  else{appliedProject=copy(project);computeCore(save);}renderApplyPanel();renderCostPanel();
 }
 function startDraft(e){const t=e.target;if(t.id?.startsWith('ufh-target-'))return;if(t.dataset.path||['ufh-xps-thickness','ufh-xps-k','ufh-kitchen-enabled','ufh-kitchen-length','ufh-wall-xps'].includes(t.id)){if(!hasPendingEdits)appliedProject=copy(project);hasPendingEdits=true;renderApplyPanel();}}
 root.addEventListener('input',startDraft,true);root.addEventListener('change',startDraft,true);
 root.addEventListener('click',e=>{const b=e.target.closest('button'),a=b?.dataset.action;if(b?.dataset.localAdd||/^(add-|delete-|segment-)/.test(a??'')){if(!hasPendingEdits)appliedProject=copy(project);hasPendingEdits=true;renderApplyPanel();}},true);
 root.addEventListener('click',e=>{const id=e.target.closest('button')?.id;
- if(id==='ufh-apply-edits'){try{validateProject(project);rememberComparison(appliedProject,project);for(const r of project.rooms)if(r.targetC!==appliedProject.rooms.find(a=>a.id===r.id)?.targetC)targetOptions.set(r.id,{...targetOptions.get(r.id),targetC:r.targetC});hasPendingEdits=false;targetPlans.clear();navigateRoom('');feedback('修改已应用，下方显示所有房间的温度变化。');}catch(err){feedback('无法应用：'+err.message);}}
- if(id==='ufh-discard-edits'){project=copy(appliedProject);hasPendingEdits=false;targetPlans.clear();updateAll(true);}
- if(id==='ufh-reset-initial'){project=copy(sample);appliedProject=copy(sample);hasPendingEdits=false;lastComparison=null;targetPlans.clear();targetOptions.clear();roomIndex=surfaceIndex=loopIndex=0;tab='rooms';navigateRoom('');feedback('已还原示例户型初始设置。');}
+ if(id==='ufh-apply-edits'&&!spacingJob){try{validateProject(project);rememberComparison(appliedProject,project);for(const r of project.rooms)if(r.targetC!==appliedProject.rooms.find(a=>a.id===r.id)?.targetC)targetOptions.set(r.id,{...targetOptions.get(r.id),targetC:r.targetC});hasPendingEdits=false;targetPlans.clear();navigateRoom('');feedback('修改已应用，下方显示所有房间的温度变化。');}catch(err){feedback('无法应用：'+err.message);}}
+ if(id==='ufh-discard-edits'){spacingJob=null;project=copy(appliedProject);hasPendingEdits=false;targetPlans.clear();updateAll(true);}
+ if(id==='ufh-reset-initial'){spacingJob=null;project=copy(sample);appliedProject=copy(sample);hasPendingEdits=false;lastComparison=null;targetPlans.clear();targetOptions.clear();roomIndex=surfaceIndex=loopIndex=0;tab='rooms';navigateRoom('');feedback('已还原示例户型初始设置。');}
 });
 // Imports and loading another example replace the whole project, including a pending draft.
 root.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.action;if(['example','open-example','blank'].includes(a)){hasPendingEdits=false;lastComparison=null;}},true);

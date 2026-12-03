@@ -24,8 +24,8 @@ Open the generated `index.html` in Microsoft Edge or Google Chrome. Load the fiv
 - The five-room example uses the relative geometry, room areas, pipe routes, and thermal inputs of a real apartment. Envelope thermal transmittance, temperatures in adjacent spaces, circuit flow rates, and air changes include estimates. The public source package omits the original drawings, whole-floor screenshots, and quotes. The layout geometry still reflects the original apartment.
 - The default case and layout editor share the five circuits in `routing-home.json`. Spacing is 150 mm in the living and dining room, 120 mm in both bedrooms, and 100 mm in the bathroom wet zone. C4 heats the upper part of the large bedroom, enters the wet zone, and returns through a U-shaped run in the dry zone with an equivalent spacing of 300 mm.
 - Each operating length includes the full drawn centerline plus 1.2 m for supply and return risers. The heated footprint is estimated on a 20 mm grid using each section's equivalent spacing as the strip width. Cells outside the room or inside obstacles are excluded. Overlapping cells are assigned to the closest pipe. Kitchen transit pipes use their drawn routes with an equivalent spacing of 100 mm. The effect of pipe sleeves on heat output needs to be checked on site.
-- Thermal calculations, pressure drop, and pipe costs use the same circuit data. Insulation and screed quantities use the floor construction area. Adjusting spacing estimates a new length and cost while retaining the reference drawing. After editing a drawing, you can synchronize the measured lengths and check the heated areas, sequence, and spacing separately.
-- Automatic routing is experimental. It has been verified with rectangular, L-shaped, and two-circuit test cases. The search for a complete layout for the five-room example previously failed to connect circuit C2, so the editor includes a manually adjusted reference layout. The geometry checks cover crossings, routes outside the permitted area, obstacles, and bend radius.
+- In the five-circuit example, changing the room spacing redraws its coils when the slider is released. Manifold connections, transit pipes, wet-zone wall penetrations, and the dry-zone return are retained. The draft updates heated footprints, pipe lengths, and cost. Apply it to refresh temperatures and pressure drops. A failed geometry check leaves the last valid layout in place. For custom plans, set the zone spacing in the layout editor and generate a candidate.
+- Full-network routing assigns unspecified manifold ports by zone position and retries different routing orders. Adjacent rectangular zones in a balancing group can shift their partitions and compare lengths including the leaders. The search is bounded and experimental. The five-room drawing contains checked routes through tight corridors and wall penetrations. Its room coils can be redrawn with those connections held fixed.
 - Circuit flow rates are model inputs. Heat output and pressure drop depend on those inputs, and the available supply-to-return pressure difference must be measured on site. Use the model to compare options. Verify construction details, materials, and hydraulic conditions separately before installing the system.
 
 ## Calculations and checks
@@ -36,6 +36,7 @@ npm run calculate
 npm run verify
 npm run verify-routing
 npm run verify-auto
+npm run verify-redraw
 node verify-drawing.mjs
 ```
 

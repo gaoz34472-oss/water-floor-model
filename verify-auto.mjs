@@ -21,5 +21,23 @@ await assert.rejects(generateNetwork({...network,floors:[]}),/地面/);
 assert.throws(()=>validateAutoZones([{...rect('A',[0,0,3,3]),polygon:[[0,0],[3,3],[0,3],[3,0]]}]),/面积|自交/);
 assert.throws(()=>validateDrawing({...network,manifold:{...network.manifold,x:'<script>'}}),/分水器/);
 const gated=base();gated.autoZones=[{...rect('A',[0,0,3,3]),entryGate:{point:[8,8],headingDeg:0}}];const impossible=await generateNetwork(gated,{balance:false});assert.equal(impossible.complete,false);
+// Geometric port order must be independent of the order in which five zones were entered.
+const five=base();
+five.manifold={x:-.7,y:.15,headingDeg:0,pitchMm:180,riserM:1.2};
+five.autoZones=[rect('D',[0,3.45,3,4.6],150),rect('B',[0,1.15,3,2.3],150),rect('E',[0,4.6,3,5.75],150),
+ rect('A',[0,0,3,1.15],150),rect('C',[0,2.3,3,3.45],150)];
+five.autoZones.forEach(z=>z.balanceGroup='strip');
+const multi=await generateNetwork(five,{balance:true,searchLimit:900});
+assert(multi.complete,multi.results[0]?.reason);
+assert.equal(multi.audit.errors,0);
+const portOrder=[...multi.drawing.paths].sort((a,b)=>a.points[0][1]-b.points[0][1]).map(p=>p.id);
+assert.deepEqual(portOrder,['A','B','C','D','E']);
+assert(multi.balanceInfo.partitionSearch);
+for(const path of multi.drawing.paths){
+  const assigned=multi.drawing.manifold.ports[path.id];
+  assert.deepEqual(path.points[0],assigned.supply);
+  assert.deepEqual(path.points.at(-1),assigned.return);
+}
+results.fiveCircuitNetwork={lengths:multi.audit.lengths,balance:multi.balanceInfo,errors:multi.audit.errors};
 fs.writeFileSync('reference/automatic-verification.json',JSON.stringify(results,null,2));fs.writeFileSync('reference/automatic-demo.json',JSON.stringify(good.drawing));
-console.log('Auto-routing passed: rectangles, L-shape, obstacle avoidance, pitch/length sensitivity, complete manifold circuits, balancing, barrier rejection, required gate, cancellation, immutable failure and input validation.');
+console.log('Auto-routing passed: rectangles, L-shape, obstacles, two and five manifold circuits, port ordering, balancing, barriers, gates, cancellation and atomic failure.');
