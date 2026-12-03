@@ -23,7 +23,7 @@ function autoFreePoint(p,z,d,margin){
 }
 function autoFreePath(path,z,d,margin){return path.every(p=>autoFreePoint(p,z,d,margin));}
 // Bounded-curvature center return: open the inner pair to diameter 2R before the U-turn.
-function autoOpenReturn(raw,heading,normal,extra,R){
+export function autoOpenReturn(raw,heading,normal,extra,R){
  if(extra<1e-9)return raw;
  if(extra>4*R)return null;
  const unit=[Math.cos(heading),Math.sin(heading)],theta=Math.acos(1-extra/(2*R)),axial=2*R*Math.sin(theta),start=raw[0],projection=p=>(p[0]-start[0])*unit[0]+(p[1]-start[1])*unit[1];
